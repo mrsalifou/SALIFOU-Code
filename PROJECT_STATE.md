@@ -27,6 +27,8 @@ Package map: `web` (server + CLI), `ui` (shared React UI), `electron` (desktop s
 - 2026-12-29 (update system): the fork now updates from its own GitHub Releases feed — see *Update system and releases* below. Updater tests 5/5, gate green.
 - 2026-12-29 (launch-verified): the SALIFOU Code build starts cleanly — server listens, bundled OpenCode 2.6.7 engine resolves and starts, data dir `~/.config/salifou-code` created. The startup update check (triggered by the UI store) used to log an error because the fork ships no feed file (`app-update.yml` missing → ENOENT); `updater-check.mjs` now treats a missing feed file as "no update". (At the time this completed the then-current no-feed policy; the feed has since been wired to the fork's own releases.) Gate green.
 
+- 2026-12-30 (UI proposal phase): the owner requested a full UI overhaul — glass effects on controls, a ZCode-style project sidebar (chats/sessions/discussions grouped under project names, foldable), a full-page Settings screen, About/tour rebranded to SALIFOU Code, version reset to 0.1.0, and a five-language set (English, French, Hausa, Dioula, Mooré) chosen at first launch. DESIGN.md is binding for all UI work; the ledger DESIGN.learnings.md was created at the first delivery. An interactive HTML proposal sits at the workspace root (`mockups/salifou-code-ui.html`, outside the repo; its logo reference is the monochrome `SALIFOU Code.png` next to it) pending owner review. Hard rule for all image work: never put image bytes in model context (NVIDIA screening is down); scripts only.
+
 ## Verification (this machine)
 
 Windows, Node v26, bun 1.4.5 (the repo pins bun@1.5.0; 1.4.5 works).
