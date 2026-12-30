@@ -62,7 +62,19 @@ jobs:
         working-directory: packages/electron
 
       - name: Package and publish
-        run: node ./scripts/package.mjs --win --x64 --publish always
+        shell: pwsh
+        run: |
+          node ./scripts/package.mjs --win --x64 --publish always *>&1 | Tee-Object -FilePath publish-log.txt
+          exit $LASTEXITCODE
         working-directory: packages/electron
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEBUG: electron-builder*,app-builder*
+
+      - name: Upload publish log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-log
+          path: packages/electron/publish-log.txt
+          if-no-files-found: warn
