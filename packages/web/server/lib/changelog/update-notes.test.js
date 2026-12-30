@@ -16,14 +16,12 @@ const index = [
 ];
 
 describe('renderUpdateNotes', () => {
-  it('carries presentation through either source without trusting embedded markup', async () => {
+  it('carries presentation through without trusting embedded markup', async () => {
     const presentation = '{"icons":["mic"],"paths":[{"d":"M10 10v20"}]}';
     const entry = { ...index[0], presentation };
-    for (const feed of [[entry], { entries: [{ ...entry, groups: entry.app }] }]) {
-      const options = { fetch: async () => ({ ok: true, json: async () => feed }) };
-      expect(await fetchUpdateNotes('1.2.2', '1.2.3', compare, options)).toContain(`<!--oc-art:${presentation}-->`);
-      expect((await fetchReleaseNotes('1.2.3', undefined, compare, options))[0].presentation).toBe(presentation);
-    }
+    const options = { fetch: async () => ({ ok: true, json: async () => [entry] }) };
+    expect(await fetchUpdateNotes('1.2.2', '1.2.3', compare, options)).toContain(`<!--oc-art:${presentation}-->`);
+    expect((await fetchReleaseNotes('1.2.3', undefined, compare, options))[0].presentation).toBe(presentation);
     expect(renderUpdateNotes([{ ...entry, presentation: '--><script>' }], '1.2.2', '1.2.3', compare)).not.toContain('script');
   });
   it('renders the releases after the installed version up to the offered one, newest first', () => {
@@ -117,30 +115,16 @@ describe('fetchUpdateNotes', () => {
 });
 
 describe('release sources', () => {
-  const apiFeed = {
-    entries: [
-      { version: '1.2.3', date: '2026-03-03', title: 'From the API', intro: null, groups: { new: ['Api.'], improvements: [], fixes: [], sdk: [], misc: [] } },
-      { version: '1.2.2', date: '2026-03-02', title: null, intro: null, groups: null, notes: 'From a release body.' },
-    ],
-  };
-
-  it('reads the website API first and skips entries without groups', async () => {
+  it('reads the project changelog index', async () => {
     const urls = [];
-    const fetchApi = async (url) => { urls.push(url); return { ok: true, json: async () => apiFeed }; };
-    expect(await fetchReleaseNotes('1.2.3', '1.2.1', compare, { fetch: fetchApi })).toEqual([
-      { version: '1.2.3', date: '2026-03-03', title: 'From the API', intro: null, groups: [{ key: 'new', bullets: ['Api.'] }] },
-    ]);
-    expect(urls).toEqual(['https://api.openchamber.dev/v1/changelog/full']);
+    const fetchIndex = async (url) => { urls.push(url); return { ok: true, json: async () => index }; };
+    expect((await fetchReleaseNotes('1.2.3', undefined, compare, { fetch: fetchIndex }))[0].title).toBe('Comments everywhere');
+    expect(urls).toEqual(['https://raw.githubusercontent.com/mrsalifou/SALIFOU-Code/main/changelog/index.json']);
   });
 
-  it('falls back to the index on GitHub when the API fails', async () => {
-    const urls = [];
-    const apiDown = async (url) => {
-      urls.push(url);
-      return url.includes('api.openchamber.dev') ? { ok: false } : { ok: true, json: async () => index };
-    };
-    expect((await fetchReleaseNotes('1.2.3', undefined, compare, { fetch: apiDown }))[0].title).toBe('Comments everywhere');
-    expect(urls).toEqual(['https://api.openchamber.dev/v1/changelog/full', 'https://raw.githubusercontent.com/openchamber/openchamber/main/changelog/index.json']);
+  it('returns null when the index cannot be read', async () => {
+    const down = async () => ({ ok: false });
+    expect(await fetchReleaseNotes('1.2.3', undefined, compare, { fetch: down })).toBe(null);
   });
 });
 
