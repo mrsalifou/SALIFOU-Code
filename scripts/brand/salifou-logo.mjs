@@ -172,6 +172,10 @@ write(`${vscodeAssets}/icon.svg`, tileSvg512);
 // component paints it with the theme colour, so the logo follows every theme.
 write('packages/ui/src/components/ui/salifou-mark-mask.png', await keyed(WHITE, 512));
 
+// README / docs logo badge: the tile at display size. The mark is an opaque
+// tile, so one file reads on light and dark backgrounds alike.
+write('docs/references/badges/salifou-logo.png', await tile(128));
+
 // Preview sheet for approval
 const preview = path.join(repo, '..', 'salifou-logo-preview.png');
 const sheet = await sharp({

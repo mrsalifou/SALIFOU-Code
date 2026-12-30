@@ -1,4 +1,4 @@
-# SALIFOU Code
+# <img src="docs/references/badges/salifou-logo.png" width="32" height="32" align="absmiddle" /> SALIFOU Code
 
 [![GitHub stars](https://img.shields.io/github/stars/mrsalifou/SALIFOU-Code?style=flat&labelColor=100F0F&color=66800B)](https://github.com/mrsalifou/SALIFOU-Code/stargazers)
 [![GitHub release](https://img.shields.io/github/v/release/mrsalifou/SALIFOU-Code?style=flat&labelColor=100F0F&color=205EA6)](https://github.com/mrsalifou/SALIFOU-Code/releases/latest)
