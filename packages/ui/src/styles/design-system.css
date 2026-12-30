@@ -456,6 +456,18 @@
   background-color: color-mix(in srgb, var(--oc-glass-color) var(--oc-glass-opacity), transparent);
   -webkit-backdrop-filter: blur(var(--oc-glass-blur)) brightness(var(--oc-glass-brightness)) saturate(var(--oc-glass-saturation));
   backdrop-filter: blur(var(--oc-glass-blur)) brightness(var(--oc-glass-brightness)) saturate(var(--oc-glass-saturation)) var(--oc-glass-after-blur,);
+  /* Sky Glass blend: a white frost wash over the tint plus an inset rim light,
+     so menus read as iOS liquid glass instead of flat translucent panels. */
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.10) 55%, rgba(255, 255, 255, 0.18));
+  outline: 1px solid rgba(255, 255, 255, 0.40);
+  outline-offset: -1px;
+}
+
+.dark .oc-glass-popover,
+.dark .oc-glass-tooltip,
+.dark .oc-glass-panel {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0.06));
+  outline-color: rgba(255, 255, 255, 0.12);
 }
 
 .oc-glass-popover,

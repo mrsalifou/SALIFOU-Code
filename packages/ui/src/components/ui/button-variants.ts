@@ -6,9 +6,9 @@ import "./control-states.css"
 
 const SOLID = [
   "oc-control-solid oc-control-ink oc-control-focus-outside",
-  "bg-[var(--oc-control-solid)] text-[var(--oc-control-ink)]",
-  "hover:bg-[color-mix(in_srgb,var(--oc-control-solid)_90%,var(--oc-control-ink))]",
-  "active:bg-[color-mix(in_srgb,var(--oc-control-solid)_83%,var(--oc-control-ink))]",
+  "bg-[var(--primary-base,var(--primary))] text-white",
+  "hover:bg-[color-mix(in_srgb,var(--primary-base,var(--primary))_88%,white)]",
+  "active:bg-[color-mix(in_srgb,var(--primary-base,var(--primary))_78%,white)]",
 ].join(" ")
 
 const SOLID_DANGER = [
@@ -19,6 +19,7 @@ const SOLID_DANGER = [
 ].join(" ")
 
 const SOFT = [
+  "oc-control-frost",
   "bg-[color-mix(in_srgb,var(--foreground)_7%,transparent)] text-foreground",
   "hover:bg-[color-mix(in_srgb,var(--foreground)_11%,transparent)]",
   "active:bg-[color-mix(in_srgb,var(--foreground)_15%,transparent)] data-[popup-open]:bg-[color-mix(in_srgb,var(--foreground)_15%,transparent)]",
