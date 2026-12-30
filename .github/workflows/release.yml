@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify the tag matches the app version
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF -replace '^refs/tags/', ''
+          $version = (Get-Content packages/electron/package.json -Raw | ConvertFrom-Json).version
+          if ($tag -ne "v$version") {
+            Write-Error "Tag $tag does not match version v$version in packages/electron/package.json"
+            exit 1
+          }
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build web assets
+        run: bun run build:web-assets
+        working-directory: packages/electron
+
+      - name: Prepare OpenCode server
+        run: bun run prepare:opencode-server
+        working-directory: packages/electron
+
+      - name: Prepare ripgrep
+        run: bun run prepare:ripgrep
+        working-directory: packages/electron
+
+      - name: Build notifier
+        run: bun run build:notifier
+        working-directory: packages/electron
+
+      - name: Bundle main process
+        run: bun run bundle:main
+        working-directory: packages/electron
+
+      - name: Rebuild native modules
+        run: bun run rebuild:native
+        working-directory: packages/electron
+
+      - name: Package and publish
+        run: node ./scripts/package.mjs --win --x64 --publish always
+        working-directory: packages/electron
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

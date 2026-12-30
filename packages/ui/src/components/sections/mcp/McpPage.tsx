@@ -1,0 +1,1500 @@
+import { parseShellCommand } from './parseShellCommand';
+import React from 'react';
+import { captureDraftGuard } from '@/lib/settings/draft-guard';
+import { Button, ButtonFeedback } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { toast } from '@/components/ui';
+import {
+  selectMcpServersForDirectory,
+  useMcpConfigStore,
+  envRecordToArray,
+  MCP_PROTOCOLS,
+  codemodeChoiceOf,
+  poolChoiceOf,
+  type McpCodemodeChoice,
+  type McpPoolChoice,
+  type McpDraft,
+  type McpProtocol,
+  type McpScope,
+} from '@/stores/useMcpConfigStore';
+import { useShallow } from 'zustand/react/shallow';
+import {
+  parseImportedMcpSnippet,
+  applyImportedMcpToDraft,
+} from './mcpImport';
+import { useMcpStore } from '@/stores/useMcpStore';
+import { McpOAuthSignIn } from './McpOAuthSignIn';
+import { useMcpOAuthIntegration } from './useMcpOAuthIntegration';
+import { useMcpSavedOAuthReconnect } from '@/hooks/useMcpSavedOAuthReconnect';
+import { StatusBadge } from './McpRuntimeStatusBadge';
+import { MCP_DRAFT_OAUTH_UNSET, normalizeMcpServerName, readCarriedOAuth, type McpOAuthCarried } from './mcpDraft';
+import { useIntegrationPolicyState } from '@/components/sections/shared/useIntegrationPolicyBlock';
+import { hasSettingsCheckout, useSettingsDirectory } from '@/hooks/useSettingsDirectory';
+import { nodeIdOfLocation } from '@/lib/locations/location';
+import { cn } from '@/lib/utils';
+import { SettingsPageLayout } from '@/components/sections/shared/SettingsPageLayout';
+import { SettingsBackButton } from '@/components/sections/shared/SettingsCards';
+import { McpGrid } from './McpGrid';
+import { McpAdvancedSharingFields } from './McpAdvancedSharingFields';
+import { SettingsLegacyFormatNote } from '@/components/sections/shared/SettingsLegacyFormatNote';
+import {
+  useAutosave,
+  AUTOSAVE_SAVED,
+  AUTOSAVE_UNCHANGED,
+  autosaveFailed,
+  type AutosaveResult,
+} from '@/components/sections/shared/SettingsAutosave';
+import {
+  SettingsSection,
+  SettingsFieldRow,
+  SettingsCheckboxRow,
+  SettingsGroupTitle,
+  SETTINGS_FIELD_LABEL_CLASS,
+} from '@/components/sections/shared/SettingsSection';
+import { SettingsInfoHint } from '@/components/sections/shared/SettingsInfoHint';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from '@/components/ui/select';
+import { Icon } from "@/components/icon/Icon";
+import { SortableTabsStrip, type SortableTabsStripItem } from '@/components/ui/sortable-tabs-strip';
+import { useI18n, type I18nKey } from '@/lib/i18n';
+import type { McpServerStatus } from '@/lib/opencode/model';
+import { CommandTextarea } from './McpCommandTextarea';
+
+const msField = (value: number | undefined): string =>
+  value === undefined ? '' : String(value);
+
+const formatDuration = (value: string): string | null => {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const ms = Number(trimmed);
+  if (!Number.isFinite(ms) || ms <= 0) return null;
+  return ms % 1000 === 0 ? `${ms / 1000}s` : `${ms}ms`;
+};
+
+const MCP_PROTOCOL_LABEL_KEYS = {
+  legacy: 'settings.mcp.page.advanced.protocolOption.legacy',
+  auto: 'settings.mcp.page.advanced.protocolOption.auto',
+  '2026-07-28': 'settings.mcp.page.advanced.protocolOption.revision20260728',
+} as const satisfies Record<McpProtocol, string>;
+
+const isAbsoluteHttpUrl = (value: string): boolean => {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+};
+
+const readMcpStatusError = (server: McpServerStatus | undefined): string | undefined =>
+  server?.status.status === 'failed' || server?.status.status === 'needs_auth' ? server.status.error : undefined;
+
+interface EnvEntry { key: string; value: string; }
+
+interface EnvEditorProps {
+  value: EnvEntry[];
+  onChange: (v: EnvEntry[]) => void;
+  onCommit?: () => void;
+  keyTransform?: (value: string) => string;
+  keyPlaceholder: string;
+  keyInputClassName?: string;
+  pasteLabel: string;
+  pasteTitle: string;
+}
+
+const normalizeEnvKey = (value: string): string => value.toUpperCase().replace(/[^A-Z0-9_]/g, '_');
+
+const EnvEditor: React.FC<EnvEditorProps> = ({
+  value,
+  onChange,
+  onCommit,
+  keyTransform = normalizeEnvKey,
+  keyPlaceholder,
+  keyInputClassName = 'font-mono typography-meta uppercase',
+  pasteLabel,
+  pasteTitle,
+}) => {
+  const { t } = useI18n();
+  const [revealedKeys, setRevealedKeys] = React.useState<Set<number>>(new Set());
+
+  const addRow = () => onChange([...value, { key: '', value: '' }]);
+
+  const removeRow = (idx: number) => {
+    onChange(value.filter((_, i) => i !== idx));
+    onCommit?.();
+    setRevealedKeys((prev) => new Set(
+      [...prev].filter((i) => i !== idx).map((i) => (i > idx ? i - 1 : i)),
+    ));
+  };
+
+  const updateRow = (idx: number, field: 'key' | 'value', val: string) => {
+    const next = [...value];
+    next[idx] = { ...next[idx], [field]: val };
+    onChange(next);
+  };
+
+  const toggleReveal = (idx: number) => {
+    setRevealedKeys((prev) => {
+      const next = new Set(prev);
+      if (next.has(idx)) next.delete(idx); else next.add(idx);
+      return next;
+    });
+  };
+
+  const handlePasteDotEnv = async () => {
+    try {
+      const raw = await navigator.clipboard.readText();
+      const parsed: EnvEntry[] = [];
+      for (const line of raw.split('\n')) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) continue;
+        const eqIdx = trimmed.indexOf('=');
+        if (eqIdx === -1) continue;
+        const key = trimmed.slice(0, eqIdx).trim();
+        let val = trimmed.slice(eqIdx + 1).trim();
+        if ((val.startsWith('"') && val.endsWith('"')) ||
+            (val.startsWith("'") && val.endsWith("'"))) {
+          val = val.slice(1, -1);
+        }
+        if (key) parsed.push({ key, value: val });
+      }
+      if (parsed.length === 0) {
+        toast.error(t('settings.mcp.page.toast.noKeyValuePairsFound'));
+        return;
+      }
+      const merged = [...value];
+      for (const p of parsed) {
+        const existing = merged.findIndex((e) => e.key === p.key);
+        if (existing !== -1) merged[existing] = p;
+        else merged.push(p);
+      }
+      onChange(merged);
+      onCommit?.();
+      toast.success(t('settings.mcp.page.toast.importedVariablesCount', { count: parsed.length }));
+    } catch {
+      toast.error(t('settings.mcp.page.toast.clipboardReadFailed'));
+    }
+  };
+
+  const hasSensitiveValues = value.some((e) => e.value.length > 0);
+
+  const longestKey = value.reduce((max, e) => Math.max(max, e.key.length), keyPlaceholder.length);
+  const keyWidth = `min(max(9rem, calc(${longestKey + 1}ch + 1.25rem)), 50cqw)`;
+
+  return (
+    <div className="space-y-2">
+      <div className="@container grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1.5">
+        <span className="typography-micro text-muted-foreground mb-0.5">{t('settings.mcp.page.env.key')}</span>
+        <div className="col-span-2 mb-0.5 flex min-w-0 flex-wrap items-center justify-between gap-x-2">
+          <span className="typography-micro text-muted-foreground">{t('settings.mcp.page.env.value')}</span>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handlePasteDotEnv}
+            type="button"
+            title={pasteTitle}
+          >
+            <Icon name="clipboard" className="h-3 w-3" />
+            {pasteLabel}
+          </Button>
+        </div>
+
+        {value.map((entry, idx) => (
+          <React.Fragment key={idx}>
+            <Input
+              value={entry.key}
+              onChange={(e) => updateRow(idx, 'key', keyTransform(e.target.value))}
+              placeholder={keyPlaceholder}
+              className={keyInputClassName}
+              style={{ width: keyWidth }}
+              title={entry.key || undefined}
+              data-bwignore="true"
+              data-1p-ignore="true"
+              data-lpignore="true"
+              spellCheck={false}
+            />
+            <div className="relative flex items-center">
+              <Input
+                type={revealedKeys.has(idx) ? 'text' : 'password'}
+                value={entry.value}
+                onChange={(e) => updateRow(idx, 'value', e.target.value)}
+                placeholder={t('settings.mcp.page.env.valuePlaceholder')}
+                className="font-mono typography-meta pe-8 w-full"
+                autoComplete="new-password"
+                data-bwignore="true"
+                data-1p-ignore="true"
+                data-lpignore="true"
+                spellCheck={false}
+              />
+              <button
+                type="button"
+                onClick={() => toggleReveal(idx)}
+                className="absolute inset-e-2 text-muted-foreground hover:text-foreground"
+                title={revealedKeys.has(idx) ? t('settings.mcp.page.env.hide') : t('settings.mcp.page.env.show')}
+              >
+                {revealedKeys.has(idx)
+                  ? <Icon name="eye-off" className="h-3.5 w-3.5" />
+                  : <Icon name="eye" className="h-3.5 w-3.5" />}
+              </button>
+            </div>
+            <Button size="icon"
+              variant="destructive"
+              className="size-7"
+              onClick={() => removeRow(idx)}
+              aria-label={t('settings.mcp.page.env.removeVariableAria')}
+            >
+              <Icon name="delete-bin" className="h-3.5 w-3.5" />
+            </Button>
+          </React.Fragment>
+        ))}
+      </div>
+
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={addRow}
+        type="button"
+      >
+        <Icon name="add" className="h-3.5 w-3.5" />
+        {t('settings.mcp.page.env.addVariable')}
+      </Button>
+
+      {hasSensitiveValues && (
+        <p className="typography-micro text-muted-foreground">
+          {t('settings.mcp.page.env.plainTextWarning')}
+        </p>
+      )}
+    </div>
+  );
+};
+
+const statusCardClass = (status: string | undefined): string => {
+  switch (status) {
+    case 'failed':
+      return 'bg-[color-mix(in_srgb,var(--status-error)_8%,transparent)]';
+    case 'needs_auth':
+    case 'blocked':
+      return 'bg-[color-mix(in_srgb,var(--status-warning)_8%,transparent)]';
+    default:
+      return 'oc-tile';
+  }
+};
+
+const shouldShowFullStatusCard = (status: string | undefined): boolean =>
+  status === 'failed' || status === 'needs_auth' || status === 'blocked';
+
+const getStatusDescription = (
+  status: string | undefined,
+  t: (key: I18nKey) => string,
+  error?: string
+): string => {
+  switch (status) {
+    case 'connected':
+      return t('settings.mcp.page.status.description.connected');
+    case 'failed':
+      return error?.trim() || t('settings.mcp.page.status.description.failedDefault');
+    case 'needs_auth':
+      return error?.trim() || t('settings.mcp.page.status.description.needsAuth');
+    case 'disabled':
+      return t('settings.mcp.page.status.description.disabled');
+    case 'blocked':
+      return t('settings.mcp.page.status.description.blockedByPolicy');
+    default:
+      return t('settings.mcp.page.status.description.default');
+  }
+};
+
+const buildMcpRuntimeActionKey = (name: string | null, directory?: string | null): string => {
+  const normalizedDirectory = typeof directory === 'string' && directory.trim()
+    ? directory.trim()
+    : '__global__';
+  return `${name ?? '__none__'}::${normalizedDirectory}`;
+};
+
+export const McpPage: React.FC = () => {
+  const { t } = useI18n();
+  const {
+    selectedMcpName,
+    mcpDraft,
+    setMcpDraft,
+    setSelectedMcp,
+    getMcpByName,
+    createMcp,
+    updateMcp,
+    deleteMcp,
+  } = useMcpConfigStore(useShallow((s) => ({
+    selectedMcpName: s.selectedMcpName,
+    mcpDraft: s.mcpDraft,
+    setMcpDraft: s.setMcpDraft,
+    setSelectedMcp: s.setSelectedMcp,
+    getMcpByName: s.getMcpByName,
+    createMcp: s.createMcp,
+    updateMcp: s.updateMcp,
+    deleteMcp: s.deleteMcp,
+  })));
+
+  const currentDirectory = useSettingsDirectory();
+  const { isBlocked, status: policyStatus } = useIntegrationPolicyState(currentDirectory);
+
+  React.useEffect(() => () => {
+    const store = useMcpConfigStore.getState();
+    store.setSelectedMcp(null);
+    store.setMcpDraft(null);
+  }, []);
+
+  const mcpStatus = useMcpStore((state) => state.getStatusForDirectory(currentDirectory));
+  const mcpDiagnostics = useMcpStore((state) => state.getDiagnosticForDirectory(currentDirectory));
+  const refreshStatus = useMcpStore((state) => state.refresh);
+  const connectMcp = useMcpStore((state) => state.connect);
+  const disconnectMcp = useMcpStore((state) => state.disconnect);
+  const testConnectionMcp = useMcpStore((state) => state.testConnection);
+
+  const mcpServers = useMcpConfigStore((state) => selectMcpServersForDirectory(state, currentDirectory));
+  const selectedServer = selectedMcpName ? getMcpByName(selectedMcpName, currentDirectory) : null;
+  const isNewServer = Boolean(mcpDraft && mcpDraft.name === selectedMcpName && !selectedServer);
+
+  const [draftName, setDraftName] = React.useState('');
+  const [draftScope, setDraftScope] = React.useState<McpScope>('user');
+  const [mcpType, setMcpType] = React.useState<'local' | 'remote'>('local');
+  const [command, setCommand] = React.useState<string[]>([]);
+  const [cwd, setCwd] = React.useState('');
+  const [url, setUrl] = React.useState('');
+  const [envEntries, setEnvEntries] = React.useState<Array<{ key: string; value: string }>>([]);
+  const [headerEntries, setHeaderEntries] = React.useState<Array<{ key: string; value: string }>>([]);
+  const [timeoutStartup, setTimeoutStartup] = React.useState('');
+  const [timeoutCatalog, setTimeoutCatalog] = React.useState('');
+  const [timeoutExecution, setTimeoutExecution] = React.useState('');
+  const [codemode, setCodemode] = React.useState<McpCodemodeChoice>('default');
+  const [pool, setPool] = React.useState<McpPoolChoice>('default');
+  const [protocol, setProtocol] = React.useState<McpProtocol>('auto');
+  const [oauthAuthServerMetadataUrl, setOauthAuthServerMetadataUrl] = React.useState('');
+  const [carriedOAuth, setCarriedOAuth] = React.useState<McpOAuthCarried>(MCP_DRAFT_OAUTH_UNSET);
+  const [enabled, setEnabled] = React.useState(true);
+  const [isCreating, setIsCreating] = React.useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = React.useState(false);
+  const [isDeleting, setIsDeleting] = React.useState(false);
+  const [isConnecting, setIsConnecting] = React.useState(false);
+
+  const [isTestingConnection, setIsTestingConnection] = React.useState(false);
+  const [isAdvancedRemoteOptionsOpen, setIsAdvancedRemoteOptionsOpen] = React.useState(false);
+  const [showImportDialog, setShowImportDialog] = React.useState(false);
+  const [importJsonText, setImportJsonText] = React.useState('');
+  const [importError, setImportError] = React.useState<string | null>(null);
+  const runtimeActionKey = React.useMemo(
+    () => buildMcpRuntimeActionKey(selectedMcpName, currentDirectory),
+    [currentDirectory, selectedMcpName],
+  );
+
+  const savedRef = React.useRef<{
+    mcpType: 'local' | 'remote'; command: string[]; cwd: string; url: string;
+    envEntries: Array<{ key: string; value: string }>;
+    headerEntries: Array<{ key: string; value: string }>;
+    timeoutStartup: string;
+    timeoutCatalog: string;
+    timeoutExecution: string;
+    codemode: McpCodemodeChoice;
+    pool: McpPoolChoice;
+    protocol: McpProtocol;
+    oauthAuthServerMetadataUrl: string;
+    enabled: boolean;
+  } | null>(null);
+
+  const selectionKey = JSON.stringify([selectedMcpName, currentDirectory, isNewServer]);
+  const selectionRef = React.useRef(selectionKey);
+  selectionRef.current = selectionKey;
+  const hydratedSelectionRef = React.useRef<string | null>(null);
+  const currentForm = {
+    mcpType, command, cwd: mcpType === 'local' ? cwd : '', url, envEntries, headerEntries, timeoutStartup, timeoutCatalog,
+    timeoutExecution, codemode, pool, protocol,
+    oauthAuthServerMetadataUrl: mcpType === 'remote' ? oauthAuthServerMetadataUrl : '', enabled,
+  };
+  const currentFormRef = React.useRef(currentForm);
+  currentFormRef.current = currentForm;
+
+  const handleOpenImportDialog = React.useCallback(() => {
+    setImportJsonText('');
+    setImportError(null);
+    setShowImportDialog(true);
+  }, []);
+
+  const handlePasteImportClipboard = React.useCallback(async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setImportJsonText(text);
+      setImportError(null);
+    } catch {
+      toast.error(t('settings.mcp.page.toast.clipboardReadFailed'));
+    }
+  }, [t]);
+
+  const handleImportJson = React.useCallback(() => {
+    const outcome = parseImportedMcpSnippet(importJsonText, { fallbackName: draftName });
+    if (!outcome.ok) {
+      setImportError(outcome.error);
+      return;
+    }
+
+    const next = applyImportedMcpToDraft(outcome, { name: draftName }, { isNewServer });
+
+    setDraftName(next.name);
+    // SAFETY: the importer only ever reports one of the two transports.
+    setMcpType(next.type as 'local' | 'remote');
+    setCommand(next.command ?? []);
+    setCwd(next.cwd ?? '');
+    setUrl(next.url ?? '');
+    setEnvEntries(next.environment ?? []);
+    setHeaderEntries(next.headers ?? []);
+    setTimeoutStartup(next.timeoutStartup ?? '');
+    setTimeoutCatalog(next.timeoutCatalog ?? '');
+    setTimeoutExecution(next.timeoutExecution ?? '');
+    setCodemode(next.codemode ?? 'default');
+    setPool(next.pool ?? 'default');
+    setEnabled(next.disabled !== true);
+    setProtocol(next.protocol ?? 'auto');
+    setOauthAuthServerMetadataUrl(next.oauthAuthServerMetadataUrl ?? '');
+    setCarriedOAuth(outcome.type === 'remote' && outcome.oauthEnabled
+      ? {
+        oauthEnabled: true,
+        oauthClientId: outcome.oauthClientId,
+        oauthClientSecret: outcome.oauthClientSecret,
+        oauthScope: outcome.oauthScope,
+        oauthRedirectUri: outcome.oauthRedirectUri,
+        oauthCallbackPort: outcome.oauthCallbackPort,
+      }
+      : MCP_DRAFT_OAUTH_UNSET);
+
+    setShowImportDialog(false);
+    setImportJsonText('');
+    setImportError(null);
+
+    toast.success(t('settings.mcp.page.toast.configImported'));
+  }, [importJsonText, draftName, isNewServer, t]);
+
+  React.useEffect(() => {
+    if (isNewServer && mcpDraft) {
+      hydratedSelectionRef.current = null;
+      setDraftName(mcpDraft.name);
+      setDraftScope(mcpDraft.scope || 'user');
+      setMcpType(mcpDraft.type);
+      setCommand(mcpDraft.command);
+      setCwd(mcpDraft.cwd ?? '');
+      setUrl(mcpDraft.url);
+      setEnvEntries(mcpDraft.environment);
+      setHeaderEntries(mcpDraft.headers);
+      setTimeoutStartup(mcpDraft.timeoutStartup);
+      setTimeoutCatalog(mcpDraft.timeoutCatalog);
+      setTimeoutExecution(mcpDraft.timeoutExecution);
+      setCodemode(mcpDraft.codemode);
+      setPool(mcpDraft.pool ?? 'default');
+      setProtocol(mcpDraft.protocol);
+      setOauthAuthServerMetadataUrl(mcpDraft.oauthAuthServerMetadataUrl);
+      setCarriedOAuth({
+        oauthEnabled: mcpDraft.oauthEnabled,
+        oauthClientId: mcpDraft.oauthClientId,
+        oauthClientSecret: mcpDraft.oauthClientSecret,
+        oauthScope: mcpDraft.oauthScope,
+        oauthRedirectUri: mcpDraft.oauthRedirectUri,
+        oauthCallbackPort: mcpDraft.oauthCallbackPort,
+      });
+      setEnabled(!mcpDraft.disabled);
+      setIsAdvancedRemoteOptionsOpen(false);
+      savedRef.current = {
+        mcpType: mcpDraft.type, command: mcpDraft.command, cwd: mcpDraft.type === 'local' ? (mcpDraft.cwd ?? '') : '',
+        url: mcpDraft.url,
+        envEntries: mcpDraft.environment,
+        headerEntries: mcpDraft.headers,
+        timeoutStartup: mcpDraft.timeoutStartup,
+        timeoutCatalog: mcpDraft.timeoutCatalog,
+        timeoutExecution: mcpDraft.timeoutExecution,
+        codemode: mcpDraft.codemode,
+        pool: mcpDraft.pool ?? 'default',
+        protocol: mcpDraft.protocol,
+        oauthAuthServerMetadataUrl: mcpDraft.oauthAuthServerMetadataUrl,
+        enabled: !mcpDraft.disabled,
+      };
+      return;
+    }
+    if (selectedServer) {
+      setDraftScope(selectedServer.scope === 'project' ? 'project' : 'user');
+      const envArr = envRecordToArray(selectedServer.environment);
+      // SAFETY: `type` discriminates the union the MCP route answers with.
+      const remoteServer = selectedServer.type === 'remote' ? selectedServer : null;
+      const headersArr = envRecordToArray(remoteServer?.headers);
+      const serverType = selectedServer.type;
+      const cmd = serverType === 'local' ? (selectedServer.command ?? []) : [];
+      const nextCwd = serverType === 'local' ? (selectedServer.cwd ?? '') : '';
+      const u = remoteServer?.url ?? '';
+      const nextStartup = msField(selectedServer.timeout?.startup);
+      const nextCatalog = msField(selectedServer.timeout?.catalog);
+      const nextExecution = msField(selectedServer.timeout?.execution);
+      const nextCodemode = codemodeChoiceOf(selectedServer.codemode);
+      const nextPool = poolChoiceOf(selectedServer.pool);
+      const nextProtocol = selectedServer.protocol ?? 'auto';
+      const nextCarriedOAuth = readCarriedOAuth(remoteServer?.oauth);
+      const nextAuthServerMetadataUrl = remoteServer && remoteServer.oauth
+        ? remoteServer.oauth.auth_server_metadata_url ?? ''
+        : '';
+      const nextEnabled = selectedServer.disabled !== true;
+      setCarriedOAuth(nextCarriedOAuth);
+      const dirty = savedRef.current !== null && JSON.stringify(savedRef.current) !== JSON.stringify(currentFormRef.current);
+      if (hydratedSelectionRef.current === selectionKey && dirty) return;
+      hydratedSelectionRef.current = selectionKey;
+
+      setMcpType(serverType);
+      setCommand(cmd);
+      setCwd(nextCwd);
+      setUrl(u);
+      setEnvEntries(envArr);
+      setHeaderEntries(headersArr);
+      setTimeoutStartup(nextStartup);
+      setTimeoutCatalog(nextCatalog);
+      setTimeoutExecution(nextExecution);
+      setCodemode(nextCodemode);
+      setPool(nextPool);
+      setProtocol(nextProtocol);
+      setOauthAuthServerMetadataUrl(nextAuthServerMetadataUrl);
+      setEnabled(nextEnabled);
+      setIsAdvancedRemoteOptionsOpen(false);
+      savedRef.current = {
+        mcpType: serverType,
+        command: cmd,
+        cwd: nextCwd,
+        url: u,
+        envEntries: envArr,
+        headerEntries: headersArr,
+        timeoutStartup: nextStartup,
+        timeoutCatalog: nextCatalog,
+        timeoutExecution: nextExecution,
+        codemode: nextCodemode,
+        pool: nextPool,
+        protocol: nextProtocol,
+        oauthAuthServerMetadataUrl: nextAuthServerMetadataUrl,
+        enabled: nextEnabled,
+      };
+    }
+  }, [selectedServer, selectedMcpName, currentDirectory, isNewServer, mcpDraft, selectionKey]);
+
+  const authServerMetadataUrlError = React.useMemo(() => {
+    const trimmed = oauthAuthServerMetadataUrl.trim();
+    if (!trimmed || isAbsoluteHttpUrl(trimmed)) return null;
+    return t('settings.mcp.page.advanced.oauthMetadataUrlInvalid');
+  }, [oauthAuthServerMetadataUrl, t]);
+
+  const advancedSummary = React.useMemo(() => {
+    const parts: string[] = [];
+    if (mcpType === 'remote' && headerEntries.length > 0) {
+      parts.push(`${headerEntries.length} ${t('settings.mcp.page.advanced.headers')}`);
+    }
+    const startup = mcpType === 'local' ? formatDuration(timeoutStartup) : null;
+    if (startup) parts.push(t('settings.mcp.page.advanced.summary.startup', { value: startup }));
+    const catalog = formatDuration(timeoutCatalog);
+    if (catalog) parts.push(t('settings.mcp.page.advanced.summary.catalog', { value: catalog }));
+    const execution = formatDuration(timeoutExecution);
+    if (execution) parts.push(t('settings.mcp.page.advanced.summary.execution', { value: execution }));
+    if (codemode === 'on') parts.push(t('settings.mcp.page.advanced.summary.codemodeOn'));
+    if (codemode === 'off') parts.push(t('settings.mcp.page.advanced.summary.codemodeOff'));
+    if (pool === 'on') parts.push(t('settings.mcp.page.advanced.summary.poolOn'));
+    if (pool === 'off') parts.push(t('settings.mcp.page.advanced.summary.poolOff'));
+    if (mcpType === 'local' && cwd.trim()) parts.push(cwd.trim());
+    if (protocol !== 'auto') parts.push(t(MCP_PROTOCOL_LABEL_KEYS[protocol]));
+    return parts.join(' · ');
+  }, [codemode, cwd, headerEntries.length, mcpType, pool, protocol, t, timeoutCatalog, timeoutExecution, timeoutStartup]);
+
+  const connectionKindTabs = React.useMemo<SortableTabsStripItem[]>(() => [
+    {
+      id: 'local',
+      label: t('settings.mcp.page.connection.kindCommand'),
+      icon: <Icon name="terminal" className="h-3.5 w-3.5" />,
+    },
+    {
+      id: 'remote',
+      label: t('settings.mcp.page.connection.kindLink'),
+      icon: <Icon name="global" className="h-3.5 w-3.5" />,
+    },
+  ], [t]);
+
+  const focusUrlFieldRef = React.useRef(false);
+  const urlFieldRef = React.useCallback((field: HTMLInputElement | null) => {
+    if (!field || !focusUrlFieldRef.current) return;
+    focusUrlFieldRef.current = false;
+    field.focus();
+    field.setSelectionRange(field.value.length, field.value.length);
+  }, []);
+
+  const handleDetectedUrl = React.useCallback((candidate: string, editing: boolean) => {
+    focusUrlFieldRef.current = editing;
+    setMcpType('remote');
+    setUrl(candidate);
+    setCommand([]);
+  }, []);
+
+  const handleUrlChange = React.useCallback((next: string) => {
+    setUrl(next);
+    const trimmed = next.trim();
+    if (trimmed && !/^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) && /\s/.test(trimmed)) {
+      setMcpType('local');
+      setCommand(parseShellCommand(trimmed));
+      setUrl('');
+    }
+  }, []);
+
+  const buildDraft = (name: string): McpDraft => ({
+    name,
+    scope: draftScope,
+    type: mcpType,
+    command,
+    cwd: mcpType === 'local' ? cwd : '',
+    url,
+    environment: envEntries,
+    headers: headerEntries,
+    ...carriedOAuth,
+    oauthAuthServerMetadataUrl: mcpType === 'remote' ? oauthAuthServerMetadataUrl : '',
+    protocol,
+    timeoutStartup,
+    timeoutCatalog,
+    timeoutExecution,
+    codemode,
+    pool,
+    disabled: !enabled,
+  });
+
+  const save = async (): Promise<AutosaveResult> => {
+    const saved = savedRef.current;
+    if (isNewServer || !saved || !selectedMcpName) return AUTOSAVE_UNCHANGED;
+    if (JSON.stringify(saved) === JSON.stringify(currentForm)) return AUTOSAVE_UNCHANGED;
+
+    if (!nodeIdOfLocation(currentDirectory) && mcpType === 'local' && command.filter(Boolean).length === 0) {
+      return autosaveFailed(t('settings.mcp.page.toast.localCommandRequired'));
+    }
+    if (!nodeIdOfLocation(currentDirectory) && mcpType === 'remote' && !url.trim()) {
+      return autosaveFailed(t('settings.mcp.page.toast.remoteUrlRequired'));
+    }
+    if (mcpType === 'remote' && authServerMetadataUrlError) {
+      return autosaveFailed(authServerMetadataUrlError);
+    }
+
+    const result = await updateMcp(selectedMcpName, buildDraft(selectedMcpName), currentDirectory);
+    if (!result.ok) return autosaveFailed(t('settings.mcp.page.toast.saveFailed'));
+    if (selectionRef.current !== selectionKey) return AUTOSAVE_SAVED;
+
+    savedRef.current = currentForm;
+    await refreshStatus({ directory: currentDirectory, silent: true });
+    if (result.reloadFailed) {
+      return autosaveFailed(result.warning || result.message || t('settings.mcp.page.toast.savedReloadFailed'));
+    }
+    return AUTOSAVE_SAVED;
+  };
+
+  const autosave = useAutosave(save);
+  const { requestSave } = autosave;
+
+  const handleCreate = async () => {
+    const name = draftName.trim();
+    if (!name) { toast.error(t('settings.mcp.page.toast.nameRequired')); return; }
+    if (mcpServers.some((s) => s.name === name)) {
+      toast.error(t('settings.mcp.page.toast.serverNameExists')); return;
+    }
+    if (mcpType === 'local' && command.filter(Boolean).length === 0) {
+      toast.error(t('settings.mcp.page.toast.localCommandRequired')); return;
+    }
+    if (mcpType === 'remote' && !url.trim()) {
+      toast.error(t('settings.mcp.page.toast.remoteUrlRequired')); return;
+    }
+    if (mcpType === 'remote' && authServerMetadataUrlError) {
+      toast.error(authServerMetadataUrlError); return;
+    }
+
+    setIsCreating(true);
+    const { runtimeActive, draftActive } = captureDraftGuard(mcpDraft, () => useMcpConfigStore.getState().mcpDraft);
+    try {
+      const result = await createMcp(buildDraft(name), currentDirectory);
+      if (!draftActive()) return;
+      setMcpDraft(null);
+      setSelectedMcp(name);
+      await refreshStatus({ directory: currentDirectory, silent: true });
+      if (!runtimeActive()) return;
+      if (result.reloadFailed) {
+        toast.warning(result.message || t('settings.mcp.page.toast.serverCreatedReloadFailed'), {
+          description: result.warning || t('settings.mcp.page.toast.retryRefreshHint'),
+        });
+      } else {
+        toast.success(result.message || t('settings.mcp.page.toast.serverCreatedReloading'));
+      }
+    } catch (err) {
+      if (!runtimeActive()) return;
+      toast.error(err instanceof Error ? err.message : t('settings.mcp.page.toast.unexpectedError'));
+    } finally {
+      setIsCreating(false);
+    }
+  };
+
+  const handleCancelCreate = () => {
+    setMcpDraft(null);
+    setSelectedMcp(null);
+  };
+
+  const handleDelete = async () => {
+    if (!selectedMcpName) return;
+    setIsDeleting(true);
+    const result = await deleteMcp(selectedMcpName, currentDirectory);
+    if (result.ok) {
+      if (result.reloadFailed) {
+        toast.warning(result.message || t('settings.mcp.page.toast.serverDeletedReloadFailed', { name: selectedMcpName }), {
+          description: result.warning || t('settings.mcp.page.toast.refreshListIfStale'),
+        });
+      } else {
+        toast.success(result.message || t('settings.mcp.page.toast.serverDeleted', { name: selectedMcpName }));
+      }
+      setShowDeleteConfirm(false);
+    } else toast.error(t('settings.mcp.page.toast.deleteFailed'));
+    setIsDeleting(false);
+  };
+
+  const runtimeStatus = selectedMcpName ? mcpStatus[selectedMcpName] : undefined;
+  const runtimeStatusName = runtimeStatus?.status.status;
+  const blocked = selectedMcpName ? isBlocked(`mcp:${selectedMcpName}`) : false;
+  // external: #5934 Connected MCP transports can still require OAuth tool authorization.
+  const oauthConfigured = selectedServer?.type === 'remote' && selectedServer.oauth !== false;
+  const oauthIntegration = useMcpOAuthIntegration(
+    selectedMcpName ?? '',
+    currentDirectory,
+    runtimeStatusName === 'failed' || oauthConfigured,
+  );
+  const [signInAgain, setSignInAgain] = React.useState<{ server: string; run: number } | null>(null);
+  React.useEffect(() => {
+    setSignInAgain(null);
+  }, [selectedMcpName]);
+  const [oauthSignInActive, setOAuthSignInActive] = React.useState(false);
+
+  const { reconnecting, skipReconnect } = useMcpSavedOAuthReconnect(
+    runtimeActionKey, currentDirectory, runtimeStatus, oauthIntegration,
+    oauthConfigured && enabled && !selectedServer.disabled && !blocked && policyStatus === 'ready'
+      && !signInAgain && !oauthSignInActive && !isConnecting && !isTestingConnection,
+  );
+
+  const handleOAuthConnected = async () => {
+    if (!selectedMcpName) return;
+    skipReconnect();
+    setSignInAgain(null);
+    try {
+      await connectMcp(selectedMcpName, currentDirectory);
+      toast.success(t('settings.mcp.page.toast.connected'));
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : t('settings.mcp.page.toast.connectionTestFailed'));
+    }
+  };
+
+  const handleToggleConnect = async () => {
+    if (!selectedMcpName || reconnecting) return;
+    skipReconnect();
+    setIsConnecting(true);
+    try {
+      const isConnected = mcpStatus[selectedMcpName]?.status.status === 'connected';
+      if (isConnected) {
+        await disconnectMcp(selectedMcpName, currentDirectory);
+        toast.success(t('settings.mcp.page.toast.disconnected'));
+      } else {
+        await connectMcp(selectedMcpName, currentDirectory);
+        await refreshStatus({ directory: currentDirectory, silent: true });
+        const nextStatus = useMcpStore.getState().getStatusForDirectory(currentDirectory)[selectedMcpName];
+        const nextStatusName = nextStatus?.status.status;
+        if (nextStatusName === 'connected') {
+          toast.success(t('settings.mcp.page.toast.connected'));
+        } else if (nextStatusName === 'needs_auth') {
+          toast.message(t('settings.mcp.page.toast.connectionNeedsAuthorization'));
+        } else if (nextStatusName === 'failed') {
+          toast.error(readMcpStatusError(nextStatus) || t('settings.mcp.page.toast.connectionFailed'));
+        } else {
+          toast.message(t('settings.mcp.page.toast.connectionAttemptFinished'));
+        }
+        return;
+      }
+      await refreshStatus({ directory: currentDirectory, silent: true });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t('settings.mcp.page.toast.connectionFailed'));
+    } finally {
+      setIsConnecting(false);
+    }
+  };
+
+  React.useEffect(() => {
+    void refreshStatus({ directory: currentDirectory, silent: true });
+  }, [currentDirectory, refreshStatus]);
+
+  React.useEffect(() => {
+    setIsConnecting(false);
+    setIsTestingConnection(false);
+  }, [runtimeActionKey]);
+
+  const handleTestConnection = React.useCallback(async () => {
+    if (!selectedMcpName || reconnecting) return;
+
+    skipReconnect();
+    setIsTestingConnection(true);
+    try {
+      const result = await testConnectionMcp(selectedMcpName, currentDirectory);
+      const nextStatusName = result.status?.status.status;
+
+      if (result.warning) {
+        toast.warning(result.warning);
+      } else if (nextStatusName === 'connected') {
+        toast.success(t('settings.mcp.page.toast.connectionTestSucceeded'));
+      } else if (nextStatusName === 'needs_auth') {
+        toast.message(t('settings.mcp.page.toast.connectionNeedsAuthorization'));
+      } else if (nextStatusName === 'failed') {
+        toast.error(readMcpStatusError(result.status) || result.error || t('settings.mcp.page.toast.connectionTestFailed'));
+      } else if (result.error) {
+        toast.error(result.error);
+      } else {
+        toast.message(t('settings.mcp.page.toast.connectionTestFinished'));
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t('settings.mcp.page.toast.connectionTestFailed'));
+    } finally {
+      setIsTestingConnection(false);
+    }
+  }, [currentDirectory, reconnecting, selectedMcpName, skipReconnect, t, testConnectionMcp]);
+
+  if (!selectedMcpName) {
+    return <McpGrid />;
+  }
+
+  const runtimeDiagnostic = mcpDiagnostics[selectedMcpName];
+  const effectiveStatusName = blocked
+    ? 'blocked'
+    : runtimeStatus ? runtimeStatusName : runtimeDiagnostic?.status;
+  const effectiveStatusError = runtimeStatus ? readMcpStatusError(runtimeStatus) : runtimeDiagnostic?.error;
+  const isConnected = runtimeStatusName === 'connected';
+  const offersSignInAgain = effectiveStatusName === 'failed' && oauthIntegration !== null;
+  // external: #5934 Connected OAuth servers still offer authorization.
+  const offersAuthorize = Boolean(oauthIntegration)
+    && !offersSignInAgain
+    && effectiveStatusName !== 'needs_auth'
+    && effectiveStatusName !== 'blocked';
+  const signInAgainRun = signInAgain?.server === selectedMcpName ? signInAgain.run : 0;
+
+  const runtimeDescription = getStatusDescription(effectiveStatusName, t, effectiveStatusError);
+  const getStatusLabel = (status: string) => {
+    switch (status) {
+      case 'connected':
+        return t('settings.mcp.page.status.label.connected');
+      case 'failed':
+        return t('settings.mcp.page.status.label.failed');
+      case 'needs_auth':
+        return t('settings.mcp.page.status.label.needsAuth');
+      case 'blocked':
+        return t('settings.mcp.grid.status.blockedByPolicy');
+      default:
+        return status;
+    }
+  };
+
+  return (
+    <>
+      <SettingsPageLayout
+        title={isNewServer ? t('settings.mcp.page.header.newServer') : selectedMcpName}
+        titleLeading={(
+          <SettingsBackButton
+            label={t('settings.mcp.page.back')}
+            onClick={() => {
+              setMcpDraft(null);
+              setSelectedMcp(null);
+            }}
+          />
+        )}
+        titleAccessory={!isNewServer ? (
+          <StatusBadge
+            status={effectiveStatusName}
+            enabled={enabled}
+            getStatusLabel={getStatusLabel}
+            variant="pill"
+          />
+        ) : undefined}
+        description={isNewServer
+          ? t('settings.mcp.page.header.configureNewServer')
+          : t('settings.mcp.page.header.transport', { type: mcpType === 'local' ? t('settings.mcp.page.transport.local') : t('settings.mcp.page.transport.remote') })}
+        headerEnd={!isNewServer ? (
+          <div className="flex flex-wrap items-center gap-2">
+          {offersSignInAgain ? (
+            <Button
+              size="sm"
+              onClick={() => setSignInAgain({ server: selectedMcpName, run: signInAgainRun + 1 })}
+              disabled={!enabled || reconnecting}
+            >
+              {t('settings.mcp.page.actions.signInAgain')}
+            </Button>
+          ) : (
+            <Button
+              variant={isConnected ? 'outline' : 'default'}
+              size="sm"
+              onClick={handleToggleConnect}
+              disabled={isConnecting || reconnecting || !enabled || blocked}
+              aria-busy={isConnecting}
+            >
+              <ButtonFeedback state={isConnecting ? 'pending' : null}>{isConnected ? t('settings.mcp.page.actions.disconnect') : t('settings.mcp.page.actions.connect')}</ButtonFeedback>
+            </Button>
+          )}
+          {offersAuthorize && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setSignInAgain({ server: selectedMcpName, run: signInAgainRun + 1 })}
+              disabled={!enabled || reconnecting}
+            >
+              {t('settings.mcp.page.actions.authorize')}
+            </Button>
+          )}
+          {isConnected && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => void handleTestConnection()}
+              disabled={isTestingConnection || reconnecting || !enabled}
+              aria-busy={isTestingConnection}
+            >
+              <ButtonFeedback state={isTestingConnection ? 'pending' : null}>{t('settings.mcp.page.actions.test')}</ButtonFeedback>
+            </Button>
+          )}
+        </div>
+      ) : undefined}
+      onBlurCapture={autosave.onBlurCapture}
+    >
+
+
+
+        {!isNewServer && selectedServer && (
+          <SettingsLegacyFormatNote legacy={selectedServer.legacy === true} path={selectedServer.path} />
+        )}
+
+        {!isNewServer && (shouldShowFullStatusCard(effectiveStatusName) || signInAgainRun > 0 || oauthSignInActive) && (
+          <SettingsSection>
+            <div className={cn('rounded-lg p-3', statusCardClass(effectiveStatusName))}>
+              <div className="space-y-4">
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className={SETTINGS_FIELD_LABEL_CLASS}>{t('settings.mcp.page.status.runtimeStatus')}</span>
+                    <StatusBadge status={effectiveStatusName} enabled={enabled} getStatusLabel={getStatusLabel} />
+                    {!isConnected && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="ms-auto"
+                        onClick={() => void handleTestConnection()}
+                        disabled={isTestingConnection || reconnecting || !enabled || blocked}
+                        aria-busy={isTestingConnection}
+                      >
+                        <ButtonFeedback state={isTestingConnection ? 'pending' : null}>{t('settings.mcp.page.actions.testConnection')}</ButtonFeedback>
+                      </Button>
+                    )}
+                  </div>
+                  <p className="typography-meta text-muted-foreground">{runtimeDescription}</p>
+                  <p className="typography-micro text-muted-foreground">
+                    {draftScope === 'project'
+                      ? t('settings.mcp.page.status.projectScopedTo', { directory: currentDirectory ?? t('settings.mcp.page.status.activeProject') })
+                      : t('settings.mcp.page.status.userScoped')}
+                  </p>
+                </div>
+
+                {!reconnecting && (effectiveStatusName === 'needs_auth' || signInAgainRun > 0 || oauthSignInActive) && (
+                  <McpOAuthSignIn
+                    key={signInAgainRun}
+                    serverName={selectedMcpName}
+                    directory={currentDirectory}
+                    onConnected={handleOAuthConnected}
+                    onActiveChange={setOAuthSignInActive}
+                    autoStart={signInAgainRun > 0}
+                    showStartButton={signInAgainRun === 0}
+                    connectLabel={signInAgainRun === 0 ? t('settings.mcp.page.actions.signIn') : undefined}
+                  />
+                )}
+
+              </div>
+            </div>
+          </SettingsSection>
+        )}
+
+        <SettingsSection
+          title={t('settings.mcp.page.server.title')}
+          settingsItem="mcp.server"
+          contentClassName="space-y-0"
+          titleAccessory={isNewServer ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleOpenImportDialog}
+              type="button"
+              title={t('settings.mcp.page.server.importJsonTitle')}
+            >
+              <Icon name="file-code" className="h-3.5 w-3.5" />
+              {t('settings.mcp.page.server.importJson')}
+            </Button>
+          ) : null}
+        >
+
+            {isNewServer && (
+              <SettingsFieldRow
+                label={t('settings.mcp.page.server.name')}
+                controlClassName="flex-wrap @xl:w-auto @xl:flex-1"
+              >
+                  <Input
+                    value={draftName}
+                    onChange={(e) => setDraftName(normalizeMcpServerName(e.target.value))}
+                    placeholder={t('settings.mcp.page.server.namePlaceholder')}
+                    className="w-48 min-w-0 max-w-full shrink font-mono px-2"
+                    inputSize="compact"
+                    autoFocus
+                  />
+                  <Select value={draftScope} onValueChange={(value) => setDraftScope(value as McpScope)}>
+                    <SelectTrigger className="min-w-0 max-w-full">
+                      <Icon
+                        name={draftScope === 'user' ? 'user-3' : 'folder'}
+                        className="h-3.5 w-3.5 shrink-0"
+                      />
+                      <span className="truncate">
+                        {draftScope === 'user'
+                          ? t('settings.mcp.page.scope.everywhere')
+                          : t('settings.mcp.page.scope.thisProject')}
+                      </span>
+                    </SelectTrigger>
+                    <SelectContent align="end">
+                      <SelectItem value="user">
+                        <div className="flex items-center gap-2">
+                          <Icon name="user-3" className="h-3.5 w-3.5" />
+                          <span>{t('settings.mcp.page.scope.everywhere')}</span>
+                        </div>
+                      </SelectItem>
+                      <SelectItem value="project" disabled={!hasSettingsCheckout(currentDirectory)}>
+                        <div className="flex items-center gap-2">
+                          <Icon name="folder" className="h-3.5 w-3.5" />
+                          <span>{t('settings.mcp.page.scope.thisProject')}</span>
+                        </div>
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+              </SettingsFieldRow>
+            )}
+
+            <SettingsCheckboxRow
+              control={isNewServer ? 'checkbox' : 'switch'}
+              checked={enabled}
+              onChange={(next) => {
+                setEnabled(next);
+                requestSave();
+              }}
+              label={t('settings.mcp.page.server.enable')}
+              ariaLabel={t('settings.mcp.page.server.enableAria')}
+            />
+
+        </SettingsSection>
+
+        <SettingsSection
+          title={t('settings.mcp.page.connection.title')}
+          description={t('settings.mcp.page.connection.description')}
+          settingsItem="mcp.command"
+          contentClassName="space-y-3"
+        >
+            <div className="flex">
+              <SortableTabsStrip
+                items={connectionKindTabs}
+                activeId={mcpType}
+                onSelect={(id) => {
+                  setMcpType(id as 'local' | 'remote');
+                  requestSave();
+                }}
+                layoutMode="scrollable"
+                intrinsicWidth
+                variant="active-pill"
+                pillSize="form"
+                activePillButtonClassName="px-3"
+                className="h-8 flex-none"
+              />
+            </div>
+
+            {mcpType === 'local' ? (
+              <CommandTextarea
+                value={command}
+                onChange={setCommand}
+                preview={(count) => t('settings.mcp.page.connection.previewArgs', { count })}
+                onDetectUrl={handleDetectedUrl}
+              />
+            ) : (
+              <Input
+                value={url}
+                ref={urlFieldRef}
+                onChange={(e) => handleUrlChange(e.target.value)}
+                placeholder={t('settings.mcp.page.connection.serverUrlPlaceholder')}
+                className="font-mono typography-meta"
+              />
+            )}
+
+            <p className="typography-micro text-muted-foreground">
+              {mcpType === 'local'
+                ? t('settings.mcp.page.connection.hintCommand')
+                : t('settings.mcp.page.connection.hintLink')}
+            </p>
+        </SettingsSection>
+
+        <SettingsSection
+            title={t('settings.mcp.page.advanced.title')}
+            settingsItem="mcp.advanced"
+          >
+              <Collapsible
+                open={isAdvancedRemoteOptionsOpen}
+                onOpenChange={setIsAdvancedRemoteOptionsOpen}
+              >
+                <CollapsibleTrigger className="oc-control-focus focus-visible:ring-0 hover:bg-transparent flex w-full items-center justify-between py-0.5 group">
+                  <div className="flex items-center gap-1.5 text-start">
+                    <span className="typography-ui-label font-normal text-foreground">{t('settings.mcp.page.advanced.configure')}</span>
+                    {advancedSummary && (
+                      <span className="typography-micro text-muted-foreground">
+                        ({advancedSummary})
+                      </span>
+                    )}
+                  </div>
+                  <Icon name="arrow-down-s" className={cn('size-4 text-muted-foreground transition-[color,transform] duration-150 group-hover:text-foreground motion-reduce:transition-none', !isAdvancedRemoteOptionsOpen && '-rotate-90 rtl:rotate-90')} />
+                </CollapsibleTrigger>
+                <CollapsibleContent className="pt-2">
+                  <div className="space-y-4">
+                    <div className="flex flex-col gap-2 @xl:flex-row @xl:items-center @xl:gap-8">
+                      <div className="flex min-w-0 flex-row items-center gap-1 @xl:w-56 shrink-0">
+                        <span className={SETTINGS_FIELD_LABEL_CLASS}>{t('settings.mcp.page.advanced.protocol')}</span>
+                        <SettingsInfoHint>{t('settings.mcp.page.advanced.protocolHint')}</SettingsInfoHint>
+                      </div>
+                      <Select
+                        value={protocol}
+                        onValueChange={(value) => {
+                          const next = MCP_PROTOCOLS.find((option) => option === value);
+                          if (!next) return;
+                          setProtocol(next);
+                          requestSave();
+                        }}
+                      >
+                        <SelectTrigger
+                          className="w-fit max-w-[16rem]"
+                          aria-label={t('settings.mcp.page.advanced.protocol')}
+                        >
+                          <span className="truncate">{t(MCP_PROTOCOL_LABEL_KEYS[protocol])}</span>
+                        </SelectTrigger>
+                        <SelectContent>
+                          {MCP_PROTOCOLS.map((option) => (
+                            <SelectItem key={option} value={option}>
+                              {t(MCP_PROTOCOL_LABEL_KEYS[option])}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-2">
+                      {mcpType === 'local' && (
+                        <div className="flex flex-col gap-2 @xl:flex-row @xl:items-center @xl:gap-8">
+                          <div className="flex min-w-0 flex-row items-center gap-1 @xl:w-56 shrink-0">
+                            <span className={SETTINGS_FIELD_LABEL_CLASS}>{t('settings.mcp.page.advanced.timeoutStartupMs')}</span>
+                            <SettingsInfoHint>{t('settings.mcp.page.advanced.timeoutStartupHint')}</SettingsInfoHint>
+                          </div>
+                          <Input
+                            type="number"
+                            min="1"
+                            step="1"
+                            value={timeoutStartup}
+                            onChange={(e) => setTimeoutStartup(e.target.value)}
+                            placeholder="5000"
+                            className="w-32 font-mono px-2"
+                            inputSize="compact"
+                            data-bwignore="true"
+                            data-1p-ignore="true"
+                          />
+                        </div>
+                      )}
+
+                      <div className="flex flex-col gap-2 @xl:flex-row @xl:items-center @xl:gap-8">
+                        <div className="flex min-w-0 flex-row items-center gap-1 @xl:w-56 shrink-0">
+                          <span className={SETTINGS_FIELD_LABEL_CLASS}>{t('settings.mcp.page.advanced.timeoutCatalogMs')}</span>
+                          <SettingsInfoHint>{t('settings.mcp.page.advanced.timeoutCatalogHint')}</SettingsInfoHint>
+                        </div>
+                        <Input
+                          type="number"
+                          min="1"
+                          step="1"
+                          value={timeoutCatalog}
+                          onChange={(e) => setTimeoutCatalog(e.target.value)}
+                          placeholder="30000"
+                          className="w-32 font-mono px-2"
+                          inputSize="compact"
+                          data-bwignore="true"
+                          data-1p-ignore="true"
+                        />
+                      </div>
+
+                      <div className="flex flex-col gap-2 @xl:flex-row @xl:items-center @xl:gap-8">
+                        <div className="flex min-w-0 flex-row items-center gap-1 @xl:w-56 shrink-0">
+                          <span className={SETTINGS_FIELD_LABEL_CLASS}>{t('settings.mcp.page.advanced.timeoutExecutionMs')}</span>
+                          <SettingsInfoHint>{t('settings.mcp.page.advanced.timeoutExecutionHint')}</SettingsInfoHint>
+                        </div>
+                        <Input
+                          type="number"
+                          min="1"
+                          step="1"
+                          value={timeoutExecution}
+                          onChange={(e) => setTimeoutExecution(e.target.value)}
+                          placeholder="30000"
+                          className="w-32 font-mono px-2"
+                          inputSize="compact"
+                          data-bwignore="true"
+                          data-1p-ignore="true"
+                        />
+                      </div>
+                    </div>
+
+                    <McpAdvancedSharingFields
+                      mcpType={mcpType}
+                      codemode={codemode}
+                      onCodemodeChange={setCodemode}
+                      pool={pool}
+                      onPoolChange={setPool}
+                      cwd={cwd}
+                      onCwdChange={setCwd}
+                      onCommit={requestSave}
+                    />
+
+                    {mcpType === 'remote' && (
+                    <div>
+                      <SettingsGroupTitle as="div" className="mb-2">
+                        {t('settings.mcp.page.advanced.requestHeaders')}
+                        {headerEntries.length > 0 && (
+                          <span className="ms-1.5 typography-micro text-muted-foreground font-normal">({headerEntries.length})</span>
+                        )}
+                      </SettingsGroupTitle>
+                      <EnvEditor
+                        value={headerEntries}
+                        onChange={setHeaderEntries}
+                        onCommit={requestSave}
+                        keyTransform={(value) => value.trimStart()}
+                        keyPlaceholder={t('settings.mcp.page.advanced.headerNamePlaceholder')}
+                        keyInputClassName="font-mono typography-meta"
+                        pasteLabel={t('settings.mcp.page.advanced.pasteHeaders')}
+                        pasteTitle={t('settings.mcp.page.advanced.pasteHeadersTitle')}
+                      />
+                    </div>
+                    )}
+
+                    {mcpType === 'remote' && (
+                    <div>
+                      <SettingsGroupTitle as="div" className="mb-2">
+                        {t('settings.mcp.page.advanced.oauth')}
+                      </SettingsGroupTitle>
+                      <div className="flex flex-col gap-2 @xl:flex-row @xl:items-center @xl:gap-8">
+                        <div className="flex min-w-0 flex-row items-center gap-1 @xl:w-56 shrink-0">
+                          <span className={SETTINGS_FIELD_LABEL_CLASS}>{t('settings.mcp.page.advanced.oauthMetadataUrl')}</span>
+                          <SettingsInfoHint>{t('settings.mcp.page.advanced.oauthMetadataUrlHint')}</SettingsInfoHint>
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <Input
+                            type="url"
+                            value={oauthAuthServerMetadataUrl}
+                            onChange={(e) => setOauthAuthServerMetadataUrl(e.target.value)}
+                            placeholder={t('settings.mcp.page.advanced.oauthMetadataUrlPlaceholder')}
+                            aria-label={t('settings.mcp.page.advanced.oauthMetadataUrl')}
+                            aria-invalid={authServerMetadataUrlError ? true : undefined}
+                            className="w-full max-w-[24rem] font-mono typography-meta px-2"
+                            inputSize="compact"
+                            data-bwignore="true"
+                            data-1p-ignore="true"
+                          />
+                          {authServerMetadataUrlError && (
+                            <p className="typography-micro text-[var(--status-error)]">{authServerMetadataUrlError}</p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    )}
+
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+        </SettingsSection>
+
+        {mcpType === 'local' && (
+        <SettingsSection
+          title={t('settings.mcp.page.env.title')}
+          description={t('settings.mcp.page.env.description')}
+          titleAccessory={
+            envEntries.length > 0 ? (
+              <span className="typography-micro text-muted-foreground font-normal">
+                ({envEntries.length})
+              </span>
+            ) : null
+          }
+          settingsItem="mcp.environment"
+        >
+            {envEntries.length === 0 ? (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setEnvEntries([{ key: '', value: '' }])}
+              >
+                <Icon name="add" className="h-3.5 w-3.5" />
+                {t('settings.mcp.page.env.addEnvironmentVariable')}
+              </Button>
+            ) : (
+              <EnvEditor
+                value={envEntries}
+                onChange={setEnvEntries}
+                onCommit={requestSave}
+                keyPlaceholder={t('settings.mcp.page.env.keyPlaceholder')}
+                pasteLabel={t('settings.mcp.page.env.pasteEnv')}
+                pasteTitle={t('settings.mcp.page.env.pasteEnvTitle')}
+              />
+            )}
+        </SettingsSection>
+        )}
+
+        <div className="flex items-center gap-2 border-t border-border/40 pt-5 pb-8">
+          {isNewServer && (
+            <>
+              <Button
+                onClick={() => void handleCreate()}
+                disabled={isCreating || !draftName.trim()}
+                aria-busy={isCreating}
+              >
+                <ButtonFeedback state={isCreating ? 'pending' : null}>{t('settings.common.actions.create')}</ButtonFeedback>
+              </Button>
+              <Button
+                variant="ghost"
+                onClick={handleCancelCreate}
+                disabled={isCreating}
+              >
+                {t('settings.common.actions.cancel')}
+              </Button>
+            </>
+          )}
+          {!isNewServer && (
+            <Button
+              variant="destructive"
+              onClick={() => setShowDeleteConfirm(true)}
+            >
+              {t('settings.common.actions.delete')}
+            </Button>
+          )}
+        </div>      </SettingsPageLayout>
+
+
+      <Dialog
+        open={showImportDialog}
+        onOpenChange={(open) => {
+          if (!open) {
+            setShowImportDialog(false);
+            setImportJsonText('');
+            setImportError(null);
+          }
+        }}
+      >
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t('settings.mcp.page.importDialog.title')}</DialogTitle>
+            <DialogDescription>
+              {t('settings.mcp.page.importDialog.description')}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-3">
+            <Textarea
+              dir="ltr"
+              value={importJsonText}
+              onChange={(e) => {
+                setImportJsonText(e.target.value);
+                setImportError(null);
+              }}
+              placeholder={'{\n  "mcpServers": {\n    "postgres": {\n      "command": "npx",\n      "args": ["-y", "@modelcontextprotocol/server-postgres"]\n    }\n  }\n}'}
+              rows={8}
+              className="font-mono typography-meta"
+              spellCheck={false}
+              data-bwignore="true"
+              data-1p-ignore="true"
+            />
+
+            {importError && (
+              <p className="typography-micro text-[var(--status-error)]">{importError}</p>
+            )}
+
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handlePasteImportClipboard}
+                type="button"
+              >
+                <Icon name="clipboard" className="h-3.5 w-3.5" />
+                {t('settings.mcp.page.importDialog.pasteFromClipboard')}
+              </Button>
+            </div>
+
+          </div>
+
+          <DialogFooter>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setShowImportDialog(false);
+                setImportJsonText('');
+                setImportError(null);
+              }}
+            >
+              {t('settings.common.actions.cancel')}
+            </Button>
+            <Button
+              onClick={handleImportJson}
+              disabled={!importJsonText.trim()}
+            >
+              {t('settings.common.actions.import')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={showDeleteConfirm}
+        onOpenChange={(open) => { if (!open && !isDeleting) setShowDeleteConfirm(false); }}
+      >
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>{t('settings.mcp.page.deleteDialog.title', { name: selectedMcpName ?? '' })}</DialogTitle>
+            <DialogDescription>
+              {t('settings.mcp.page.deleteDialog.descriptionPrefix')}{' '}
+              <code className="text-foreground">opencode.json</code>.
+              {' '}
+              {t('settings.mcp.page.deleteDialog.descriptionSuffix')}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="ghost"
+              onClick={() => setShowDeleteConfirm(false)}
+              disabled={isDeleting}
+            >
+              {t('settings.common.actions.cancel')}
+            </Button>
+            <Button variant="destructive-confirm" onClick={handleDelete} disabled={isDeleting} aria-busy={isDeleting}>
+              <ButtonFeedback state={isDeleting ? 'pending' : null}>{t('settings.common.actions.delete')}</ButtonFeedback>
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+    </>
+  );
+};
