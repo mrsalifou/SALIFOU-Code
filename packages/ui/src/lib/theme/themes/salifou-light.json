@@ -1,0 +1,112 @@
+{
+  "metadata": {
+    "id": "salifou-light",
+    "name": "SALIFOU Code",
+    "variant": "light",
+    "description": "Blue glass - the SALIFOU Code signature: cool near-white surfaces, vivid azure accents and frosted tints (light variant)",
+    "version": "1.0.0",
+    "author": "HINOVER",
+    "tags": [
+      "light",
+      "brand",
+      "blue",
+      "glass",
+      "cool"
+    ]
+  },
+  "colors": {
+    "primary": {
+      "base": "#106afd",
+      "hover": "#0d5ad8",
+      "active": "#0b4cb8",
+      "muted": "#106afd80"
+    },
+    "surface": {
+      "background": "#fbfcfe",
+      "foreground": "#1a1d21",
+      "muted": "#f2f6fc",
+      "mutedForeground": "#667085",
+      "elevated": "#ffffff",
+      "overlay": "#10182820"
+    },
+    "interactive": {
+      "border": "#e8e8e8bf",
+      "selection": "#106afd1f",
+      "borderHover": "#cdd5e1",
+      "focusRing": "#106afd55",
+      "cursor": "#1a1d21",
+      "hover": "#106afd0a",
+      "active": "#106afd14"
+    },
+    "status": {
+      "error": "#f04438",
+      "warning": "#f79009",
+      "success": "#12b76a",
+      "successForeground": "#ffffff",
+      "info": "#106afd"
+    },
+    "syntax": {
+      "base": {
+        "background": "#f8fafc",
+        "comment": "#64748b",
+        "keyword": "#7c3aed",
+        "string": "#b45309",
+        "number": "#0e7490",
+        "function": "#1d4ed8",
+        "variable": "#c2410c",
+        "type": "#0e7490",
+        "operator": "#be123c"
+      },
+      "tokens": {
+        "stringEscape": "#334155",
+        "variableProperty": "#a16207",
+        "className": "#15803d",
+        "punctuation": "#64748b",
+        "url": "#0369a1"
+      },
+      "highlights": {
+        "diffAdded": "#1a7f37",
+        "diffRemoved": "#cf222e",
+        "diffModified": "#0969da",
+        "diffModifiedBackground": "#0969da20"
+      }
+    },
+    "pr": {
+      "blocked": "#106afd",
+      "merged": "#7c3aed"
+    },
+    "chat": {
+      "userMessageBackground": "#eaf2fe",
+      "divider": "#e8e8e8",
+      "background": "#fbfcfe"
+    },
+    "markdown": {
+      "link": "#0969da",
+      "linkHover": "#0550ae",
+      "inlineCode": "#1a7f37",
+      "inlineCodeBackground": "#eef2f6",
+      "blockquote": "#57606a",
+      "blockquoteBorder": "#d8dee4",
+      "listMarker": "#0969da99",
+      "italic": "#1a1d21"
+    },
+    "tools": {
+      "border": "#e8e8e873",
+      "icon": "#667085",
+      "title": "#1a1d21",
+      "description": "#667085",
+      "edit": {
+        "addedBackground": "#1a7f3725",
+        "removedBackground": "#cf222e25",
+        "lineNumber": "#667085"
+      }
+    }
+  },
+  "config": {
+    "transitions": {
+      "fast": "150ms ease",
+      "normal": "250ms ease",
+      "slow": "350ms ease"
+    }
+  }
+}

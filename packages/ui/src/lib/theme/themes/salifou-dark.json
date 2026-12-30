@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "id": "salifou-dark",
+    "name": "SALIFOU Code",
+    "variant": "dark",
+    "description": "Blue glass over deep cool neutrals - the SALIFOU Code signature (dark variant)",
+    "version": "1.0.0",
+    "author": "HINOVER",
+    "tags": [
+      "dark",
+      "brand",
+      "blue",
+      "glass",
+      "ink"
+    ]
+  },
+  "colors": {
+    "primary": {
+      "base": "#3d8bfd",
+      "hover": "#5c9eff",
+      "active": "#7ab8ff",
+      "muted": "#3d8bfd80"
+    },
+    "surface": {
+      "background": "#0e1116",
+      "foreground": "#eef2f7",
+      "muted": "#0a0d12",
+      "mutedForeground": "#98a2b3",
+      "elevated": "#161c25",
+      "subtle": "#12161d"
+    },
+    "interactive": {
+      "border": "#232c38bf",
+      "selection": "#3d8bfd2b",
+      "borderHover": "#31405294",
+      "focusRing": "#3d8bfd55",
+      "hover": "#ffffff0f",
+      "active": "#ffffff1a"
+    },
+    "status": {
+      "error": "#f97066",
+      "warning": "#fdb022",
+      "success": "#47cd8a",
+      "info": "#39c2ff"
+    },
+    "syntax": {
+      "base": {
+        "background": "#0d1117",
+        "comment": "#8b949e",
+        "keyword": "#ff7b72",
+        "string": "#a5d6ff",
+        "number": "#79c0ff",
+        "function": "#d2a8ff",
+        "variable": "#ffa198",
+        "type": "#79c0ff",
+        "operator": "#ff7b72"
+      },
+      "tokens": {
+        "commentDoc": "#7d8590",
+        "stringEscape": "#c9d1d9",
+        "variableProperty": "#79c0ff",
+        "className": "#7ee787",
+        "punctuation": "#8b949e"
+      },
+      "highlights": {
+        "diffAdded": "#3fb950",
+        "diffRemoved": "#f85149",
+        "diffModified": "#58a6ff"
+      }
+    },
+    "pr": {
+      "open": "#47cd8a",
+      "blocked": "#3d8bfd",
+      "merged": "#a371f7"
+    },
+    "chat": {
+      "userMessageBackground": "#14263c",
+      "divider": "#232c38",
+      "background": "#0e1116"
+    },
+    "markdown": {
+      "link": "#58a6ff",
+      "linkHover": "#79c0ff",
+      "inlineCode": "#7ee787",
+      "inlineCodeBackground": "#161c25",
+      "blockquote": "#8b949e",
+      "blockquoteBorder": "#232c38",
+      "listMarker": "#58a6ff99",
+      "italic": "#eef2f7"
+    },
+    "tools": {
+      "border": "#232c3873",
+      "icon": "#98a2b3",
+      "title": "#eef2f7",
+      "description": "#98a2b3",
+      "edit": {
+        "addedBackground": "#3fb95025",
+        "removedBackground": "#f8514925",
+        "lineNumber": "#98a2b3"
+      }
+    }
+  },
+  "config": {
+    "transitions": {
+      "fast": "150ms ease",
+      "normal": "250ms ease",
+      "slow": "350ms ease"
+    }
+  }
+}
