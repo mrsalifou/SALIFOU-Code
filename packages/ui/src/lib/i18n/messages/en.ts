@@ -3111,7 +3111,7 @@ export const dict = {
   'onboarding.common.actions.back': 'Back',
   'onboarding.common.copyToClipboard': 'Copy to clipboard',
   'onboarding.common.status.copiedToClipboard': 'Copied to clipboard',
-  'onboarding.chooser.title': 'Welcome to OpenChamber',
+  'onboarding.chooser.title': 'Welcome to SALIFOU Code',
   'onboarding.chooser.description': 'Choose how you want to connect to get started.',
   'onboarding.chooser.tabs.localInstall': 'Local Install',
   'onboarding.chooser.tabs.connectRemote': 'Connect Remote',

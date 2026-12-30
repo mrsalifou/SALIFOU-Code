@@ -2967,7 +2967,7 @@ export const dict = {
   'onboarding.common.actions.back': 'חזרה',
   'onboarding.common.copyToClipboard': 'העתק ללוח',
   'onboarding.common.status.copiedToClipboard': 'הועתק ללוח',
-  'onboarding.chooser.title': 'ברוכים הבאים ל-OpenChamber',
+  'onboarding.chooser.title': 'ברוכים הבאים ל-SALIFOU Code',
   'onboarding.chooser.description': 'כדי להתחיל, יש לבחור את אופן החיבור.',
   'onboarding.chooser.tabs.localInstall': 'התקנה מקומית',
   'onboarding.chooser.tabs.connectRemote': 'חיבור מרוחק',

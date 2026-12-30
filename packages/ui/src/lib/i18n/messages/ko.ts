@@ -3111,7 +3111,7 @@ export const dict: Record<I18nKey, string> = {
   'onboarding.common.actions.back': '뒤로',
   'onboarding.common.copyToClipboard': '클립보드에 복사',
   'onboarding.common.status.copiedToClipboard': '클립보드에 복사했습니다',
-  'onboarding.chooser.title': 'OpenChamber에 오신 것을 환영합니다',
+  'onboarding.chooser.title': 'SALIFOU Code에 오신 것을 환영합니다',
   'onboarding.chooser.description': '시작 방법을 선택하세요.',
   'onboarding.chooser.tabs.localInstall': '로컬 설치',
   'onboarding.chooser.tabs.connectRemote': '원격 연결',

@@ -2843,7 +2843,7 @@ export const dict: LocaleDictionary = {
   'onboarding.common.actions.back': 'Retour',
   'onboarding.common.copyToClipboard': 'Copier dans le presse-papier',
   'onboarding.common.status.copiedToClipboard': 'Copié dans le presse-papiers',
-  'onboarding.chooser.title': 'Bienvenue sur OpenChamber',
+  'onboarding.chooser.title': 'Bienvenue sur SALIFOU Code',
   'onboarding.chooser.description': 'Choisissez comment vous souhaitez vous connecter pour commencer.',
   'onboarding.chooser.tabs.localInstall': 'Installation locale',
   'onboarding.chooser.tabs.connectRemote': 'Se connecter en remote',

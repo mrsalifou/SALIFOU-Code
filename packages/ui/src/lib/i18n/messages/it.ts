@@ -2811,7 +2811,7 @@ export const dict = {
   'onboarding.common.actions.back': "Indietro",
   'onboarding.common.copyToClipboard': "Copia negli appunti",
   'onboarding.common.status.copiedToClipboard': "Copiato negli appunti",
-  'onboarding.chooser.title': "Benvenuto in OpenChamber",
+  'onboarding.chooser.title': "Benvenuto in SALIFOU Code",
   'onboarding.chooser.description': "Scegli come vuoi connetterti per iniziare.",
   'onboarding.chooser.tabs.localInstall': "Installazione locale",
   'onboarding.chooser.tabs.connectRemote': "Connetti al remoto",

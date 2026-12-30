@@ -17,6 +17,7 @@ const titles = {
   leads: 'tour.leads',
   pages: 'tour.pages',
   devices: 'tour.devices',
+  updates: 'tour.updates',
   project: 'tour.project',
 } satisfies Record<TourStep, I18nKey>;
 
@@ -132,11 +133,12 @@ export function TourDialog({ hidden, onClose, onLocale, onProject, models, machi
               {phone && <Paragraph>{t('tour.phone')}</Paragraph>}
               {machines && <Paragraph>{t('tour.machines')}</Paragraph>}
             </>}
+            {step === 'updates' && <Paragraph>{t('tour.updatesBody')}</Paragraph>}
             {step === 'project' && <Paragraph>{t('tour.folder')}</Paragraph>}
           </div>
           {step === 'welcome'
             ? art && <div aria-hidden className="tour-art" />
-            : <TourPreview step={step} phone={phone} machines={machines} />}
+            : step !== 'updates' && <TourPreview step={step} phone={phone} machines={machines} />}
         </div>
         <div className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2 p-4">
           <div>{index > 0 && <Button variant="outline" size="icon" aria-label={t('onboarding.common.actions.back')} aria-busy={waiting} onClick={() => setSelected(steps[index - 1])}>

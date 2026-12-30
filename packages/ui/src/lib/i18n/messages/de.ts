@@ -2817,7 +2817,7 @@ export const dict = {
   'onboarding.common.actions.back': 'Zurück',
   'onboarding.common.copyToClipboard': 'In Zwischenablage kopieren',
   'onboarding.common.status.copiedToClipboard': 'In Zwischenablage kopiert',
-  'onboarding.chooser.title': 'Willkommen bei OpenChamber',
+  'onboarding.chooser.title': 'Willkommen bei SALIFOU Code',
   'onboarding.chooser.description': 'Wählen Sie, wie Sie sich verbinden möchten, um loszulegen.',
   'onboarding.chooser.tabs.localInstall': 'Lokale Installation',
   'onboarding.chooser.tabs.connectRemote': 'Entfernte Verbindung',

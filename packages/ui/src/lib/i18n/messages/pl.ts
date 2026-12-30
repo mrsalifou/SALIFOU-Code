@@ -1303,7 +1303,7 @@ export const dict: Record<I18nKey, string> = {
   'onboarding.common.actions.back': 'Wstecz',
   'onboarding.common.copyToClipboard': 'Kopiuj do schowka',
   'onboarding.common.status.copiedToClipboard': 'Skopiowano do schowka',
-  'onboarding.chooser.title': 'Witaj w OpenChamber',
+  'onboarding.chooser.title': 'Witaj w SALIFOU Code',
   'onboarding.chooser.description': 'Wybierz sposób połączenia aby rozpocząć.',
   'onboarding.chooser.tabs.localInstall': 'Lokalna instalacja',
   'onboarding.chooser.tabs.connectRemote': 'Połącz zdalnie',

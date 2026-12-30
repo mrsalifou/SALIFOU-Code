@@ -2968,7 +2968,7 @@ export const dict: Record<I18nKey, string> = {
   'onboarding.common.actions.back': 'رجوع',
   'onboarding.common.copyToClipboard': 'نسخ إلى الحافظة',
   'onboarding.common.status.copiedToClipboard': 'تم النسخ إلى الحافظة',
-  'onboarding.chooser.title': 'مرحبًا بك في OpenChamber',
+  'onboarding.chooser.title': 'مرحبًا بك في SALIFOU Code',
   'onboarding.chooser.description': 'اختر طريقة الاتصال للبدء.',
   'onboarding.chooser.tabs.localInstall': 'تثبيت محلي',
   'onboarding.chooser.tabs.connectRemote': 'اتصال بخادم بعيد',

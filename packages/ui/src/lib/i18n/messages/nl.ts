@@ -3112,7 +3112,7 @@ export const dict: LocaleDictionary = {
   'onboarding.common.actions.back': 'Terug',
   'onboarding.common.copyToClipboard': 'Naar klembord kopiëren',
   'onboarding.common.status.copiedToClipboard': 'Naar klembord gekopieerd',
-  'onboarding.chooser.title': 'Welkom bij OpenChamber',
+  'onboarding.chooser.title': 'Welkom bij SALIFOU Code',
   'onboarding.chooser.description': 'Kies hoe u verbinding wilt maken om te beginnen.',
   'onboarding.chooser.tabs.localInstall': 'Lokale installatie',
   'onboarding.chooser.tabs.connectRemote': 'Verbinden met remote',

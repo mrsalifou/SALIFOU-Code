@@ -13,6 +13,7 @@
   overflow-x: clip;
 }
 .tour-copy { z-index: 1; min-width: 0; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+.tour-body > .tour-copy:only-child { grid-column: 1 / -1; }
 .tour .tour-title { font-size: clamp(1.75rem, 4.4cqw, 2.75rem); line-height: 1.07; letter-spacing: -.035em; text-wrap: balance; }
 .tour-body:has(.tour-art) .tour-title { font-size: clamp(1.9rem, 5.35cqw, 3.25rem); }
 .tour-art {

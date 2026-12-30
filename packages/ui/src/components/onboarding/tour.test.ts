@@ -21,9 +21,9 @@ test('About offers replay only in the main window with a known policy', () => {
 });
 
 test('the tour follows provider, catalog and device restrictions independently', () => {
-  expect(tourSteps(false, true, true)).toEqual(['welcome', 'models', 'leads', 'pages', 'devices', 'project']);
-  expect(tourSteps(true, false, false)).toEqual(['welcome', 'leads', 'project']);
-  expect(tourSteps(true, true, false)).toEqual(['welcome', 'leads', 'devices', 'project']);
-  expect(tourSteps(true, false, true)).toEqual(['welcome', 'leads', 'devices', 'project']);
-  expect(tourSteps(false, false, false)).toEqual(['welcome', 'models', 'leads', 'pages', 'project']);
+  expect(tourSteps(false, true, true)).toEqual(['welcome', 'models', 'leads', 'pages', 'devices', 'updates', 'project']);
+  expect(tourSteps(true, false, false)).toEqual(['welcome', 'leads', 'updates', 'project']);
+  expect(tourSteps(true, true, false)).toEqual(['welcome', 'leads', 'devices', 'updates', 'project']);
+  expect(tourSteps(true, false, true)).toEqual(['welcome', 'leads', 'devices', 'updates', 'project']);
+  expect(tourSteps(false, false, false)).toEqual(['welcome', 'models', 'leads', 'pages', 'updates', 'project']);
 });

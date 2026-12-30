@@ -68,7 +68,7 @@ function DevicePreview({ phone, machines }: { phone: boolean; machines: boolean 
   </div>;
 }
 
-export function TourPreview({ step, phone, machines }: { step: Exclude<TourStep, 'welcome'>; phone: boolean; machines: boolean }) {
+export function TourPreview({ step, phone, machines }: { step: Exclude<TourStep, 'welcome' | 'updates'>; phone: boolean; machines: boolean }) {
   return <div className="tour-preview grid min-w-0 place-items-center">
     {step === 'pages' ? <PagesPreview /> : step === 'devices' ? <DevicePreview phone={phone} machines={machines} />
       : <TourImage className={`tour-shot tour-${step}`} name={step} />}

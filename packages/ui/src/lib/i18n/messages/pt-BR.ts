@@ -3102,7 +3102,7 @@ export const dict: Record<I18nKey, string> = {
   "onboarding.common.actions.back": "Voltar",
   "onboarding.common.copyToClipboard": "Copiar para a área de transferência",
   "onboarding.common.status.copiedToClipboard": "Copiado para a área de transferência",
-  "onboarding.chooser.title": "Boas-vindas ao OpenChamber",
+  "onboarding.chooser.title": "Boas-vindas ao SALIFOU Code",
   "onboarding.chooser.description": "Escolha como deseja se conectar para começar.",
   "onboarding.chooser.tabs.localInstall": "Instalação local",
   "onboarding.chooser.tabs.connectRemote": "Conectar remoto",

@@ -11,7 +11,7 @@ export function canReplayTour(context: {
   return context.known && !context.native && !context.hostedMobile && !context.vscode && !context.detached;
 }
 
-export type TourStep = 'welcome' | 'models' | 'leads' | 'pages' | 'devices' | 'project';
+export type TourStep = 'welcome' | 'models' | 'leads' | 'pages' | 'devices' | 'updates' | 'project';
 
 export function visibleTourStep(selection: { from: TourStep; target: TourStep }, catalogPending: boolean) {
   return catalogPending && selection.target === 'models' ? selection.from : selection.target;
@@ -23,6 +23,7 @@ export function tourSteps(enterprise: boolean, phone: boolean, machines: boolean
   steps.push('leads');
   if (!enterprise) steps.push('pages');
   if (phone || machines) steps.push('devices');
+  steps.push('updates');
   steps.push('project');
   return steps;
 }

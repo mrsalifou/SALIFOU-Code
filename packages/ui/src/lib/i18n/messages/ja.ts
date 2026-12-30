@@ -3110,7 +3110,7 @@ export const dict: Record<I18nKey, string> = {
   'onboarding.common.actions.back': '戻る',
   'onboarding.common.copyToClipboard': 'クリップボードにコピー',
   'onboarding.common.status.copiedToClipboard': 'クリップボードにコピーしました',
-  'onboarding.chooser.title': 'OpenChamberへようこそ',
+  'onboarding.chooser.title': 'SALIFOU Codeへようこそ',
   'onboarding.chooser.description': '開始する接続方法を選択してください。',
   'onboarding.chooser.tabs.localInstall': 'ローカルインストール',
   'onboarding.chooser.tabs.connectRemote': 'リモートに接続',

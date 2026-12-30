@@ -3094,7 +3094,7 @@ export const dict: LocaleDictionary = {
   "onboarding.common.actions.back": "Atrás",
   "onboarding.common.copyToClipboard": "Copiar ao portapapeis",
   "onboarding.common.status.copiedToClipboard": "Copiado ao portapapeis",
-  "onboarding.chooser.title": "Benvido a OpenChamber",
+  "onboarding.chooser.title": "Benvido a SALIFOU Code",
   "onboarding.chooser.description": "Escolle como queres conectarte para comezar.",
   "onboarding.chooser.tabs.localInstall": "Instalación local",
   "onboarding.chooser.tabs.connectRemote": "Conectar en remoto",

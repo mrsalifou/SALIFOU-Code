@@ -2928,7 +2928,7 @@ export const dict = {
   'onboarding.common.actions.back': 'Geri',
   'onboarding.common.copyToClipboard': 'Panoya kopyala',
   'onboarding.common.status.copiedToClipboard': 'Panoya kopyalandı',
-  'onboarding.chooser.title': 'OpenChamber\'a hoş geldiniz',
+  'onboarding.chooser.title': 'SALIFOU Code\'a hoş geldiniz',
   'onboarding.chooser.description': 'Başlamak için nasıl bağlanmak istediğinizi seçin.',
   'onboarding.chooser.tabs.localInstall': 'Yerel Kurulum',
   'onboarding.chooser.tabs.connectRemote': 'Uzak Bağlantı',

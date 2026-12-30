@@ -3119,7 +3119,7 @@ export const dict: Record<I18nKey, string> = {
   'onboarding.common.actions.back': '返回',
   'onboarding.common.copyToClipboard': '複製到剪貼簿',
   'onboarding.common.status.copiedToClipboard': '已複製到剪貼簿',
-  'onboarding.chooser.title': '歡迎使用 OpenChamber',
+  'onboarding.chooser.title': '歡迎使用 SALIFOU Code',
   'onboarding.chooser.description': '選擇你的連線方式以開始使用。',
   'onboarding.chooser.tabs.localInstall': '本地安裝',
   'onboarding.chooser.tabs.connectRemote': '連接遠端',
