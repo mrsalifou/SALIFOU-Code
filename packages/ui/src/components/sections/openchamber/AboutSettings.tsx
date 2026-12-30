@@ -10,7 +10,7 @@ import { toast } from '@/components/ui';
 import { Banner } from '@/components/ui/banner';
 import { Button, ButtonFeedback } from '@/components/ui/button';
 import { AboutLogo } from '@/components/ui/AboutLogo';
-import { AboutHeader, GITHUB_URL } from './AboutHeader';
+import { AboutHeader, GITHUB_URL, DISCORD_URL } from './AboutHeader';
 import { checksConfirmLatestVersion } from './aboutUpdateChecks';
 import { Icon } from "@/components/icon/Icon";
 import { Spinner } from '@/components/ui/spinner';
@@ -570,15 +570,27 @@ export const AboutSettings: React.FC<AboutSettingsProps> = ({ initialUpdateDialo
         ))}
 
         <div className="flex flex-col items-center justify-center gap-3 text-center">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 typography-ui-label text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Icon name="github-fill" className="size-5" />
-            <span>GitHub</span>
-          </a>
+          <div className="flex items-center justify-center gap-5">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 typography-ui-label text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Icon name="github-fill" className="size-5" />
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href={DISCORD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 typography-ui-label text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <Icon name="discord-fill" className="size-5" />
+              <span>Discord</span>
+            </a>
+          </div>
         </div>
 
         <p className="text-center typography-ui text-muted-foreground">

@@ -12,9 +12,11 @@ import { useEnterprisePolicyStore } from '@/stores/useEnterprisePolicyStore';
 import { useUIStore } from '@/stores/useUIStore';
 
 export const GITHUB_URL = 'https://github.com/mrsalifou/SALIFOU-Code';
+export const DISCORD_URL = 'https://discord.gg/zKyhDxk9z';
 
 const links = [
   { href: GITHUB_URL, icon: 'github-fill', label: 'GitHub' },
+  { href: DISCORD_URL, icon: 'discord-fill', label: 'Discord' },
 ] as const;
 
 export function AboutHeader({ native }: { native: boolean }) {
