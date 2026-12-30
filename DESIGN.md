@@ -46,7 +46,8 @@ before building. Template (translate to the user's language; ≤120 words):
 >    (look: https://motionsites.ai/preview/3d-collectible-hero)
 > 4. Cinematic journey — scrolling tells a story across a 3D map
 >    (look: https://www.expedia.com/route66/)
-> 5. You choose what fits my project.
+> 5. Dreamy & airy — bright sky, frosted white glass, iPhone-style controls (look: glass-demo.html)
+> 6. You choose what fits my project.
 > Also helpful (optional): brand colors/logo/mascot? Must-have sections? Language?
 
 French template:
@@ -55,10 +56,11 @@ French template:
 > 2. Éditorial doux — tons crème, serif élégant, calme magazine (motionsites.ai/preview/fox-couture)
 > 3. Audacieux & ludique — typo géante, stickers, couleurs vives (motionsites.ai/preview/3d-collectible-hero)
 > 4. Voyage cinématique — le scroll raconte une histoire sur une carte 3D (expedia.com/route66)
-> 5. Choisis pour moi.
+> 5. Rêveur & aérien — ciel lumineux, verre blanc dépoli, style iPhone (glass-demo.html)
+> 6. Choisis pour moi.
 > Optionnel : couleurs/logo/mascotte ? Sections obligatoires ? Langue ?
 
-Mapping: 1→A, 2→B, 3→C, 4→D, 5→signal scoring (§2).
+Mapping: 1→A, 2→B, 3→C, 4→D, 5→E, 6→signal scoring (§2).
 Skip conditions (do not ask): user named a reference or style explicitly; user said
 "you decide" / "just build it"; continuing an established project; non-interactive
 run where questions can't be answered → recommend via §2, announce the choice in
@@ -84,16 +86,18 @@ hero preview of each (single-file) before the full build. Only on request.
    weakest axis, re-score. Then QA (§13). Deliver. Log to ledger (§12).
 
 ### Signal table (only when user delegated the choice; add points)
-| Signal in request/content | A | B | C | D |
-|---|---|---|---|---|
-| software, app, SaaS, dev tool, API, utility, installer, dashboard | +3 | | | |
-| dark, tech, premium, performance, macOS, glass | +2 | | | |
-| fashion, editorial, luxury, atelier, lookbook, portfolio, calm | | +3 | | |
-| beige, cream, serif, minimal, "model", couture | | +2 | | |
-| toy, collectible, street, merch, snack, festival, kids, playful | | | +3 | |
-| loud, bold, sticker, graffiti, drop, figurine | | | +2 | |
-| campaign, anniversary, journey, travel, heritage, story, map | | | | +3 |
-| chapters, states, road, centennial, documentary | | | | +2 |
+| Signal in request/content | A | B | C | D | E |
+|---|---|---|---|---|---|
+| software, app, SaaS, dev tool, API, utility, installer, dashboard | +3 | | | | |
+| dark, tech, premium, performance, macOS, glass | +2 | | | | |
+| fashion, editorial, luxury, atelier, lookbook, portfolio, calm | | +3 | | | |
+| beige, cream, serif, minimal, "model", couture | | +2 | | | |
+| toy, collectible, street, merch, snack, festival, kids, playful | | | +3 | | |
+| loud, bold, sticker, graffiti, drop, figurine | | | +2 | | |
+| campaign, anniversary, journey, travel, heritage, story, map | | | | +3 | |
+| chapters, states, road, centennial, documentary | | | | +2 | |
+| glass, iPhone, iOS, sky, airy, dreamy, widget, launcher, assistant | | | | | +3 |
+| chat/agent toggle, quick actions, floating controls | | | | | +2 |
 
 ## 3. Context modifiers
 - **Subject palette (always)**: the palette must belong to the subject — it could
@@ -235,6 +239,24 @@ Serif/slab display + readable sans; big chapter numbers. Entry gate → relief m
 with vehicle on red route (CatmullRom, scrubbed) → editorial chapters between
 scenes → collectible per chapter + progress rail. Fallback: static illustrated
 map, same chapters as normal scroll. Draco/KTX2, DPR≤2, pause renderer offscreen.
+
+### E — Sky Glass (ref: user image / glass-demo.html)
+Bright iOS-style liquid glass on a luminous sky; white thumb, colorful icons.
+```css
+--sky-1:#5ea9ef; --sky-2:#8ec6f7; --sky-3:#cfe7fb; --peach:#f6cfae;
+--ink:#0b1220; --on-glass:#ffffff; --accent:#34c759; --danger:#ff3b30; --info:#0a84ff;
+--rim:rgba(255,255,255,.55);
+
+.sky-glass{
+  background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.16));
+  backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--rim); border-radius:9999px;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),
+             inset 0 -1px 1px rgba(255,255,255,.25),
+             0 12px 32px rgba(23,74,140,.22);}
+.thumb{background:linear-gradient(180deg,#fff,#f4f8fd); border-radius:9999px;
+  box-shadow:0 2px 10px rgba(10,40,90,.25), inset 0 1px 0 #fff;}
+```
 
 ## 7. Narrative slots (fill in order, skip if empty)
 | Slot | Role | Default elements |

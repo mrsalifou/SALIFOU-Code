@@ -10,15 +10,13 @@ import { toast } from '@/components/ui';
 import { Banner } from '@/components/ui/banner';
 import { Button, ButtonFeedback } from '@/components/ui/button';
 import { AboutLogo } from '@/components/ui/AboutLogo';
-import { AboutHeader, GITHUB_URL, DISCORD_URL, X_URL } from './AboutHeader';
+import { AboutHeader, GITHUB_URL } from './AboutHeader';
 import { checksConfirmLatestVersion } from './aboutUpdateChecks';
 import { Icon } from "@/components/icon/Icon";
 import { Spinner } from '@/components/ui/spinner';
 import { getCurrentIntlLocale, useI18n } from '@/lib/i18n';
-import { getDesktopUpdateChannel, setDesktopUpdateChannel } from '@/lib/desktop';
-import { formatCanaryBuild, parseCanaryVersion, type UpdateChannel } from '@/lib/updateChannel';
+import { formatCanaryBuild, parseCanaryVersion } from '@/lib/updateChannel';
 import { runtimeFetch } from '@/lib/runtime-fetch';
-import { loadDesktopSettings, updateDesktopSettings } from '@/lib/persistence';
 import { copyTextToClipboard } from '@/lib/clipboard';
 import { reloadOpenCodeConfiguration } from '@/stores/useAgentsStore';
 import { ContainerUpdateNotice } from '@/components/update/ContainerUpdateNotice';
@@ -26,13 +24,11 @@ import { fetchOpenCodeUpgradeStatus, runOpenCodeUpgrade, type OpenCodeUpgradeSta
 import { useDesktopRemoteHostActive } from '@/hooks/useDesktopRemoteHostActive';
 import { getDesktopAppVersion } from '@/lib/desktopNative';
 import { getUpdateCheckErrorMessage } from '@/lib/updateCheckError';
-import { InstanceServiceUrls } from './InstanceServiceUrls';
 import { DesktopAutoUpdateRow } from './DesktopAutoUpdateRow';
 import { AboutReleaseNotes } from './AboutReleaseNotes';
 import { AboutUpdateBanners } from './AboutUpdateBanners';
 import { ScrollableOverlay } from '@/components/ui/ScrollableOverlay';
 import {
-  SettingsChipGroup,
   SettingsSection,
   SettingsFieldRow,
   SETTINGS_BRAND_TITLE_CLASS,
@@ -40,12 +36,6 @@ import {
 
 
 const MIN_CHECKING_DURATION = 800;
-
-const loadServerUpdateChannel = async (serverVersion: string): Promise<UpdateChannel | null> => {
-  const settings = await loadDesktopSettings();
-  if (!settings) return null;
-  return settings.serverUpdateChannel ?? (parseCanaryVersion(serverVersion) ? 'canary' : 'stable');
-};
 
 type ConnectedServerUpdate = {
   info: UpdateInfo | null;
@@ -252,20 +242,6 @@ export const AboutSettings: React.FC<AboutSettingsProps> = ({ initialUpdateDialo
   );
 
   const isDesktopApp = updateStore.runtimeType === 'desktop';
-  const [isWebServer, setIsWebServer] = React.useState(false);
-  const isNpmServer = updateStore.runtimeType === 'web' && isWebServer && openChamberVersion !== null;
-  const [updateChannel, setUpdateChannel] = React.useState<UpdateChannel | null>(null);
-  React.useEffect(() => {
-    if (!isDesktopApp && !isNpmServer) return;
-    let cancelled = false;
-    const load = isDesktopApp ? getDesktopUpdateChannel() : loadServerUpdateChannel(openChamberVersion ?? '');
-    void load.then((channel) => {
-      if (!cancelled) setUpdateChannel(channel);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [isDesktopApp, isNpmServer, openChamberVersion]);
   const openCode = useOpenCodeUpgrade(t('opencodeUpdate.toast.failed.description'));
   const openCodeVersion = openCode.status?.currentVersion ?? null;
   const openCodeUpdateVersion = openCode.phase.kind === 'installed' ? null : openCode.status?.availableVersion ?? null;
@@ -299,33 +275,6 @@ export const AboutSettings: React.FC<AboutSettingsProps> = ({ initialUpdateDialo
       })}
     </Button>
   ) : null;
-
-  const chooseUpdateChannel = async (channel: UpdateChannel) => {
-    if (channel === updateChannel) return;
-    const previous = updateChannel;
-    setUpdateChannel(channel);
-    const stored = isDesktopApp
-      ? await setDesktopUpdateChannel(channel) === channel
-      : (await updateDesktopSettings({ serverUpdateChannel: channel })).ok;
-    if (!stored) {
-      setUpdateChannel(previous);
-      toast.error(t('settings.openchamber.about.toast.updateChannelNotSaved'));
-      return;
-    }
-    void update.checkForUpdates();
-  };
-  const updateChannelControl = updateChannel && (
-    <SettingsChipGroup
-      value={updateChannel}
-      onChange={(channel) => void chooseUpdateChannel(channel)}
-      aria-label={t('settings.openchamber.about.field.updateChannel')}
-      className="flex-nowrap"
-      options={[
-        { value: 'stable', label: t('settings.openchamber.about.option.updateChannel.stable') },
-        { value: 'canary', label: t('settings.openchamber.about.option.updateChannel.canary'), selectedClassName: 'bg-[var(--brand-canary)] text-[var(--brand-canary-foreground)] hover:text-[var(--brand-canary-foreground)]' },
-      ]}
-    />
-  );
 
   const checkAll = () => {
     void update.checkForUpdates();
@@ -491,13 +440,12 @@ export const AboutSettings: React.FC<AboutSettingsProps> = ({ initialUpdateDialo
           headers: { Accept: 'application/json' },
         });
         if (!response.ok) return;
-        const data = await response.json().catch(() => null) as { openchamberVersion?: unknown; runtime?: unknown } | null;
+        const data = await response.json().catch(() => null) as { openchamberVersion?: unknown } | null;
         const version = typeof data?.openchamberVersion === 'string' && data.openchamberVersion.trim().length > 0
           ? data.openchamberVersion.trim()
           : null;
         if (!cancelled) {
           setOpenChamberVersion(version);
-          setIsWebServer(data?.runtime === 'web');
         }
       } catch {
         if (!cancelled) setOpenChamberVersion(null);
@@ -544,7 +492,7 @@ export const AboutSettings: React.FC<AboutSettingsProps> = ({ initialUpdateDialo
       <div className="w-full space-y-6 pb-2">
         <div className="flex flex-col items-center text-center">
           <AboutLogo size={72} />
-          <h2 className={`mt-4 ${SETTINGS_BRAND_TITLE_CLASS}`}>OpenChamber</h2>
+          <h2 className={`mt-4 ${SETTINGS_BRAND_TITLE_CLASS}`}>SALIFOU Code</h2>
           <div className="mt-2 space-y-1 typography-ui text-muted-foreground">
             {isNativeApp ? (
               <>
@@ -565,10 +513,7 @@ export const AboutSettings: React.FC<AboutSettingsProps> = ({ initialUpdateDialo
               </>
             )}
           </div>
-          <InstanceServiceUrls />
         </div>
-
-        {updateChannelControl && <div className="flex justify-center">{updateChannelControl}</div>}
 
         <span className="sr-only" role="status">{isChecking ? t('settings.openchamber.about.state.checking') : null}</span>
         <div className="flex justify-center">
@@ -624,37 +569,15 @@ export const AboutSettings: React.FC<AboutSettingsProps> = ({ initialUpdateDialo
           <Banner key={error} tone="error">{error}</Banner>
         ))}
 
-        <div className="flex flex-col items-center gap-3 text-center">
-          <div className="flex items-center justify-center gap-5">
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 typography-ui-label text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <Icon name="github-fill" className="size-5" />
-              <span>GitHub</span>
-            </a>
-
-            <a
-              href={DISCORD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 typography-ui-label text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <Icon name="discord-fill" className="size-5" />
-              <span>Discord</span>
-            </a>
-          </div>
-
+        <div className="flex flex-col items-center justify-center gap-3 text-center">
           <a
-            href={X_URL}
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 typography-ui-label text-muted-foreground transition-colors hover:text-foreground"
           >
-            <Icon name="twitter-xfill" className="size-5" />
-            <span>@openchamber_dev</span>
+            <Icon name="github-fill" className="size-5" />
+            <span>GitHub</span>
           </a>
         </div>
 
@@ -748,25 +671,17 @@ export const AboutSettings: React.FC<AboutSettingsProps> = ({ initialUpdateDialo
             <SettingsFieldRow label={t('settings.openchamber.about.field.version')} {...valueRow}>
               {versionValue(currentVersion)}
               {openChamberStatus}
+              <Button size="sm" variant="ghost" onClick={checkAll} disabled={isChecking} aria-busy={isChecking}>
+                {isChecking ? <Spinner className="size-4" /> : <Icon name="refresh" className="size-4" />}
+                {t('settings.openchamber.about.actions.checkForUpdates')}
+              </Button>
             </SettingsFieldRow>
           )}
-          <SettingsFieldRow
-            label={t('settings.openchamber.about.field.updateChannel')}
-            info={updateChannelControl ? t('settings.openchamber.about.field.updateChannelHint') : undefined}
-            {...valueRow}
-          >
-            {updateChannelControl}
-            <Button size="sm" variant="ghost" onClick={checkAll} disabled={isChecking} aria-busy={isChecking}>
-              {isChecking ? <Spinner className="size-4" /> : <Icon name="refresh" className="size-4" />}
-              {t('settings.openchamber.about.actions.checkForUpdates')}
-            </Button>
-          </SettingsFieldRow>
           <DesktopAutoUpdateRow enabled={isDesktopApp} onEnabled={() => void update.checkForUpdates()} />
           <SettingsFieldRow label={t('settings.openchamber.about.field.openCodeVersion')} {...valueRow}>
             {versionValue(openCodeVersion || t('settings.openchamber.about.state.unknown'))}
             {openCodeUpdate?.action}
           </SettingsFieldRow>
-          <InstanceServiceUrls label={t('settings.openchamber.about.field.instanceUrls')} />
         </div>
         {notes.length > 0 && <div className="space-y-3">{notes}</div>}
       </SettingsSection>

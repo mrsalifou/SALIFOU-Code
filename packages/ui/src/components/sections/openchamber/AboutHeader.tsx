@@ -11,14 +11,10 @@ import { useI18n } from '@/lib/i18n';
 import { useEnterprisePolicyStore } from '@/stores/useEnterprisePolicyStore';
 import { useUIStore } from '@/stores/useUIStore';
 
-export const GITHUB_URL = 'https://github.com/openchamber/openchamber';
-export const DISCORD_URL = 'https://discord.gg/ZYRSdnwwKA';
-export const X_URL = 'https://x.com/openchamber_dev';
+export const GITHUB_URL = 'https://github.com/mrsalifou/SALIFOU-Code';
 
 const links = [
   { href: GITHUB_URL, icon: 'github-fill', label: 'GitHub' },
-  { href: DISCORD_URL, icon: 'discord-fill', label: 'Discord' },
-  { href: X_URL, icon: 'twitter-xfill', label: '@openchamber_dev' },
 ] as const;
 
 export function AboutHeader({ native }: { native: boolean }) {
@@ -32,7 +28,7 @@ export function AboutHeader({ native }: { native: boolean }) {
     <div className="flex items-center gap-4">
       <AboutLogo size={48} />
       <div className="min-w-0 space-y-1">
-        <h2 className={SETTINGS_BRAND_TITLE_CLASS}>OpenChamber</h2>
+        <h2 className={SETTINGS_BRAND_TITLE_CLASS}>SALIFOU Code</h2>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {links.map((link) => (
             <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
