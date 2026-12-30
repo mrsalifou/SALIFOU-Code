@@ -1,15 +1,20 @@
 # DESIGN.learnings.md
 ## Project overrides
 - salifou-code: light theme first, dark included; glass effects on buttons, switchers and side-menu elements — this overrides the APP-profile "glass on nav/modals only" default (source: user, 2026-12-30)
-- salifou-code: the brand mark is monochrome (pixel scan: ~86% black, ~8% white, rest greys, 512×512), so it cannot supply chromatic accents; proposed accent is warm amber #e8930c on warm light neutrals with black ink, pending owner confirmation (source: agent proposal, 2026-12-30)
+- salifou-code: the brand mark is monochrome (pixel scan: ~86% black, ~8% white, rest greys, 512×512), so it cannot supply chromatic accents (source: pixel scan, 2026-12-30)
+- salifou-code: ~~proposed accent is warm amber #e8930c~~ SUPERSEDED — accent is vivid blue #106AFD with #4D9BFF gradient end, cyan #00A5F2 secondary, near-white base #FBFCFE, hairlines #E8E8E8 (pixel-extracted from the owner's reference screenshots); monochrome swatch kept as an option (source: owner reference images, 2026-12-30)
+- salifou-code: goal and todo list render as a floating popup card over the conversation (task title, round checkboxes, "In progress n/m" pill, Activity history, minimize-to-pill), not a fixed rail (source: owner reference image, 2026-12-30)
+- salifou-code: proposal HTML must be framework-free for structure — all layout CSS hand-written (no Tailwind/GSAP dependency for visibility, position or sizing); CDN-blocked or background-tab environments collapsed the v1 Tailwind-based layout (source: owner complaint + fix, 2026-12-30)
 - salifou-code: NEVER place image bytes in model context — NVIDIA content-safety screening is down on the owner's provider and any image input errors out; process images only through scripts (convert/resize/color-sample) whose output is text or files (source: user, 2026-12-30)
 - salifou-code: target languages are English, French, Hausa, Dioula and Mooré, chosen at the first-launch walkthrough; Dioula/Mooré have no verified translations yet — demos fall back to English with a visible note instead of fabricating strings (source: user + agent, 2026-12-30)
 - salifou-code: product version resets to 0.1.0; the update feed is mrsalifou/SALIFOU-Code GitHub releases, Stable channel only — no Canary (source: user, 2026-12-29/30)
 ## Promoted patterns (E22+)
 - (none yet)
 ## House rules
-- (none yet)
+- Entrance animations must never gate content visibility or position: content renders in its final state by default and animation is additive only. Background tabs pause requestAnimationFrame, so GSAP entrance states freeze mid-transform and break hit-testing (added 2026-12-30 after v1 QA failures, evidence: first clicks missed the frozen topbar/sidebar/popup until the entrance animations were removed)
+- Reference screenshots are read by script, never by model: Windows OCR (text + word positions) for layout/content and pixel scans for palettes reconstruct the design intent without any image entering the conversation (house rule from the no-images constraint, applied 2026-12-30)
 ## Log
 - 2026-12-30 · salifou-code UI proposal (mockups/salifou-code-ui.html, workspace root, outside the repo) · variant A Liquid Glass + APP profile, light-first · scores impact 4 / belonging 4 / interaction 4 / motion 4 / craft 4 / perf 4 · feedback: pending owner review · lesson: a monochrome brand logo cannot supply chromatic accents — pixel-scan the mark early (script-only, no model) and propose from the subject; fabricated translations for low-resource languages are worse than an honest English fallback · action: override (accent proposal, language-honesty rule, glass-on-controls rule)
+- 2026-12-30 · salifou-code UI proposal v2 (same file) · variant A Liquid Glass re-skinned to the owner's blue references · scores impact 4 / belonging 5 / interaction 4 / motion 4 / craft 4 / perf 5 · feedback: owner asked for full-window layout, reference colors/fonts, popup-style goal card, stronger glass · lesson: framework-free structural CSS is mandatory for proposal files; entrance animations must not gate content (background-tab rAF pause froze v1's layout and broke hit-testing); OCR word positions + pixel scans faithfully reconstruct reference intent without images · action: override (blue accent, popup goal card, framework-free rule, animation house rule)
 ## Changelog
 - v2.0 2026-12-30: ledger created at first delivery (UI proposal mockup)
