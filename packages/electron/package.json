@@ -1,9 +1,9 @@
 {
   "name": "@openchamber/electron",
-  "version": "2.12.1",
+  "version": "0.1.0",
   "private": true,
   "description": "Electron desktop runtime for SALIFOU Code",
-  "author": "Hinovers Solutions",
+  "author": "HINOVER",
   "homepage": "https://openchamber.dev",
   "type": "module",
   "main": "./dist-bundle/entry.mjs",
@@ -207,8 +207,8 @@
         "rpm"
       ],
       "category": "Development",
-      "maintainer": "Hinovers Solutions <security@openchamber.dev>",
-      "vendor": "Hinovers Solutions",
+      "maintainer": "HINOVER <security@openchamber.dev>",
+      "vendor": "HINOVER",
       "synopsis": "Desktop runtime for SALIFOU Code",
       "icon": "resources/icons/app-icon.png",
       "executableName": "salifou-code",

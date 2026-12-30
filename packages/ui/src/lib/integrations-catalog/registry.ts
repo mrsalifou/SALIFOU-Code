@@ -2226,7 +2226,7 @@ export const CATALOG_ENTRIES: readonly CatalogEntry[] = [
   {
     id: 'opencode-search-providers',
     name: 'Search Providers',
-    publisher: 'Hinovers Solutions',
+    publisher: 'HINOVER',
     descriptionKey: 'integrationsCatalog.entry.opencode-search-providers.description',
     detailsKey: 'integrationsCatalog.entry.opencode-search-providers.details',
     categories: ['openchamber', 'ai'],
@@ -2239,7 +2239,7 @@ export const CATALOG_ENTRIES: readonly CatalogEntry[] = [
   {
     id: 'excalidraw',
     name: 'Excalidraw',
-    publisher: 'Hinovers Solutions',
+    publisher: 'HINOVER',
     descriptionKey: 'integrationsCatalog.entry.excalidraw.description',
     detailsKey: 'integrationsCatalog.entry.excalidraw.details',
     categories: ['openchamber'],
@@ -2251,7 +2251,7 @@ export const CATALOG_ENTRIES: readonly CatalogEntry[] = [
   {
     id: 'resource-monitor',
     name: 'Resource Monitor',
-    publisher: 'Hinovers Solutions',
+    publisher: 'HINOVER',
     descriptionKey: 'integrationsCatalog.entry.resource-monitor.description',
     detailsKey: 'integrationsCatalog.entry.resource-monitor.details',
     categories: ['openchamber'],
