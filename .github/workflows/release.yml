@@ -91,3 +91,23 @@ jobs:
             if ($line.Length -gt 400) { $line = $line.Substring(0, 400) }
             Write-Output "::notice::$line"
           }
+
+      - name: Save publish log for diagnosis
+        if: always()
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:GITHUB_WORKSPACE "packages/electron/publish-log.txt"
+          if (-not (Test-Path $log)) { Write-Output "::warning::no publish log to save"; exit 0 }
+          $work = Join-Path $env:RUNNER_TEMP "cilog"
+          if (Test-Path $work) { Remove-Item $work -Recurse -Force }
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Set-Location $work
+          git init -q
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch -q origin ci-logs 2>$null
+          if ($LASTEXITCODE -eq 0) { git checkout -q -B ci-logs FETCH_HEAD } else { git checkout -q --orphan ci-logs }
+          Copy-Item $log .
+          git add publish-log.txt
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "publish log: run ${{ github.run_id }} (${{ github.sha }})"
+          git push -q origin ci-logs
+          Set-Location $env:GITHUB_WORKSPACE
