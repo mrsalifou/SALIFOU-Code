@@ -53,7 +53,7 @@ function requireLocalPtyBuild(loadBinding: LoadBinding) {
       return;
     } catch { continue; }
   }
-  throw new Error('Terminals on musl Linux need a local build of node-pty. Rebuild node-pty from source on the server and restart OpenChamber.');
+  throw new Error('Terminals on musl Linux need a local build of node-pty. Rebuild node-pty from source on the server and restart SALIFOU Code.');
 }
 
 async function importTerminalPty(name: TerminalBackend): Promise<TerminalPtyModule> {

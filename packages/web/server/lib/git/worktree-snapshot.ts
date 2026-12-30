@@ -67,7 +67,7 @@ export const createWorktreeSnapshots = ({ runGit, gitEnv, commitEnv }: Dependenc
 
   const commit = async (directory: string, { head, tree, staged }: WorktreeState, message: string) => {
     const env = await commitEnv(directory);
-    const stagedParent = staged ? ['-p', await git(directory, ['commit-tree', staged, '-p', head, '-m', 'OpenChamber staged changes'], COMMIT_FAILED, { env })] : [];
+    const stagedParent = staged ? ['-p', await git(directory, ['commit-tree', staged, '-p', head, '-m', 'SALIFOU Code staged changes'], COMMIT_FAILED, { env })] : [];
     return git(directory, ['commit-tree', tree, '-p', head, ...stagedParent, '-m', message], COMMIT_FAILED, { env });
   };
 

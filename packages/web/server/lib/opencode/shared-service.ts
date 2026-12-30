@@ -149,7 +149,7 @@ export class UnsupportedSharedServiceError extends Error {
   version: string;
 
   constructor(version: string) {
-    super(`The shared OpenCode service runs OpenCode ${version}, which this OpenChamber does not support.`);
+    super(`The shared OpenCode service runs OpenCode ${version}, which this SALIFOU Code does not support.`);
     this.name = 'UnsupportedSharedServiceError';
     this.version = version;
   }
@@ -285,7 +285,7 @@ export const attachSupportedSharedService = async (
     return { replaced: await attachSharedService(connector, target, options) };
   } catch (error) {
     if (!(error instanceof UnsupportedSharedServiceError)) throw error;
-    console.warn(`${error.message} Leaving it running and starting OpenChamber's own OpenCode.`);
+    console.warn(`${error.message} Leaving it running and starting SALIFOU Code's own OpenCode.`);
     return null;
   }
 };

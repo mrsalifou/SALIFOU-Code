@@ -17,7 +17,7 @@ export const createModelCatalogReader = ({
 }: ModelCatalogDependencies) => async (directory = '') => {
   if (directory && isOpenCodeDirectoryTrusted && !(await isOpenCodeDirectoryTrusted(directory))) {
     throw new OpenChamberControlError(
-      `OpenCode is paused for ${directory}: its configuration runs plugins or commands the user has not trusted. Ask the user to open the folder in OpenChamber and trust it.`,
+      `OpenCode is paused for ${directory}: its configuration runs plugins or commands the user has not trusted. Ask the user to open the folder in SALIFOU Code and trust it.`,
       403,
     );
   }

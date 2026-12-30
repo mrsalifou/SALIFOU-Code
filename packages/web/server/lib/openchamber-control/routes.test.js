@@ -19,7 +19,7 @@ const createApp = (execute, answerPage = vi.fn()) => {
   return app;
 };
 
-describe('OpenChamber control route', () => {
+describe('SALIFOU Code control route', () => {
   it('withholds squad attachments from a paired hub when file sharing is disabled', async () => {
     const app = express();
     const execute = vi.fn(async () => ({ base64: 'ZmlsZQ==' }));

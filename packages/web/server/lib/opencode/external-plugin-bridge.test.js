@@ -200,7 +200,7 @@ describe('external-plugin-bridge', () => {
       expect(before.removed).toEqual([]);
       expect(mock.runAgentTransform('Native title')).toBe('Native title');
 
-      // 2. OpenChamber writes bridge file -> tools appear, builtins hidden, title prompt active.
+      // 2. SALIFOU Code writes bridge file -> tools appear, builtins hidden, title prompt active.
       const syncResult = await runtime.syncBridge();
       expect(syncResult).toEqual({ active: true });
       expect(runtime.isActive()).toBe(true);
@@ -256,7 +256,7 @@ describe('external-plugin-bridge', () => {
         else process.env.OPENCHAMBER_AGENT_TOOL_URL = savedUrl;
       }
 
-      // 5. OpenChamber closes -> cleanup removes bridge file, watcher reloads, builtins return.
+      // 5. SALIFOU Code closes -> cleanup removes bridge file, watcher reloads, builtins return.
       const reloadsBeforeClose = mock.getReloadCounts();
       await runtime.cleanupBridge();
       await vi.waitFor(() => {
@@ -483,7 +483,7 @@ describe('external-plugin-bridge', () => {
     }
   });
 
-  it('proves to the OpenChamber holding its token, and only to it, that it is loaded in a location', async () => {
+  it('proves to the SALIFOU Code holding its token, and only to it, that it is loaded in a location', async () => {
     const dataDir = await createTempDir('oc-ext-proof-');
     const runtime = createExternalPluginBridgeRuntime({
       fsPromises: fs,
@@ -653,7 +653,7 @@ describe('external-plugin-bridge', () => {
     await expect(fs.stat(path.join(dataDir, EXTERNAL_BRIDGE_FILE_NAME))).rejects.toThrow();
   });
 
-  it('refuses to overwrite a bridge owned by another live OpenChamber process', async () => {
+  it('refuses to overwrite a bridge owned by another live SALIFOU Code process', async () => {
     const dataDir = await createTempDir('oc-ext-two-instances-');
     const first = createExternalPluginBridgeRuntime({
       fsPromises: fs,
@@ -702,7 +702,7 @@ describe('external-plugin-bridge', () => {
 
   // After a crash or a reboot the file names a pid the OS has since given to
   // some other process. The test's parent stands in for that process: it is
-  // alive and it is not the OpenChamber that wrote the file.
+  // alive and it is not the SALIFOU Code that wrote the file.
   it.each([
     ['whose pid now belongs to another process', { instance: 'linux:00000000-0000-0000-0000-000000000000:1' }],
     ['written by a build that recorded no start identity', {}],
@@ -726,7 +726,7 @@ describe('external-plugin-bridge', () => {
     expect(stored).toMatchObject({ pid: process.pid, token: 'live-token', instance: await readProcessInstance(process.pid) });
   });
 
-  it('keeps the plugin dormant for a bridge whose pid now belongs to another process, until OpenChamber writes its own', async () => {
+  it('keeps the plugin dormant for a bridge whose pid now belongs to another process, until SALIFOU Code writes its own', async () => {
     const dataDir = await createTempDir('oc-ext-reused-pid-plugin-');
     const runtime = createExternalPluginBridgeRuntime({
       fsPromises: fs,
@@ -838,7 +838,7 @@ describe('external-plugin-bridge', () => {
     }
   });
 
-  it('applies the session permission mode, asking the safety net through the bridge and asking the user while OpenChamber is away', async () => {
+  it('applies the session permission mode, asking the safety net through the bridge and asking the user while SALIFOU Code is away', async () => {
     const dataDir = await createTempDir('oc-ext-permission-hook-');
     const runtime = createExternalPluginBridgeRuntime({
       fsPromises: fs,
@@ -883,7 +883,7 @@ describe('external-plugin-bridge', () => {
       expect(fetchMock.mock.calls[0][0]).toBe('http://127.0.0.1:41234/api/openchamber/permission-evaluate');
       expect(fetchMock.mock.calls[0][1].headers.authorization).toBe('Bearer tok');
 
-      // In an OpenCode OpenChamber started, the managed plugin applies the mode and this one stays out.
+      // In an OpenCode SALIFOU Code started, the managed plugin applies the mode and this one stays out.
       process.env.OPENCHAMBER_AGENT_TOOL_URL = 'http://127.0.0.1:1/api/openchamber/agent-tool';
       mock.setSessionMetadata({ permissions: { mode: 'auto' } });
       const managed = event('ask');
@@ -949,7 +949,7 @@ describe('external-plugin-bridge', () => {
     }
   });
 
-  it('sends openchamber_report to the OpenChamber server from a shared OpenCode service', async () => {
+  it('sends openchamber_report to the SALIFOU Code server from a shared OpenCode service', async () => {
     const dataDir = await createTempDir('oc-ext-report-');
     const runtime = createExternalPluginBridgeRuntime({
       fsPromises: fs,
@@ -1023,7 +1023,7 @@ describe('external-plugin-bridge', () => {
       isExternalLocal: () => true,
       collectSkillsAndCommands: async () => ({
         skills: collected,
-        commands: [{ name: 'new-extension', description: 'Build an OpenChamber extension', template: 'Build: $ARGUMENTS' }],
+        commands: [{ name: 'new-extension', description: 'Build an SALIFOU Code extension', template: 'Build: $ARGUMENTS' }],
       }),
     });
 

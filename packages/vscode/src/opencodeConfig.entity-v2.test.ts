@@ -95,7 +95,7 @@ describe('VS Code entity modules speak OpenCode 2 shapes', () => {
 
     const result = updateAgent('reviewer', { description: 'Careful reviewer' }, projectDir);
 
-    // Same file: OpenChamber never moves an entity between directories.
+    // Same file: SALIFOU Code never moves an entity between directories.
     assert.equal(result.path, agentPath);
     assert.equal(fs.existsSync(path.join(projectDir, '.opencode', 'agents', 'reviewer.md')), false);
 

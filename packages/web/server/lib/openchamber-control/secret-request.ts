@@ -71,14 +71,14 @@ const CHAT_SENT_EARLIER_NOTE = "The card did not wait: the user had already writ
 
 export const SECRET_REQUEST_CLOSED_IN_CHAT_NOTE = "The user wrote in the chat before the call finished; their message follows this result. If the card was still waiting, they gave no secret; if they pasted one in the chat, tell them to rotate it, since the chat keeps it. A command secret.run had started was stopped.";
 
-export const SECRET_CONNECTION_LOST_NOTE = "The connection to OpenChamber was lost before this call finished, so its card is closed and no result came back. If secret.run had already started its command, that command may have finished or may still be running. Don't call this again on your own: say what is blocked and end your turn; the user can ask you to continue.";
+export const SECRET_CONNECTION_LOST_NOTE = "The connection to SALIFOU Code was lost before this call finished, so its card is closed and no result came back. If secret.run had already started its command, that command may have finished or may still be running. Don't call this again on your own: say what is blocked and end your turn; the user can ask you to continue.";
 
 const LISTED_NOTE = "Names only, never values: project holds the ones saved for this session's project, global the ones saved for all projects. Before asking for a secret, look here and reuse the exact name as the env of a secret.run input: the card offers a saved value only for an exact name match, and the user still confirms every use on it.";
 const NOTHING_SAVED_HERE_NOTE = "This session runs in an isolated space, which keeps no saved secrets, so secret.run asks the user for every value.";
 
 const NOT_WAITING_MESSAGE = 'This request is no longer waiting for a secret';
 
-export const INSECURE_SECRET_ANSWER_ERROR = 'This window reaches OpenChamber over plain HTTP from another computer, so the secret was not sent. Open OpenChamber over HTTPS, through the relay, or on the computer it runs on.';
+export const INSECURE_SECRET_ANSWER_ERROR = 'This window reaches SALIFOU Code over plain HTTP from another computer, so the secret was not sent. Open SALIFOU Code over HTTPS, through the relay, or on the computer it runs on.';
 
 export const carriesSecretValue = (input: SecretAnswerInput) =>
   input.value !== undefined || (input.values !== undefined && !(isRecord(input.values) && Object.keys(input.values).length === 0));
@@ -143,7 +143,7 @@ export const createSecretRequests = ({ isEnabled, files, onWaitChange, hasUnread
 
   const assertEnabled = async () => {
     if (!await isEnabled()) {
-      throw new OpenChamberControlError('The secret tool is turned off in OpenChamber settings', 403);
+      throw new OpenChamberControlError('The secret tool is turned off in SALIFOU Code settings', 403);
     }
   };
 
@@ -264,7 +264,7 @@ export const createSecretRequests = ({ isEnabled, files, onWaitChange, hasUnread
     if (action === 'secret.forget') return forget(input, call);
     if (action === 'secret.request') return request(input, call);
     if (action === 'secret.list') return list(call);
-    throw new OpenChamberControlError(`Unsupported OpenChamber action: ${action}`, 400);
+    throw new OpenChamberControlError(`Unsupported SALIFOU Code action: ${action}`, 400);
   };
 
   return { execute, request, run, forget, answer, fields, isWaiting, forgetSaved, release: waits.release };

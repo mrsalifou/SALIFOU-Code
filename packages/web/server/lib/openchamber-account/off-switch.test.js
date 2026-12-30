@@ -89,6 +89,6 @@ describe('with accounts off (no OPENCHAMBER_ACCOUNT_API_URL and not launched)', 
     const { parseShareRequest, SHARE_TOOL_PARAMETER } = await import('../share-pages/share-input.js');
     const parsed = parseShareRequest({ recipients: ['Ann <ann@example.com>'], ui: 'root = Stack([])' });
     expect(parsed.recipients).toEqual([{ label: 'Ann', email: 'ann@example.com' }]);
-    expect(JSON.stringify(SHARE_TOOL_PARAMETER)).not.toMatch(/OpenChamber account/);
+    expect(JSON.stringify(SHARE_TOOL_PARAMETER)).not.toMatch(/SALIFOU Code account/);
   });
 });

@@ -413,7 +413,7 @@ ${createShellDescriptionHookCode()}
       if (typeof watcher.unref === "function") watcher.unref()
     } catch {}
 
-    // Catch hard-killed OpenChamber processes that could not unlink the bridge file.
+    // Catch hard-killed SALIFOU Code processes that could not unlink the bridge file.
     const livenessTimer = setInterval(() => {
       if (lastActive) void syncState()
     }, 5000)
@@ -722,7 +722,7 @@ export const registerExternalPluginBridgeRoutes = (
     try {
       const bridge = getBridge();
       if (!bridge) {
-        return res.status(503).json({ error: 'unavailable', message: 'OpenChamber plugin bridge is not ready.' });
+        return res.status(503).json({ error: 'unavailable', message: 'SALIFOU Code plugin bridge is not ready.' });
       }
       const delivery = getDelivery();
       if (delivery !== 'none' && delivery !== 'restart') {
@@ -744,7 +744,7 @@ export const registerExternalPluginBridgeRoutes = (
         pluginPath: bridge.pluginDirectory,
       });
     } catch (error) {
-      console.error('Failed to add OpenChamber plugin to global OpenCode config:', error);
+      console.error('Failed to add SALIFOU Code plugin to global OpenCode config:', error);
       return res.status(500).json({
         error: 'write-failed',
         message: (isRecord(error) && isString(error.message) ? error.message : undefined) ?? 'Failed to write the OpenCode config.',
@@ -756,7 +756,7 @@ export const registerExternalPluginBridgeRoutes = (
     try {
       const bridge = getBridge();
       if (!bridge) {
-        return res.status(503).json({ error: 'unavailable', message: 'OpenChamber plugin bridge is not ready.' });
+        return res.status(503).json({ error: 'unavailable', message: 'SALIFOU Code plugin bridge is not ready.' });
       }
       let result;
       try {
@@ -771,7 +771,7 @@ export const registerExternalPluginBridgeRoutes = (
         removed: result.removed,
       });
     } catch (error) {
-      console.error('Failed to remove OpenChamber plugin from global OpenCode config:', error);
+      console.error('Failed to remove SALIFOU Code plugin from global OpenCode config:', error);
       return res.status(500).json({
         error: 'write-failed',
         message: (isRecord(error) && isString(error.message) ? error.message : undefined) ?? 'Failed to write the OpenCode config.',

@@ -1505,7 +1505,7 @@ describe('client auth routes', () => {
 
     const current = await request(app)
       .post('/api/client-auth/clients')
-      .send({ label: 'OpenChamber Desktop', clientKind: 'desktop-local' });
+      .send({ label: 'SALIFOU Code Desktop', clientKind: 'desktop-local' });
     const other = await request(app)
       .post('/api/client-auth/clients')
       .send({ label: 'Other device' });
@@ -1561,7 +1561,7 @@ describe('client auth routes', () => {
 
     const desktop = await request(app)
       .post('/api/client-auth/clients')
-      .send({ label: 'OpenChamber Desktop', clientKind: 'desktop-local' });
+      .send({ label: 'SALIFOU Code Desktop', clientKind: 'desktop-local' });
     const other = await request(app)
       .post('/api/client-auth/clients')
       .send({ label: 'Other device' });
@@ -1594,7 +1594,7 @@ describe('client auth routes', () => {
 
     const desktop = await request(app)
       .post('/api/client-auth/clients')
-      .send({ label: 'OpenChamber Desktop', clientKind: 'desktop-local' });
+      .send({ label: 'SALIFOU Code Desktop', clientKind: 'desktop-local' });
     const remote = await request(app)
       .post('/api/client-auth/clients')
       .send({ label: 'Phone' });
@@ -1644,7 +1644,7 @@ describe('client auth routes', () => {
     const hubServerId = 'hub-server-id-0123456789';
     const exchange = (body = { hubServerId, label: 'Laptop' }) => request(app).post('/api/client-auth/clients/hub-exchange').send(body);
 
-    const desktop = await request(app).post('/api/client-auth/clients').send({ label: 'OpenChamber Desktop', clientKind: 'desktop' });
+    const desktop = await request(app).post('/api/client-auth/clients').send({ label: 'SALIFOU Code Desktop', clientKind: 'desktop' });
     const hub = await request(app).post('/api/client-auth/clients').send({ label: 'Hub', clientKind: 'hub', hubServerId });
     createClient.mockClear();
 

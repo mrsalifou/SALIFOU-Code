@@ -847,7 +847,7 @@ describe('limit failover plugin', () => {
     });
   });
 
-  it('keeps OpenCode\'s decision and writes nothing when OpenChamber is not running', async () => {
+  it('keeps OpenCode\'s decision and writes nothing when SALIFOU Code is not running', async () => {
     const plugin = await loadPlugin();
     const { ctx, hooks } = createContext();
     await plugin.setup(ctx);

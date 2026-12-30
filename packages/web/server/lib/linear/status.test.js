@@ -167,15 +167,15 @@ describe('Linear session status comments', () => {
     expect(buildLinearSessionStatusComment({
       kind: 'started',
       sessionUrl: 'https://app.example.com/?session=ses_1',
-    })).toBe('[OpenChamber session started](https://app.example.com/?session=ses_1)');
+    })).toBe('[SALIFOU Code session started](https://app.example.com/?session=ses_1)');
     expect(buildLinearSessionStatusComment({
       kind: 'completed',
       sessionUrl: 'https://app.example.com/?session=ses_1',
-    })).toBe('[OpenChamber session completed](https://app.example.com/?session=ses_1)');
+    })).toBe('[SALIFOU Code session completed](https://app.example.com/?session=ses_1)');
     expect(buildLinearSessionStatusComment({
       kind: 'failure',
       sessionUrl: 'https://app.example.com/?session=ses_1',
-    })).toBe('[OpenChamber session failed](https://app.example.com/?session=ses_1)');
+    })).toBe('[SALIFOU Code session failed](https://app.example.com/?session=ses_1)');
   });
 
   it('returns disconnected without calling Linear when there is no auth', async () => {
@@ -215,7 +215,7 @@ describe('Linear session status comments', () => {
     });
     expect(commentCalls).toHaveLength(1);
     const body = JSON.parse(commentCalls[0][1].body).variables.input.body;
-    expect(body).toBe('[OpenChamber session started](https://app.example.com/?session=ses_1)');
+    expect(body).toBe('[SALIFOU Code session started](https://app.example.com/?session=ses_1)');
     expect(JSON.stringify(first)).not.toContain('access-1');
   });
 
@@ -250,6 +250,6 @@ describe('Linear session status comments', () => {
     });
     expect(commentCalls).toHaveLength(1);
     const body = JSON.parse(commentCalls[0][1].body).variables.input.body;
-    expect(body).toBe('[OpenChamber session completed](https://app.example.com/?session=ses_1)');
+    expect(body).toBe('[SALIFOU Code session completed](https://app.example.com/?session=ses_1)');
   });
 });

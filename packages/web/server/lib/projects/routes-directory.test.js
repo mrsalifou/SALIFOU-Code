@@ -30,7 +30,7 @@ const missingThenValid = (directory) => {
   });
 };
 
-describe('OpenChamber project directory route', () => {
+describe('SALIFOU Code project directory route', () => {
   it('creates and activates a requested project outside the active workspace', async () => {
     const { app, dependencies } = createApp({
       validateDirectoryPath: missingThenValid('/projects/testing-one'),

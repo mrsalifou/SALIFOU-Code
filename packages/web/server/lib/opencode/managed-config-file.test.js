@@ -385,7 +385,7 @@ describe('managed OpenCode config file', () => {
       listExtensionPluginDirectories: async () => ['/pkg/plugin'],
     });
     const childEnv = await runtime.buildManagedChildEnv();
-    // The user's own copy of the same folder is not listed twice; ours come after OpenChamber's.
+    // The user's own copy of the same folder is not listed twice; ours come after SALIFOU Code's.
     expect(JSON.parse(childEnv.OPENCODE_CONFIG_CONTENT).plugins).toEqual([
       '-opencode.browser', '-opencode.tool.codemode-agents', '-opencode.tool.automation', path.join(dataDir, 'agent-tool', 'openchamber-agent-tool'), hookDirectory, titleDirectory, shellDirectory, descriptionDirectory, '/pkg/plugin',
     ]);
@@ -752,7 +752,7 @@ describe('managed OpenCode config file', () => {
     expect((await present.readConfigFile()).plugins).toEqual(['-opencode.browser', '-opencode.tool.codemode-agents', present.hookDirectory, present.titleDirectory, present.shellDirectory, present.descriptionDirectory]);
   });
 
-  it('denies the plugins switched off in OpenChamber, without touching the plugin list', async () => {
+  it('denies the plugins switched off in SALIFOU Code, without touching the plugin list', async () => {
     const { runtime, readConfigFile, titleDirectory, shellDirectory, descriptionDirectory, hookDirectory, agentToolRuntime } = await createHarness({
       settings: {},
       readPluginDenials: () => [DENIAL],

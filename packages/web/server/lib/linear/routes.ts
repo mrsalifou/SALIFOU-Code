@@ -94,7 +94,7 @@ export function registerLinearRoutes(
 
       return finish(200, {
         title: 'Authorization Complete',
-        message: 'You can close this tab and return to OpenChamber.',
+        message: 'You can close this tab and return to SALIFOU Code.',
         desktopReturn: result.origin === 'desktop',
       });
     } catch (error) {
@@ -104,7 +104,7 @@ export function registerLinearRoutes(
         : 502;
       return finish(status, {
         title: 'Authorization Failed',
-        message: error instanceof Error ? error.message : 'Linear authorization failed. Return to OpenChamber and click Connect again.',
+        message: error instanceof Error ? error.message : 'Linear authorization failed. Return to SALIFOU Code and click Connect again.',
         desktopReturn: canReadRouteError(error) && error.origin === 'desktop',
       });
     }

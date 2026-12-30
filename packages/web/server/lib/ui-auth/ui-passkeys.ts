@@ -462,7 +462,7 @@ export const createUiPasskeys = ({
       rpID,
       userID,
       userName: 'openchamber-ui',
-      userDisplayName: 'OpenChamber UI',
+      userDisplayName: 'SALIFOU Code UI',
       attestationType: 'none',
       excludeCredentials: getPasskeysForRpId(store, rpID).map((passkey) => ({
         id: passkey.id,
@@ -606,7 +606,7 @@ export const createUiPasskeys = ({
     const passkey = store.passkeys.find((item) => item.id === (hasProperties(response) ? response.id : undefined));
 
     if (!passkey) {
-      const error: Error & { statusCode?: number } = new Error('That passkey is not registered for this OpenChamber instance');
+      const error: Error & { statusCode?: number } = new Error('That passkey is not registered for this SALIFOU Code instance');
       error.statusCode = 404;
       throw error;
     }

@@ -133,7 +133,7 @@ describe('POST /api/notifications/emit', () => {
   });
 });
 
-describe('plugin notifications on devices away from OpenChamber', () => {
+describe('plugin notifications on devices away from SALIFOU Code', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();

@@ -71,7 +71,7 @@ describe('browser control broker', () => {
       throw new Error('expected rejection');
     } catch (error) {
       expect(error.status).toBe(503);
-      expect(error.message).toContain('No OpenChamber window is connected');
+      expect(error.message).toContain('No SALIFOU Code window is connected');
       expect(error.message).toContain('Nothing was changed');
       expect(error.message).not.toContain('web browser tab can display');
     }
@@ -84,7 +84,7 @@ describe('browser control broker', () => {
       throw new Error('expected rejection');
     } catch (error) {
       expect(error.status).toBe(503);
-      expect(error.message).toContain('No OpenChamber client connected here can control a page');
+      expect(error.message).toContain('No SALIFOU Code client connected here can control a page');
     }
   });
 
@@ -153,7 +153,7 @@ describe('browser control broker', () => {
   test('fails everything in flight when the owning client disconnects', async () => {
     const { broker } = createBroker();
     const inflight = broker.request('browser.snapshot', {});
-    broker.rejectAll('The OpenChamber client disconnected');
+    broker.rejectAll('The SALIFOU Code client disconnected');
     await expect(inflight).rejects.toThrow('disconnected');
     expect(broker.pendingCount).toBe(0);
   });

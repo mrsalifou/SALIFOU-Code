@@ -1461,18 +1461,18 @@ describe('OpenCode lifecycle', () => {
       });
       return child;
     });
-    const entry = '/Applications/OpenChamber.app/Contents/Resources/opencode-server/serve.mjs';
+    const entry = '/Applications/SALIFOU Code.app/Contents/Resources/opencode-server/serve.mjs';
     const runtime = createRuntime({
       ensureOpencodeCliEnv: vi.fn(() => entry),
       resolveManagedOpenCodeLaunchSpec: vi.fn((binary) => (binary === entry
-        ? { binary: '/Applications/OpenChamber.app/Contents/MacOS/OpenChamber', args: [entry], env: { ELECTRON_RUN_AS_NODE: '1' }, wrapperType: 'bundled-server' }
+        ? { binary: '/Applications/SALIFOU Code.app/Contents/MacOS/SALIFOU Code', args: [entry], env: { ELECTRON_RUN_AS_NODE: '1' }, wrapperType: 'bundled-server' }
         : { binary, args: [], wrapperType: null })),
     });
 
     const server = await runtime.startOpenCode();
     const [binary, args, options] = spawnMock.mock.calls[0];
 
-    expect(binary).toBe('/Applications/OpenChamber.app/Contents/MacOS/OpenChamber');
+    expect(binary).toBe('/Applications/SALIFOU Code.app/Contents/MacOS/SALIFOU Code');
     expect(args).toEqual([entry, 'serve', ...(process.platform === 'win32' ? ['--stdio'] : []), '--hostname', '127.0.0.1', '--port', '45678']);
     expect(options.env.ELECTRON_RUN_AS_NODE).toBe('1');
     expect(options.env.OPENCODE_SERVER_PASSWORD).toBe('password');
@@ -1533,7 +1533,7 @@ describe('OpenCode lifecycle', () => {
   it('strips AppImage ARGV0 from managed OpenCode launch env', async () => {
     delete process.env.OPENCODE_BINARY;
     const previousArgv0 = process.env.ARGV0;
-    process.env.ARGV0 = '/path/to/OpenChamber/OpenChamber-1.17.2-linux-x86_64.AppImage';
+    process.env.ARGV0 = '/path/to/OpenChamber/SALIFOU Code-1.17.2-linux-x86_64.AppImage';
     const child = createMockChild();
     spawnMock.mockImplementationOnce(() => {
       queueMicrotask(() => {
@@ -1564,7 +1564,7 @@ describe('OpenCode lifecycle', () => {
     }
   });
 
-  it('passes the user variables to OpenCode under the variables OpenChamber owns', async () => {
+  it('passes the user variables to OpenCode under the variables SALIFOU Code owns', async () => {
     const child = createMockChild();
     spawnMock.mockImplementationOnce(() => {
       queueMicrotask(() => {
@@ -1593,7 +1593,7 @@ describe('OpenCode lifecycle', () => {
     expect(options.env.OPENCODE_PASSWORD).toBe('password');
     expect(options.env.OPENCHAMBER_AGENT_TOOL_TOKEN).toBe('ephemeral');
     expect(runtime.getManagedOpenCodeProcessEnv().DATABASE_URL).toBe('postgres://db');
-    // The replaced values are recorded as OpenChamber's; the user's are not.
+    // The replaced values are recorded as SALIFOU Code's; the user's are not.
     const injected = injectedEnvKeys(options.env);
     for (const key of ['OPENCODE_PASSWORD', 'OPENCODE_SERVER_PASSWORD', 'OPENCHAMBER_AGENT_TOOL_TOKEN']) {
       expect(injected.has(key)).toBe(true);
@@ -1604,7 +1604,7 @@ describe('OpenCode lifecycle', () => {
     await server.close();
   });
 
-  it('adds managed OpenChamber tool environment without allowing it to replace launch invariants', async () => {
+  it('adds managed SALIFOU Code tool environment without allowing it to replace launch invariants', async () => {
     const child = createMockChild();
     spawnMock.mockImplementationOnce(() => {
       queueMicrotask(() => {
@@ -1995,7 +1995,7 @@ describe('OpenCode lifecycle shared-service restart outcome', () => {
     await expect(runtime.restartOpenCode('disable-shared')).resolves.toBe(false);
   });
 
-  it('starts its own OpenCode when the shared service runs a version OpenChamber does not support', async () => {
+  it('starts its own OpenCode when the shared service runs a version SALIFOU Code does not support', async () => {
     const connect = vi.fn(async () => { throw new UnsupportedSharedServiceError('0.0.0-dev-1383'); });
     const runtime = createRuntime({ sharedService: createSharedService(connect) }, {}, sharedServiceEnv);
     globalThis.fetch = vi.fn(async () => ({

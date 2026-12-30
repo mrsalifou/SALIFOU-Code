@@ -757,7 +757,7 @@ describe.runIf(canRunGit())('file actions on a name that reads as a pattern', ()
     expect(runGit(repo, ['ls-files', '--', ':(literal):name'])).toBe(':name\n');
   });
 
-  describe('when OpenChamber inherits a Git pathspec mode', () => {
+  describe('when SALIFOU Code inherits a Git pathspec mode', () => {
     const PATHSPEC_MODES = ['GIT_LITERAL_PATHSPECS', 'GIT_GLOB_PATHSPECS', 'GIT_NOGLOB_PATHSPECS', 'GIT_ICASE_PATHSPECS'];
     afterEach(() => vi.unstubAllEnvs());
 
@@ -9624,7 +9624,7 @@ describe('git environment through simple-git', () => {
     return { repo, readHookLog: () => fs.readFileSync(hookLog, 'utf8') };
   };
 
-  it('runs git with the environment OpenChamber builds, not the raw process env', async () => {
+  it('runs git with the environment SALIFOU Code builds, not the raw process env', async () => {
     if (!canRunGit() || process.platform === 'win32') return;
     await withProcessEnv({
       GIT_TERMINAL_PROMPT: undefined,

@@ -140,7 +140,7 @@ describe('OpenCode voice models', () => {
     state.generate = (_path, _body, _res, json) => json({ data: { text: ' привіт ' } });
     const service = createDictationService({ modelsDir: '/tmp/oc-voice-test-models' });
     const { session } = await service.createSttSession({
-      provider: 'opencode', language: 'uk', opencode: { model: 'openai/gpt-4o-transcribe', prompt: 'OpenChamber' },
+      provider: 'opencode', language: 'uk', opencode: { model: 'openai/gpt-4o-transcribe', prompt: 'SALIFOU Code' },
     });
     const transcript = once(session, 'transcript');
     session.appendPcm16(Buffer.alloc(3200, 1));
@@ -148,7 +148,7 @@ describe('OpenCode voice models', () => {
     expect((await transcript)[0]).toMatchObject({ transcript: 'привіт', isFinal: true });
     const [{ pathname, body }] = state.requests;
     expect(pathname).toBe('/api/experimental/generate/transcription');
-    expect(body).toMatchObject({ model: { providerID: 'openai', id: 'gpt-4o-transcribe' }, language: 'uk', prompt: 'OpenChamber', audio: { mime: 'audio/wav' } });
+    expect(body).toMatchObject({ model: { providerID: 'openai', id: 'gpt-4o-transcribe' }, language: 'uk', prompt: 'SALIFOU Code', audio: { mime: 'audio/wav' } });
     expect(Buffer.from(body.audio.data, 'base64').toString('latin1', 0, 4)).toBe('RIFF');
     session.close();
     service.shutdown();

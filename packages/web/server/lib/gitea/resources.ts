@@ -167,7 +167,7 @@ export function createGiteaResourceService({
     return { primary, target, targets };
   };
 
-  const readReviews = (path: string) => client.collection(path, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more reviews than OpenChamber reads` });
+  const readReviews = (path: string) => client.collection(path, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more reviews than SALIFOU Code reads` });
   const reviewsPath = (providerTarget: ExistingTarget) => `${repoPath(targetRepo(providerTarget))}/pulls/${providerTarget.number}/reviews`;
   const readPendingReview = async (providerTarget: ExistingTarget) => {
     const [reviews, viewer] = await Promise.all([readReviews(reviewsPath(providerTarget)), readCurrentLogin()]);
@@ -297,7 +297,7 @@ export function createGiteaResourceService({
       const history = closed.reduce<JsonObject | null>((newest, candidate) => (!newest || greater(candidate.number, newest.number) ? candidate : newest), null);
       return { raw: null, history };
     }
-    throw malformed(`${providerLabel} repository has more open pull requests than OpenChamber scans for a branch`);
+    throw malformed(`${providerLabel} repository has more open pull requests than SALIFOU Code scans for a branch`);
   };
 
   const compactProject = (project: GiteaProject) => ({ id: project.id, owner: project.owner, name: project.name });
@@ -434,7 +434,7 @@ export function createGiteaResourceService({
         readReviews(`${repo}/pulls/${number}/reviews`),
         options.includeDiff ? client.text(`${repo}/pulls/${number}.diff`) : Promise.resolve(''),
         options.includeDiff
-          ? client.collection(`${repo}/pulls/${number}/files`, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more changed files than OpenChamber reads` })
+          ? client.collection(`${repo}/pulls/${number}/files`, {}, { limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} pull request has more changed files than SALIFOU Code reads` })
           : Promise.resolve([]),
         readCI(target.project, request.headSha),
         headProjectOf(raw, target, net.targets),
@@ -531,7 +531,7 @@ export function createGiteaResourceService({
     async projectBranches(directory: string, selector?: Selector, remote?: Remote) {
       const { target } = await network(directory, selector, remote, { requireComplete: true });
       const branches = await client.collection(`${repoPath(target.project)}/branches`, {}, {
-        limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} repository has more branches than OpenChamber reads`,
+        limit: PAGE_LIMIT, maxItems: COLLECTION_MAX_ITEMS, message: `${providerLabel} repository has more branches than SALIFOU Code reads`,
       });
       return branches.map((branch) => {
         const name = field(branch, 'name');

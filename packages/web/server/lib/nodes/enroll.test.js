@@ -134,7 +134,7 @@ describe('enrollment', () => {
     expect(target.seen.find((entry) => entry.path === '/api/client-auth/clients/hub-exchange')).toEqual({ path: '/api/client-auth/clients/hub-exchange', authorization: 'Bearer oc_client_device', access: 'access' });
   });
 
-  it('reports a saved window whose OpenChamber is too old to exchange as needing an update', async () => {
+  it('reports a saved window whose SALIFOU Code is too old to exchange as needing an update', async () => {
     const target = await startTarget('srv-old', { knowsHubs: false });
     await expect(enrollment(fakeRelay(false)).link({ name: 'Old', serverId: 'srv-old', windows: [{ window: { hostId: 'host-2', url: target.url }, secrets: { clientToken: 'oc_client_device' } }] }))
       .rejects.toMatchObject({ code: 'needs_update' });

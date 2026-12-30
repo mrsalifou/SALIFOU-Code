@@ -60,7 +60,7 @@ it('skips an older machine with more slots only for Squad', async () => {
 it('refuses an explicit old machine before placement and allows it after an update', async () => {
   const { start, sent, placed, supported } = paired();
   const target = { kind: 'node', node: old.name };
-  await expect(start(target)).rejects.toThrow(/Update OpenChamber on Older/);
+  await expect(start(target)).rejects.toThrow(/Update SALIFOU Code on Older/);
   expect(placed).toEqual([]);
   expect(sent).toEqual([]);
   supported.add(old.id);
@@ -80,9 +80,9 @@ it('alerts the owner about a pinned old machine without starting an agent or hol
       roles: [{ name: 'execute', model: 'provider/model', target: { kind: 'node', node: old.name } }],
     } }, 'owner');
     await vi.waitFor(() => expect(notes).toHaveLength(1));
-    expect(notes[0].text).toContain('Update OpenChamber on Older');
+    expect(notes[0].text).toContain('Update SALIFOU Code on Older');
     expect(await runtime.executeAction('squad.status', { squadId }, 'owner')).toMatchObject({
-      running: 0, blocked: 1, tasks: [{ state: 'blocked', question: expect.stringContaining('Update OpenChamber on Older') }],
+      running: 0, blocked: 1, tasks: [{ state: 'blocked', question: expect.stringContaining('Update SALIFOU Code on Older') }],
     });
     expect(sent).toEqual([]);
   } finally {
@@ -96,8 +96,8 @@ it('checks saved placements and follow-ups again but can attach to a previously 
   await start({ kind: 'auto' });
   supported.clear();
   const prior = { ...input, directory, sessionId: 'ses_worker', afterIdleId: null };
-  await expect(router.followUp(prior)).rejects.toThrow(/Update OpenChamber on Updated/);
-  await expect(start({ kind: 'auto' }, { placement: { nodeId: current.id, directory, name: current.name } })).rejects.toThrow(/Update OpenChamber on Updated/);
+  await expect(router.followUp(prior)).rejects.toThrow(/Update SALIFOU Code on Updated/);
+  await expect(start({ kind: 'auto' }, { placement: { nodeId: current.id, directory, name: current.name } })).rejects.toThrow(/Update SALIFOU Code on Updated/);
   await expect(start({ kind: 'auto' })).rejects.toThrow(/update OpenChamber/i);
   await router.attach(prior);
   expect(sent.map(call => call.body.action)).toEqual(['node.squad.v1', 'workflow-agent.attach']);
@@ -105,7 +105,7 @@ it('checks saved placements and follow-ups again but can attach to a previously 
 
 it('never retries with an ordinary start if the selected machine downgrades before admission', async () => {
   const { start, sent } = paired({ downgrade: true });
-  await expect(start({ kind: 'auto' })).rejects.toThrow(/Update OpenChamber on Updated/);
+  await expect(start({ kind: 'auto' })).rejects.toThrow(/Update SALIFOU Code on Updated/);
   expect(sent.map(call => call.body.action)).toEqual(['node.squad.v1']);
 });
 

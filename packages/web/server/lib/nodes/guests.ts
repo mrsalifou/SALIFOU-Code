@@ -205,7 +205,7 @@ export function registerNodeGuestRoutes(app: Application, { express, getHost, bl
       return;
     }
     const type = String(answer.headers['content-type'] ?? '').split(';')[0]?.trim().toLowerCase() ?? '';
-    res.setHeader('X-OpenChamber-File-Type', CONTENT_TYPE.test(type) ? type : 'application/octet-stream');
+    res.setHeader('X-SALIFOU Code-File-Type', CONTENT_TYPE.test(type) ? type : 'application/octet-stream');
     res.setHeader('Content-Type', 'application/octet-stream');
     res.setHeader('Content-Disposition', 'attachment');
     res.setHeader('X-Content-Type-Options', 'nosniff');

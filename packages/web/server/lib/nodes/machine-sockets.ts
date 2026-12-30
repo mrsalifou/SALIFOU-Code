@@ -151,8 +151,8 @@ export const createMachineSockets = ({ dial, headers, bareHeaders = null }: { di
         if (!await answer.kept) socket = await open(limit);
         answer = await identify(socket, headers, limit);
       }
-      if (answer.serverId === null) throw new NodeError('node_unreachable', 'No OpenChamber answered on this route');
-      if (answer.serverId !== expected) throw new NodeError('server_mismatch', 'A different OpenChamber answers on this route now');
+      if (answer.serverId === null) throw new NodeError('node_unreachable', 'No SALIFOU Code answered on this route');
+      if (answer.serverId !== expected) throw new NodeError('server_mismatch', 'A different SALIFOU Code answers on this route now');
       kept = await answer.kept;
     } catch (error) {
       socket.destroy();

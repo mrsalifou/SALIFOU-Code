@@ -56,9 +56,9 @@ const WINDOWS_PROGRAM_DATA = 'C:\\ProgramData';
 export const policyFilePaths = ({ platform = process.platform, env = process.env }: Pick<EnterprisePolicyOptions, 'platform' | 'env'> = {}) => {
   if (platform === 'darwin') return ['/Library/Application Support/OpenChamber/policy.json'];
   if (platform === 'win32') {
-    const fixed = path.win32.join(WINDOWS_PROGRAM_DATA, 'OpenChamber', 'policy.json');
+    const fixed = path.win32.join(WINDOWS_PROGRAM_DATA, 'SALIFOU Code', 'policy.json');
     const programData = (env.ProgramData ?? '').trim();
-    const fromEnv = programData ? path.win32.join(programData, 'OpenChamber', 'policy.json') : null;
+    const fromEnv = programData ? path.win32.join(programData, 'SALIFOU Code', 'policy.json') : null;
     return fromEnv && fromEnv.toLowerCase() !== fixed.toLowerCase() ? [fixed, fromEnv] : [fixed];
   }
   return ['/etc/openchamber/policy.json'];
@@ -338,7 +338,7 @@ const devicesBlockedBy = (policy: EnterprisePolicy) => relayBlockedBy(policy) &&
 
 export const areDevicesBlocked = (options?: EnterprisePolicyOptions) => devicesBlockedBy(readEnterprisePolicy(options));
 
-export const DEVICES_BLOCKED_ERROR = "Your organization's policy keeps OpenChamber on this computer: no phone or other device can connect to it.";
+export const DEVICES_BLOCKED_ERROR = "Your organization's policy keeps SALIFOU Code on this computer: no phone or other device can connect to it.";
 
 export const areRemoteMachinesBlocked = (options?: EnterprisePolicyOptions) => !readEnterprisePolicy(options).remoteMachines;
 
@@ -346,9 +346,9 @@ export const areRemoteMachineFilesBlocked = (options?: EnterprisePolicyOptions) 
 
 export const REMOTE_MACHINE_FILES_BLOCKED_ERROR = 'The administrator turned off sending project files to other machines: files that git ignores stay on the computer they are on.';
 
-export const REMOTE_MACHINES_BLOCKED_ERROR = 'The administrator turned off other machines for this computer: it does not connect to other OpenChamber servers and they do not connect to it as a hub.';
+export const REMOTE_MACHINES_BLOCKED_ERROR = 'The administrator turned off other machines for this computer: it does not connect to other SALIFOU Code servers and they do not connect to it as a hub.';
 
-export const NETWORK_ACCESS_BLOCKED_ERROR = 'Enterprise mode keeps OpenChamber on this machine: it does not listen on a network address. '
+export const NETWORK_ACCESS_BLOCKED_ERROR = 'Enterprise mode keeps SALIFOU Code on this machine: it does not listen on a network address. '
   + 'An administrator can allow it with "allowNetworkAccess": true in the policy file, or OPENCHAMBER_ALLOW_NETWORK_ACCESS=1 where the environment turns enterprise mode on.';
 
 export const publicEnterprisePolicy = (options?: EnterprisePolicyOptions): PublicEnterprisePolicy => {
@@ -405,4 +405,4 @@ export const isCredentialListRequest = (method: string, requestPath: string) => 
   return segments.length === 2 && segments[0]?.toLowerCase() === 'api' && segments[1]?.toLowerCase() === 'credential';
 };
 
-export const CREDENTIAL_LIST_ERROR = 'OpenChamber does not hand stored provider keys to clients.';
+export const CREDENTIAL_LIST_ERROR = 'SALIFOU Code does not hand stored provider keys to clients.';

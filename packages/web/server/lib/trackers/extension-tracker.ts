@@ -202,7 +202,7 @@ export function createExtensionTracker({
           code, status: 503, kind: NOT_REACHED_CODES.has(isText(code) ? code : '') ? 'unavailable' : 'provider-error',
         });
       }
-      const malformed = (detail: string) => callError(`${label} answered something OpenChamber cannot use: ${detail}`, {
+      const malformed = (detail: string) => callError(`${label} answered something SALIFOU Code cannot use: ${detail}`, {
         status: 502, code: 'MALFORMED_PROVIDER_RESPONSE', kind: 'malformed',
       });
       if (proxied.status !== 200) throw malformed(`HTTP ${proxied.status}`);
@@ -258,7 +258,7 @@ export function createExtensionTracker({
     const answered = data.instance === undefined ? null : normalizeTrackerInstance(data.instance);
     const instance = fixedOrigin ?? answered;
     if (!instance || (data.instance !== undefined && answered !== instance)) {
-      throw callError(`${label} answered something OpenChamber cannot use: auth.status names no server it can use`, {
+      throw callError(`${label} answered something SALIFOU Code cannot use: auth.status names no server it can use`, {
         status: 502, code: 'MALFORMED_PROVIDER_RESPONSE', kind: 'malformed',
       });
     }
@@ -439,7 +439,7 @@ export function createExtensionTracker({
   const start = async ({ callbackOrigin, instance, accountId }: Parameters<TrackerImplementation['auth']['start']>[0] = {}) => {
     requireLive();
     if (!oauthAuth) throw routeError(404, 'UNSUPPORTED', `${label} does not sign in through the browser`);
-    if (!callbackOrigin) throw routeError(400, 'ORIGIN_REQUIRED', 'The sign-in needs the address this OpenChamber is opened at.');
+    if (!callbackOrigin) throw routeError(400, 'ORIGIN_REQUIRED', 'The sign-in needs the address this SALIFOU Code is opened at.');
     const reconnect = reconnectTarget(accountId);
     const stored = await accounts.read(id);
     requireRoom(stored, reconnect);

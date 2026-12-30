@@ -302,7 +302,7 @@ it('sends no token over an edited address until a probe has verified it', async 
   }
 });
 
-it('sends no token to another OpenChamber that took the address between two probes', async () => {
+it('sends no token to another SALIFOU Code that took the address between two probes', async () => {
   const studio = await startMachine('srv-studio');
   const registry = createNodeRegistry({ directory: fs.mkdtempSync(path.join(os.tmpdir(), 'openchamber-host-')) });
   const { node } = await registry.add({ name: 'studio', serverId: 'srv-studio', source: 'desktop', routes: [{ kind: 'direct', url: studio.url }], clientId: 'hub', token: 'oc_client_hub', last: null });

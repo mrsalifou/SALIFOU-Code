@@ -322,7 +322,7 @@ describe('whether the agent has the tools', () => {
     readCheckoutBranch: async () => 'main',
   };
 
-  test('a folder whose OpenCode has no OpenChamber plugin hears nothing about the tools', async () => {
+  test('a folder whose OpenCode has no SALIFOU Code plugin hears nothing about the tools', async () => {
     const instructionEntries = createEntriesStub();
     const runtime = createRuntime({ ...pinnedStore(), ...everyToolOn, instructionEntries, isToolHost: async () => false });
 

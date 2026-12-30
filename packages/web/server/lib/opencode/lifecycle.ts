@@ -168,7 +168,7 @@ const OPENCODE_HEALTH_PATH = '/api/info';
 const OPENCODE_REQUIRED_MAJOR_VERSION = 2;
 
 const OPENCODE_VERSION_REQUIREMENT_DETAIL =
-  `OpenChamber requires OpenCode ${OPENCODE_REQUIRED_MAJOR_VERSION}.x`;
+  `SALIFOU Code requires OpenCode ${OPENCODE_REQUIRED_MAJOR_VERSION}.x`;
 
 const classifyOpenCodeVersion = (version: string | undefined): { ok: true } | { ok: false; detail: string } => {
   if (version === undefined) return { ok: true };
@@ -177,7 +177,7 @@ const classifyOpenCodeVersion = (version: string | undefined): { ok: true } | { 
   if (Number(match[1]) >= OPENCODE_REQUIRED_MAJOR_VERSION) return { ok: true };
   return {
     ok: false,
-    detail: `${OPENCODE_VERSION_REQUIREMENT_DETAIL}, found ${version.trim()}. Update OpenCode and start OpenChamber again.`,
+    detail: `${OPENCODE_VERSION_REQUIREMENT_DETAIL}, found ${version.trim()}. Update OpenCode and start SALIFOU Code again.`,
   };
 };
 const WARMUP_DIRECTORY_LIMIT = 1;
@@ -467,7 +467,7 @@ export const createOpenCodeLifecycleRuntime = (deps: OpenCodeLifecycleDependenci
       const onExit = (code: number | null, signal: NodeJS.Signals | null) => {
         const reason = signal ? `signal ${signal}` : `code ${code}`;
         const appBundleHint = process.platform === 'darwin' && /\/OpenCode\.app\/Contents\/MacOS\/(?:OpenCode|opencode-cli)$/i.test(binary)
-          ? ' The configured binary appears to point at the macOS desktop app bundle; OpenChamber needs the standalone opencode CLI.'
+          ? ' The configured binary appears to point at the macOS desktop app bundle; SALIFOU Code needs the standalone opencode CLI.'
           : '';
         finish(reject, new Error(`OpenCode process exited before serving with ${reason}. Binary used: ${binary}.${appBundleHint} ${formatCapturedOutput({ stdout, stderr })}`));
       };
@@ -829,7 +829,7 @@ export const createOpenCodeLifecycleRuntime = (deps: OpenCodeLifecycleDependenci
       await (state.currentRestartPromise ?? bootstrapRetryRun ?? bootstrapRun)?.catch(() => {});
     }
     if (state.isShuttingDown) return false;
-    if (whileStopped && state.isExternalOpenCode) throw new Error('An external OpenCode server cannot be stopped by OpenChamber.');
+    if (whileStopped && state.isExternalOpenCode) throw new Error('An external OpenCode server cannot be stopped by SALIFOU Code.');
 
     const { openCodeProcess: previousProcess, isOpenCodeReady: wasReady, openCodeNotReadySince: previousNotReadySince } = state;
     const whileStoppedError: LifecycleFailure = { cause: null };
@@ -968,7 +968,7 @@ export const createOpenCodeLifecycleRuntime = (deps: OpenCodeLifecycleDependenci
         }
 
         const info = await readOpenCodeInfo(response);
-        if (!info) throw new Error('The server did not identify itself as OpenCode 2.x. OpenChamber requires OpenCode 2.x; if the server runs an older OpenCode, upgrade it.');
+        if (!info) throw new Error('The server did not identify itself as OpenCode 2.x. SALIFOU Code requires OpenCode 2.x; if the server runs an older OpenCode, upgrade it.');
         if (!isSupportedOpenCodeVersion(info.version)) throw new UnsupportedOpenCodeVersionError(info.version);
         state.isOpenCodeReady = true;
         state.lastOpenCodeError = null;
@@ -1159,7 +1159,7 @@ export const createOpenCodeLifecycleRuntime = (deps: OpenCodeLifecycleDependenci
         env.ENV_CONFIGURED_OPENCODE_HOST?.origin,
       ))) {
         const label = env.ENV_CONFIGURED_OPENCODE_HOST ? env.ENV_CONFIGURED_OPENCODE_HOST.origin : `http://localhost:${env.ENV_EFFECTIVE_PORT}`;
-        console.warn(`OpenCode ${unsupportedExternalVersion} at ${label} is not supported by this OpenChamber`);
+        console.warn(`OpenCode ${unsupportedExternalVersion} at ${label} is not supported by this SALIFOU Code`);
         state.openCodeBaseUrl = env.ENV_CONFIGURED_OPENCODE_HOST?.origin ?? null;
         setOpenCodePort(env.ENV_EFFECTIVE_PORT);
         state.isExternalOpenCode = true;

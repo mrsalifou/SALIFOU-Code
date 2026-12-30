@@ -84,7 +84,7 @@ export function createMachineAgentPort({ host, delegation, autoSources, localNam
   };
 
   const updateRequired = (node: NodeRecord) => new OpenChamberControlError(
-    `Update OpenChamber on ${node.name} before retrying this Squad task. This machine needs support for worker reports and permissions.`,
+    `Update SALIFOU Code on ${node.name} before retrying this Squad task. This machine needs support for worker reports and permissions.`,
     409, { code: 'squad_update_required' });
   const requireSquad = async (node: NodeRecord) => {
     const status = await autoSources.askStatus(node.id, 5000).catch(() => null);

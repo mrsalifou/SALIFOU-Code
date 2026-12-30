@@ -323,7 +323,7 @@ describe('pages to a person in another account', () => {
     expect(service.client.lookup).toHaveBeenCalledTimes(1);
     const sent = await render(input, context);
     expect(sent.shared.recipients).toEqual([{ label: 'Yulia', status: 'sent' }]);
-    expect(sent.note).toContain('Yulia: delivered to their OpenChamber account');
+    expect(sent.note).toContain('Yulia: delivered to their SALIFOU Code account');
   });
 
   it('rejects an ineligible recipient before creating a card and offers a link if the relay refuses the upload', async () => {

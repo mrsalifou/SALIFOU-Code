@@ -405,7 +405,7 @@ describe('openchamber session routes', () => {
     });
   });
 
-  describe('session metadata OpenChamber owns', () => {
+  describe('session metadata SALIFOU Code owns', () => {
     it('merges a patch onto the OpenCode record and writes it back with PATCH', async () => {
       sessionGetMock.mockImplementationOnce(async ({ sessionID }) => ({
         id: sessionID,
@@ -2587,7 +2587,7 @@ describe('openchamber session routes', () => {
       expect(restoredIds().sort()).toEqual(['ses_child', 'ses_grandchild', 'ses_root']);
     });
 
-    it("brings back the root's workflow agents, which only OpenChamber's metadata links to it", async () => {
+    it("brings back the root's workflow agents, which only SALIFOU Code's metadata links to it", async () => {
       useTree([
         ...archivedTree,
         { id: 'ses_agent', metadata: { openchamber: { kind: 'workflow-agent', parentID: 'ses_root' } }, time: { created: 1, archived: 1700 } },

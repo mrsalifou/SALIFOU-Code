@@ -234,7 +234,7 @@ describe('readDispatchOutcome', () => {
   });
 
   it('matches the turn by record order when the baseline is known, whatever the clocks say', () => {
-    // OpenCode's clock lags OpenChamber's: every record looks older than the
+    // OpenCode's clock lags SALIFOU Code's: every record looks older than the
     // dispatch at 1000, yet a newer idle record than the baseline ended the turn.
     const records = [idle('succeeded', 30), assistant('Done on the remote', 20), user(15), idle('succeeded', 5), assistant('older', 4)];
     expect(readDispatchOutcome(records, 1000, 'msg_i5')).toEqual({ state: 'completed', text: 'Done on the remote', errorMessage: '' });
@@ -906,7 +906,7 @@ describe('dispatch results runtime', () => {
     ['seen only as running', false],
   ])('delivers the answer of a turn that OpenCode resumes within the limit, %s, and counts the limit anew', async (_, busy) => {
     const run = await startUnended();
-    // OpenChamber continues an interrupted turn a minute after it restarted OpenCode.
+    // SALIFOU Code continues an interrupted turn a minute after it restarted OpenCode.
     await run.pass(60_000);
     run.openCode.state.active.ses_child = { type: 'running' };
     if (busy) run.emit({ type: 'session.status', properties: { sessionID: 'ses_child', status: { type: 'busy' } } });
@@ -1218,7 +1218,7 @@ describe('dispatch results runtime', () => {
     openCode.state.active = Object.fromEntries(followers.filter((entry) => !entry.awaitingTurn).map((entry) => [entry.sessionId, { type: 'busy' }]));
     openCode.state.records.ses_child.push(idle('succeeded', 5), user(11));
 
-    await expect(runtime.register({ parentSessionId: 'ses_other', sessionId: 'ses_new', dispatchedAt: 500 })).rejects.toThrow('too many saved result subscriptions (limit: 200 across all parent sessions). OpenChamber could not find an idle session that had answered and could give up its place');
+    await expect(runtime.register({ parentSessionId: 'ses_other', sessionId: 'ses_new', dispatchedAt: 500 })).rejects.toThrow('too many saved result subscriptions (limit: 200 across all parent sessions). SALIFOU Code could not find an idle session that had answered and could give up its place');
     expect(await storedIds(dataDir)).toHaveLength(200);
 
     openCode.state.records.ses_child.push(assistant('Child answer', 12), idle('succeeded', 13));
@@ -1234,7 +1234,7 @@ describe('dispatch results runtime', () => {
     openCode.fetchImpl.mockImplementation((url, init) => (new URL(url).pathname === '/api/session/active' ? json({ error: 'down' }, 503) : serve(url, init)));
     const { runtime } = await createRuntime({ dataDir, openCode });
 
-    await expect(runtime.register({ parentSessionId: 'ses_parent', sessionId: 'ses_child', dispatchedAt: 500 })).rejects.toThrow('limit: 200 across all parent sessions). OpenChamber could not find an idle session that had answered and could give up its place, or could not read which sessions were active');
+    await expect(runtime.register({ parentSessionId: 'ses_parent', sessionId: 'ses_child', dispatchedAt: 500 })).rejects.toThrow('limit: 200 across all parent sessions). SALIFOU Code could not find an idle session that had answered and could give up its place, or could not read which sessions were active');
     expect(await storedIds(dataDir)).toHaveLength(200);
   });
 

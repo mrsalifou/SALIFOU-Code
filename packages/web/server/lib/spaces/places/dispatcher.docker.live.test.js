@@ -209,7 +209,7 @@ const freePort = () => new Promise((resolve) => {
   });
 });
 
-// A run inside OpenChamber's own terminal inherits that app's settings, its UI password and its
+// A run inside SALIFOU Code's own terminal inherits that app's settings, its UI password and its
 // bind host among them; the server under test then answers 401 to everything and proves nothing.
 const ownEnvironment = () => Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(?:OPENCHAMBER|OPENCODE)(?:_|$)/i.test(name)));
 

@@ -117,7 +117,7 @@ describe('candidate selection', () => {
     { port: 3000, pid: 13, command: 'node' },
   ];
 
-  test('drops OpenChamber own ports and known infrastructure ports', () => {
+  test('drops SALIFOU Code own ports and known infrastructure ports', () => {
     const ports = selectDevServerCandidates(listeners, { ownPorts: [4096] }).map((entry) => entry.port);
     expect(ports).toEqual([5173, 3000]);
   });

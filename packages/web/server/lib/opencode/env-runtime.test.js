@@ -236,7 +236,7 @@ describe('OpenCode env runtime', () => {
 
   it('clears AppImage ARGV0 when applying a login-shell env snapshot', () => {
     const previousArgv0 = process.env.ARGV0;
-    process.env.ARGV0 = '/path/to/OpenChamber.AppImage';
+    process.env.ARGV0 = '/path/to/SALIFOU Code.AppImage';
     delete process.env.OPENCHAMBER_ARGV0_TEST_MARKER;
     const { runtime, state } = createRuntime({});
     state.cachedLoginShellEnvSnapshot = {
@@ -311,7 +311,7 @@ describe('OpenCode env runtime', () => {
 
   it('clears AppImage ARGV0 even when no login-shell snapshot is available', () => {
     const previousArgv0 = process.env.ARGV0;
-    process.env.ARGV0 = '/path/to/OpenChamber.AppImage';
+    process.env.ARGV0 = '/path/to/SALIFOU Code.AppImage';
     const { runtime, state } = createRuntime({});
     state.cachedLoginShellEnvSnapshot = null;
 
@@ -325,10 +325,10 @@ describe('OpenCode env runtime', () => {
   });
 
   it.each([
-    '/missing/OpenChamber.app/Contents/Resources/opencode-cli/opencode',
+    '/missing/SALIFOU Code.app/Contents/Resources/opencode-cli/opencode',
     'C:\\missing\\OpenChamber\\resources\\opencode-cli\\opencode.exe',
     '/missing/OpenChamber/resources/opencode-cli/',
-    '"/missing/OpenChamber Canary.app/Contents/Resources/opencode-cli/opencode"',
+    '"/missing/SALIFOU Code Canary.app/Contents/Resources/opencode-cli/opencode"',
   ])('treats a saved path to the CLI older desktop builds shipped as no setting: %s', async (retired) => {
     const { runtime, state } = createRuntime({ opencodeBinary: retired });
     await expect(runtime.applyOpencodeBinaryFromSettings({ strict: true })).resolves.toBeNull();

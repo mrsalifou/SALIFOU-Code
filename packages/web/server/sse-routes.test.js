@@ -161,7 +161,7 @@ describe('local SSE routes', () => {
     }
   });
 
-  it('serves OpenChamber SSE with nginx-safe headers', async () => {
+  it('serves SALIFOU Code SSE with nginx-safe headers', async () => {
     const { app, getRoute } = createRouteRegistry();
     const clients = new Set();
 
@@ -218,7 +218,7 @@ describe('local SSE routes', () => {
     expect((await readyOf('/api/openchamber/events')).pages).toBeUndefined();
   });
 
-  it('beats the OpenChamber SSE at the interval the client asks for, held between 15 and 30 s', async () => {
+  it('beats the SALIFOU Code SSE at the interval the client asks for, held between 15 and 30 s', async () => {
     vi.useFakeTimers();
     try {
       const { app, getRoute } = createRouteRegistry();

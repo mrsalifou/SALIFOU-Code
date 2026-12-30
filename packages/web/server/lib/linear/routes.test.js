@@ -77,7 +77,7 @@ describe('Linear auth routes', () => {
               email: 'ada@example.com',
               avatarUrl: 'https://example.com/a.png',
             },
-            organization: { id: 'org-1', name: 'OpenChamber', urlKey: 'openchamber' },
+            organization: { id: 'org-1', name: 'SALIFOU Code', urlKey: 'openchamber' },
           },
         });
       }
@@ -101,11 +101,11 @@ describe('Linear auth routes', () => {
       email: 'ada@example.com',
       avatarUrl: 'https://example.com/a.png',
     });
-    expect(status.body.organization).toEqual({ id: 'org-1', name: 'OpenChamber', urlKey: 'openchamber' });
+    expect(status.body.organization).toEqual({ id: 'org-1', name: 'SALIFOU Code', urlKey: 'openchamber' });
     expect(status.body.scope).toBe('read,write,comments:create');
     expect(status.body.workspaces).toEqual([{
       id: 'org-1',
-      name: 'OpenChamber',
+      name: 'SALIFOU Code',
       urlKey: 'openchamber',
       current: true,
       user: {
@@ -707,7 +707,7 @@ describe('Linear auth routes', () => {
       posted: true,
       commentId: 'comment-desktop',
     });
-    expect(postedBody).toBe('[OpenChamber session started](https://demo.trycloudflare.com/?session=ses_desktop)');
+    expect(postedBody).toBe('[SALIFOU Code session started](https://demo.trycloudflare.com/?session=ses_desktop)');
   });
 
   it.each([
@@ -762,7 +762,7 @@ describe('Linear auth routes', () => {
 
     if (expected) {
       expect(response.body).toEqual({ connected: true, posted: true, commentId: 'comment-1' });
-      expect(posted).toEqual([`[OpenChamber session started](${expected}/?session=ses_ts)`]);
+      expect(posted).toEqual([`[SALIFOU Code session started](${expected}/?session=ses_ts)`]);
     } else {
       expect(response.body).toEqual({ connected: true, posted: false, skipped: 'origin-not-public' });
       expect(posted).toEqual([]);

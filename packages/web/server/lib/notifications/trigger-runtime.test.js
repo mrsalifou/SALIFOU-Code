@@ -11,7 +11,7 @@ import { sealPushContent } from './push-seal.js';
  * v2 splits a turn: the step start names agent and model, the step end
  * carries the finish. What is pinned here: the finish is announced with the
  * agent and model from the start, a user abort announces nothing, and an
- * active goal (which lives in OpenChamber's own metadata) silences the push.
+ * active goal (which lives in SALIFOU Code's own metadata) silences the push.
  */
 const makeRuntime = ({ metadata = {}, settings = {}, isInAutoReview, isAnyUiVisible, isAnyInteractiveClientVisible = () => true } = {}) => {
   const emitDesktopNotification = vi.fn(() => true);
@@ -799,7 +799,7 @@ describe('push content in enterprise mode', () => {
 
   it('names no reply for a /btw session, so a tap keeps its parent-and-panel landing', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
-    // The /btw marker sits only in the pending legacy record OpenChamber's metadata
+    // The /btw marker sits only in the pending legacy record SALIFOU Code's metadata
     // read overlays; the raw OpenCode session does not carry it yet.
     vi.stubGlobal('fetch', vi.fn(async () => Response.json({ data: { id: 'ses_b', metadata: {} } })));
     const readSessionMetadata = async (id) => (id === 'ses_b' ? { openchamber: { kind: 'btw', originalSessionID: 'ses_parent' } } : {});

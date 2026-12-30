@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createContextObligatoryRuntime } from './runtime.js';
 
 /**
- * Pinned messages and the compaction cursor live in OpenChamber's own session
+ * Pinned messages and the compaction cursor live in SALIFOU Code's own session
  * metadata store. `readSessionMetadata` and `persistContextCursor` are the seams.
  *
  * `session.compacted` is the hub's translation of OpenCode 2's

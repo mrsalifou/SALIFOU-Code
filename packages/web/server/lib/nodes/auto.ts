@@ -57,7 +57,7 @@ export async function autoCandidates(sources: AutoSources, { identity, model, lo
     const status = fresh ?? await sources.askStatus(node.id, AUTO_STATUS_ASK_MS).catch(() => null);
     if (!status) return { name: node.name, reason: `did not answer within ${AUTO_STATUS_ASK_MS / 1000} seconds` };
     if (refusesAgentsOf(status, hub)) return { name: node.name, reason: 'its owner turned off agents from this computer' };
-    if (requiredCapability && !status.capabilities.includes(requiredCapability)) return { name: node.name, reason: 'update OpenChamber on this machine to run Squad tasks' };
+    if (requiredCapability && !status.capabilities.includes(requiredCapability)) return { name: node.name, reason: 'update SALIFOU Code on this machine to run Squad tasks' };
     const current = sources.liveOf(node.id);
     if (current.reach !== 'online' || current.route === null) return { name: node.name, reason: 'not reachable now' };
     const folders = (current.projects ?? []).filter((project) => project.identity === identity);

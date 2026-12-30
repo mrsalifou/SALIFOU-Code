@@ -3903,7 +3903,7 @@ describe('fs html preview grants', () => {
     }
   });
 
-  it('limits a page inside the OpenChamber folder to reading its own folder', async () => {
+  it('limits a page inside the SALIFOU Code folder to reading its own folder', async () => {
     const { mint, serve } = register();
     const { grant } = (await mint('/home/user/.config/openchamber/projects/p1/canvases/c1/index.html')).body;
 

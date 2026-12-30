@@ -36,7 +36,7 @@ try {
     if ($handler.DelegateExecute -and $handler.DelegateExecute -ine '${STOCK_EXPLORER_DELEGATE_EXECUTE}') { exit 0 }
   }
 
-  Add-Type -Namespace OpenChamber -Name NativeWindow -MemberDefinition @'
+  Add-Type -Namespace SALIFOU Code -Name NativeWindow -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
 '@
 
@@ -44,7 +44,7 @@ try {
   $normalized = [System.IO.Path]::GetFullPath($target).TrimEnd('\\')
   $hidden = @($shell.Windows() | Where-Object {
     try { $_.FullName -ieq $explorer -and ([System.Uri]$_.LocationURL).LocalPath.TrimEnd('\\') -ieq $normalized } catch { $false }
-  } | Where-Object { -not [OpenChamber.NativeWindow]::IsWindowVisible([IntPtr]$_.HWND) } | Select-Object -First 1)
+  } | Where-Object { -not [SALIFOU Code.NativeWindow]::IsWindowVisible([IntPtr]$_.HWND) } | Select-Object -First 1)
   if ($hidden) {
     $shell.Open($target)
   }

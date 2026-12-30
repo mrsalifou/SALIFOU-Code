@@ -100,17 +100,17 @@ describe('Linear tracker mapping rules', () => {
     const status = toTrackerAuthStatus({
       connected: true,
       user: { id: 'u', name: 'Ada Lovelace', displayName: 'ada', email: 'ada@example.com', avatarUrl: null },
-      organization: { id: 'org-1', name: 'OpenChamber' },
+      organization: { id: 'org-1', name: 'SALIFOU Code' },
       workspaces: [
-        { id: 'org-1', name: 'OpenChamber', urlKey: 'oc', current: true, user: { id: 'u', name: 'Ada Lovelace', displayName: 'ada', email: 'ada@example.com', avatarUrl: null }, authorizedAt: 10 },
+        { id: 'org-1', name: 'SALIFOU Code', urlKey: 'oc', current: true, user: { id: 'u', name: 'Ada Lovelace', displayName: 'ada', email: 'ada@example.com', avatarUrl: null }, authorizedAt: 10 },
         { id: 'org-2', name: null, urlKey: null, current: false, user: null, authorizedAt: null },
       ],
     });
     expect(status).toEqual({
       connected: true,
-      account: { id: 'org-1', name: 'OpenChamber', user: { name: 'Ada Lovelace', avatarUrl: null }, current: true, authorizedAt: 10 },
+      account: { id: 'org-1', name: 'SALIFOU Code', user: { name: 'Ada Lovelace', avatarUrl: null }, current: true, authorizedAt: 10 },
       accounts: [
-        { id: 'org-1', name: 'OpenChamber', user: { name: 'Ada Lovelace', avatarUrl: null }, current: true, authorizedAt: 10 },
+        { id: 'org-1', name: 'SALIFOU Code', user: { name: 'Ada Lovelace', avatarUrl: null }, current: true, authorizedAt: 10 },
         { id: 'org-2', name: null, user: null, current: false, authorizedAt: null },
       ],
     });

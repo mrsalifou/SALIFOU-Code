@@ -64,7 +64,7 @@ export function createMoveCoordinator({ journal, requestNode, local, prepareMach
       });
       if (answer.status < 200 || answer.status >= 300) {
         const code = answerCode(answer);
-        if (answer.status === 404 && code === 'machine_refused') throw new IntakeError('insecure_route', 'Update OpenChamber on both computers before moving a session', 409);
+        if (answer.status === 404 && code === 'machine_refused') throw new IntakeError('insecure_route', 'Update SALIFOU Code on both computers before moving a session', 409);
         throw new IntakeError(code, answerError(answer), answer.status);
       }
       response = answer.body;
@@ -171,7 +171,7 @@ export function createMoveCoordinator({ journal, requestNode, local, prepareMach
       const selected = [...reviewed.checkouts].find((entry) => entry.directory === projectDirectory);
       if (!selected) throw new IntakeError('not_a_project', 'Choose a registered checkout of this repository', 404);
       if (destination === 'worktree' && !reviewed.worktreeSupported) {
-        throw new IntakeError('needs_update', `Update OpenChamber on ${target.name} to move a session into a new worktree`, 409);
+        throw new IntakeError('needs_update', `Update SALIFOU Code on ${target.name} to move a session into a new worktree`, 409);
       }
       if (destination === 'existing') assertExistingCheckoutUsable(selected, reviewed.branch);
       const hubIdentity = await getRelayIdentity();

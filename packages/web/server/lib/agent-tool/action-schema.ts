@@ -12,7 +12,7 @@ export const multiActionSchema = (definitions: readonly ActionDefinition[]) => {
     property: {
       type: 'string',
       enum: [...actions, ...Object.keys(aliases)],
-      description: `OpenChamber action to perform (${definitions.map((entry) => `${entry.action}: ${entry.description}`).join('; ')})`,
+      description: `SALIFOU Code action to perform (${definitions.map((entry) => `${entry.action}: ${entry.description}`).join('; ')})`,
     },
     required: ['action'],
     normalize: String.raw`        const actionAliases = ${JSON.stringify(aliases)}

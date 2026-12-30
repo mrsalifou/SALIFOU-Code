@@ -5,7 +5,7 @@ import { readAuditTimeoutMs } from './audit-timeout.js';
 
 /**
  * The goal record — status, turns, token accounting — lives in
- * OpenChamber's own session metadata store, because OpenCode 2.x accepts
+ * SALIFOU Code's own session metadata store, because OpenCode 2.x accepts
  * session metadata only when a session is created. `readSessionMetadata` and
  * `persistSessionGoal` are the seams.
  *

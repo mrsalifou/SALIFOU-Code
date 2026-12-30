@@ -71,7 +71,7 @@ function statusWord(kind: string) {
 
 export function buildSessionStatusComment({ kind, sessionUrl }: { kind: string; sessionUrl?: string | null }) {
   const url = readTrimmedString(sessionUrl);
-  const label = `OpenChamber session ${statusWord(kind)}`;
+  const label = `SALIFOU Code session ${statusWord(kind)}`;
   if (!url) return label;
   return `[${label}](${url})`;
 }

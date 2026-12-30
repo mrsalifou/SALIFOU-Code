@@ -20,7 +20,7 @@ import { createSessionWorktreeMover } from './worktree-move.js';
 const ROOT = '/repo/app';
 const SOURCE = '/repo/app';
 const WORKTREE = { name: 'fix-login', branch: 'fix-login', path: '/repo/worktrees/fix-login' };
-const STASH = { ref: 'stash@{0}', message: 'On main: OpenChamber: session ses_1 moved to worktree fix-login', hash: 'abc123' };
+const STASH = { ref: 'stash@{0}', message: 'On main: SALIFOU Code: session ses_1 moved to worktree fix-login', hash: 'abc123' };
 const KEPT_WORKTREE = `The worktree was kept at ${WORKTREE.path} to preserve any files created there.`;
 
 /**
@@ -346,7 +346,7 @@ describe('moving a session into a new worktree', () => {
 
     await expect(failingMover.move({ sessionId: 'ses_1', directory: SOURCE, name: 'fix-login', carry: ['src/a.ts'] })).rejects.toMatchObject({
       statusCode: 500,
-      message: `The stash list could not be read after stashing the uncommitted changes: index.lock exists. If git stash list shows "OpenChamber: session ses_1 moved to worktree fix-login", the changes are there. ${KEPT_WORKTREE}`,
+      message: `The stash list could not be read after stashing the uncommitted changes: index.lock exists. If git stash list shows "SALIFOU Code: session ses_1 moved to worktree fix-login", the changes are there. ${KEPT_WORKTREE}`,
     });
   });
 
@@ -615,7 +615,7 @@ describe('a move with stash drop restrictions', () => {
     expect(fs.readFileSync(path.join(result.directory, 'carried.txt'), 'utf8')).toBe('the agent edit\n');
     expect(fs.readFileSync(path.join(repo, 'carried.txt'), 'utf8')).toBe('committed\n');
     expect(listed()).toEqual([
-      'On main: OpenChamber: session ses_1 moved to worktree carry-wt',
+      'On main: SALIFOU Code: session ses_1 moved to worktree carry-wt',
       'On other-task: other work',
     ]);
     expect(result.stashNotDropped).toMatch(/^The changes moved, but their stash [0-9a-f]{40} \(.*\) could not be dropped: Dropping a stash by hash needs it to be the only stash listed, but several stashes are listed; the stash is still listed\.$/);
@@ -635,7 +635,7 @@ describe('a move with stash drop restrictions', () => {
     expect(failure.message).toMatch(/The uncommitted changes are back in .*, but their stash [0-9a-f]{40} \(.*\) could not be dropped: Dropping a stash by hash needs it to be the only stash listed, but several stashes are listed; the stash is still listed\./);
     expect(fs.readFileSync(path.join(repo, 'carried.txt'), 'utf8')).toBe('the agent edit\n');
     expect(listed()).toEqual([
-      'On main: OpenChamber: session ses_1 moved to worktree carry-wt',
+      'On main: SALIFOU Code: session ses_1 moved to worktree carry-wt',
       'On other-task: other work',
     ]);
     expect(git(repo, 'worktree', 'list', '--porcelain').match(/^worktree /gm)).toHaveLength(3);
@@ -651,7 +651,7 @@ describe('a move with stash drop restrictions', () => {
 
     await expect(move()).rejects.toThrow(/The uncommitted changes are kept in git stash [0-9a-f]{40} .*; restoring them failed:/);
     expect(fs.readFileSync(path.join(repo, 'carried.txt'), 'utf8')).toBe('new source edit\n');
-    expect(listed()).toEqual(['On main: OpenChamber: session ses_1 moved to worktree carry-wt']);
+    expect(listed()).toEqual(['On main: SALIFOU Code: session ses_1 moved to worktree carry-wt']);
     expect(git(repo, 'show', 'refs/stash:carried.txt')).toBe('the agent edit\n');
   }, 30_000);
 

@@ -144,7 +144,7 @@ export const createSubmoduleArchive = ({ runGit, getGitBinary, gitEnv, snapshots
   };
 
   const describe = async (directory: string, recordPath: string, state: WorktreeState): Promise<SubmoduleRecord> => {
-    const snapshot = await commitState(directory, state, 'OpenChamber submodule archive');
+    const snapshot = await commitState(directory, state, 'SALIFOU Code submodule archive');
     const branches = lines(await git(directory, [
       'for-each-ref', '--format=%(refname:short)%00%(objectname)%00%(upstream:remotename)%00%(upstream:remoteref)', 'refs/heads/',
     ])).map((line) => {

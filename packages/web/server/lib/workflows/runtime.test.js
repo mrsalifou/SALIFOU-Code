@@ -1366,8 +1366,8 @@ describe('workflow runtime', () => {
     const runtime = createWorkflowRuntime({ store, agentSessions: agents, postSynthetic: async () => {}, fsPromises: fs, path, sleep: async () => {}, isProcessAlive: () => false });
     await runtime.start();
     await runtime.resumeInterrupted();
-    expect(await store.get(runId)).toMatchObject({ version: 1, state: 'stopped', error: 'OpenChamber restarted while the workflow ran.' });
-    await expect(runtime.resume({ runId })).rejects.toThrow('An earlier version of OpenChamber made this run');
+    expect(await store.get(runId)).toMatchObject({ version: 1, state: 'stopped', error: 'SALIFOU Code restarted while the workflow ran.' });
+    await expect(runtime.resume({ runId })).rejects.toThrow('An earlier version of SALIFOU Code made this run');
     expect(agents.started).toEqual([]);
     await store.flush();
   });
@@ -1380,7 +1380,7 @@ describe('workflow runtime', () => {
     await waitFor(async () => (await first.act('workflow.status', { runId })).agents.length === 1);
     await first.store.flush();
 
-    // A second OpenChamber over the same data directory, while the first still runs it.
+    // A second SALIFOU Code over the same data directory, while the first still runs it.
     const store = createWorkflowRunStore({ fsPromises: fs, path, dataDir: first.dataDir });
     expect((await store.get(runId)).ownerStartedAt).toEqual(expect.stringMatching(/^(linux|darwin|win32):.+/));
     const second = createWorkflowRuntime({ store, agentSessions: agents, postSynthetic: async () => {}, fsPromises: fs, path, sleep: async () => {}, pid: process.pid + 1 });

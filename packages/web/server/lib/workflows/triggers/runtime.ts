@@ -195,7 +195,7 @@ export const createWorkflowTriggers = ({
       return null;
     }
     if (!await isEnabled()) {
-      await record(entry, { index, outcome: 'skipped', reason: 'Workflows are turned off in OpenChamber settings' });
+      await record(entry, { index, outcome: 'skipped', reason: 'Workflows are turned off in SALIFOU Code settings' });
       return null;
     }
     return { script, fingerprint, concurrency: parseWorkflowScript(script).meta.concurrency, open: await openRuns(entry.key) };
@@ -328,7 +328,7 @@ export const createWorkflowTriggers = ({
     if (!admitted) {
       return await isEnabled()
         ? { outcome: 'outdated', reason: 'The workflow file changed after it was turned on' }
-        : { outcome: 'disabled', reason: 'Workflows are turned off in OpenChamber settings' };
+        : { outcome: 'disabled', reason: 'Workflows are turned off in SALIFOU Code settings' };
     }
     if (admitted.open < admitted.concurrency) {
       const runId = await launch(entry, found.index, payload, 'webhook', admitted);

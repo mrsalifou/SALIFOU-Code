@@ -21,12 +21,12 @@ type EnvironmentHandler = (req: EnvironmentRequest, res: EnvironmentResponse) =>
   EnvironmentResponse | undefined | Promise<EnvironmentResponse | undefined>;
 
 const INSECURE_SECRET_REFUSAL = {
-  error: 'This window reaches OpenChamber over plain HTTP from another computer, so the secret was not saved. Open OpenChamber over HTTPS, through the relay, or on the computer it runs on.',
+  error: 'This window reaches SALIFOU Code over plain HTTP from another computer, so the secret was not saved. Open SALIFOU Code over HTTPS, through the relay, or on the computer it runs on.',
   code: 'insecure_connection',
 };
 
 const HUB_REFUSAL = {
-  error: 'Environment variables and saved secrets are set in OpenChamber on this machine itself.',
+  error: 'Environment variables and saved secrets are set in SALIFOU Code on this machine itself.',
   code: 'host_only_route',
 };
 

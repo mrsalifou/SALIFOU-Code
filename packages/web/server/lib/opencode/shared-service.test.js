@@ -95,7 +95,7 @@ describe('shared-service', () => {
     expect(ensureService).not.toHaveBeenCalled();
   });
 
-  it('declines a running service whose OpenCode version OpenChamber does not support, without replacing it', async () => {
+  it('declines a running service whose OpenCode version SALIFOU Code does not support, without replacing it', async () => {
     const running = { url: 'http://127.0.0.1:49374', auth: { type: 'basic', username: 'opencode', password: 'other-app' } };
     const fetchInfo = vi.fn(async () => Response.json({ version: '0.0.0-dev-1383' }));
     vi.stubGlobal('fetch', fetchInfo);
@@ -198,7 +198,7 @@ describe('shared-service', () => {
 
   it('refuses to spawn serve --service using a bundled .mjs server launcher when no CLI is on PATH', async () => {
     await expect(connectSharedOpenCodeService({
-      binary: '/Applications/OpenChamber.app/Contents/Resources/opencode-server/server.mjs',
+      binary: '/Applications/SALIFOU Code.app/Contents/Resources/opencode-server/server.mjs',
       env: { PATH: '' },
       enterpriseMode: false,
       discoverService: async () => undefined,

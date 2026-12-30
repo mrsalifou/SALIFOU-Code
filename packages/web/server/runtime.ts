@@ -2314,7 +2314,7 @@ async function main(options: WebUiServerOptions = {}) {
     saveIdleStop: (setting) => persistSettings({ isolatedSpacesIdleStop: setting }),
     readPermissionDefault: async () => permissionDefaultOf((await readSettingsFromDiskMigrated())?.permissionDefaultMode),
     archive: spaceArchive,
-    userAgent: `OpenChamber/${OPENCHAMBER_VERSION}`,
+    userAgent: `SALIFOU Code/${OPENCHAMBER_VERSION}`,
   });
   const startupSettings = await readSettingsFromDiskMigrated().catch(() => null);
   if (startupSettings?.isolatedSpacesEnabled === true) {

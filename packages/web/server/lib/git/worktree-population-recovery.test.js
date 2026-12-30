@@ -602,7 +602,7 @@ describe('repaired pre-checkout worktree failure recovery (#9044)', () => {
     const { repo, linked, store } = await createRepairedWorktreeFixture();
     const disposeInstance = vi.fn(async () => {});
 
-    // (a1) Failure recorded with hasSetupCommands: true (OpenChamber setupWorktree / startCommand).
+    // (a1) Failure recorded with hasSetupCommands: true (SALIFOU Code setupWorktree / startCommand).
     await recordFailure(store, linked, {
       status: 'failed',
       phase: 'directory-created',

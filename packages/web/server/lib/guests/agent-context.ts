@@ -196,7 +196,7 @@ export const materializeAuthoringSkill = async ({ fsPromises, instanceDir, openc
   return {
     skillsRoot,
     command: {
-      description: 'Build an OpenChamber extension',
+      description: 'Build an SALIFOU Code extension',
       template: `Read ${target} and follow it to build this extension:\n\n$ARGUMENTS`,
     },
   };

@@ -499,7 +499,7 @@ return args.trigger`;
     await openCode.admitted();
     expect(openCode.state.admitted).toHaveLength(1);
     expect(openCode.state.admitted[0]).toMatchObject({
-      metadata: { outcome: 'ended', summary: 'the extension answered its check with something OpenChamber could not read' },
+      metadata: { outcome: 'ended', summary: 'the extension answered its check with something SALIFOU Code could not read' },
     });
     await removed();
   });
@@ -614,7 +614,7 @@ return args.trigger`;
     expect(openCode.state.admitted).toHaveLength(0);
   });
 
-  it('ends a wait whose check label is longer than OpenChamber takes', async () => {
+  it('ends a wait whose check label is longer than SALIFOU Code takes', async () => {
     const service = createService({ check: (body) => ({ results: body.waits.map((wait) => ({ id: wait.id, fired: false, label: 'x'.repeat(81) })) }) });
     const { runtime, openCode, advance, removed } = await createRuntime({ service });
     await runtime.startWait({ sessionID: SESSION, directory: DIRECTORY, source: 'wait-kit/timer', args: { seconds: 5 } });

@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { PROCESS_TITLES, titledExecutable } from './process-title.js';
 
 describe('the executable a long-lived process starts from', () => {
-  const app = 'C:\\Users\\me\\AppData\\Local\\Programs\\OpenChamber\\OpenChamber.exe';
+  const app = 'C:\\Users\\me\\AppData\\Local\\Programs\\OpenChamber\\SALIFOU Code.exe';
 
   it('is the named copy the Windows installer links next to the app, so Task Manager shows the name', () => {
     const seen = [];
     const exists = (file) => { seen.push(file); return true; };
     expect(titledExecutable(PROCESS_TITLES.openCode, app, 'win32', exists)).toBe('C:\\Users\\me\\AppData\\Local\\Programs\\OpenChamber\\OpenCode.exe');
-    expect(titledExecutable(PROCESS_TITLES.server, app, 'win32', exists)).toBe('C:\\Users\\me\\AppData\\Local\\Programs\\OpenChamber\\OpenChamber Server.exe');
+    expect(titledExecutable(PROCESS_TITLES.server, app, 'win32', exists)).toBe('C:\\Users\\me\\AppData\\Local\\Programs\\OpenChamber\\SALIFOU Code Server.exe');
     expect(seen).toHaveLength(2);
   });
 
@@ -19,8 +19,8 @@ describe('the executable a long-lived process starts from', () => {
   });
 
   it('on macOS is the app\'s helper stub, a background process Activity Monitor names by its title', () => {
-    const main = '/Applications/OpenChamber.app/Contents/MacOS/OpenChamber';
-    const helper = '/Applications/OpenChamber.app/Contents/Frameworks/OpenChamber Helper.app/Contents/MacOS/OpenChamber Helper';
+    const main = '/Applications/SALIFOU Code.app/Contents/MacOS/SALIFOU Code';
+    const helper = '/Applications/SALIFOU Code.app/Contents/Frameworks/SALIFOU Code Helper.app/Contents/MacOS/SALIFOU Code Helper';
     expect(titledExecutable(PROCESS_TITLES.server, main, 'darwin', (file) => file === helper)).toBe(helper);
     expect(titledExecutable(PROCESS_TITLES.openCode, helper, 'darwin', () => true)).toBe(helper);
     expect(titledExecutable(PROCESS_TITLES.server, main, 'darwin', () => false)).toBe(main);

@@ -5,7 +5,7 @@ import { gitIdentityIdOf, identityRemoteNameOf } from './identity.js';
 describe('normalizeRemoteUrl', () => {
   it('gives every transport spelling of one GitHub repository the same key', () => {
     const spellings = [
-      'https://github.com/OpenChamber/OpenChamber.git',
+      'https://github.com/OpenChamber/SALIFOU Code.git',
       'https://user:secret-token@github.com/openchamber/openchamber/',
       'git@github.com:openchamber/openchamber.git',
       'ssh://git@github.com/openchamber/openchamber',

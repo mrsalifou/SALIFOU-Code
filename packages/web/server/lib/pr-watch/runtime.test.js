@@ -275,7 +275,7 @@ describe('createPrWatchRuntime', () => {
     await minutes(1);
     expect(await openCode.until(() => openCode.state.admitted.length === 1)).toBe(true);
     expect(openCode.state.admitted[0]).toMatchObject({
-      description: 'Pull request #7: OpenChamber could not read it for 30 minutes',
+      description: 'Pull request #7: SALIFOU Code could not read it for 30 minutes',
       metadata: { source: PR_WATCH_SOURCE, events: ['unreadable'] },
     });
     expect(openCode.state.admitted[0].text).toContain('Check it yourself');

@@ -15,7 +15,7 @@ describe('lead guidance on background turns', () => {
 
   it('ties child reports and watch batches to lead.publish', () => {
     const rule = leadGuidance().split('\n\n').find((paragraph) => paragraph.startsWith('You are on a background turn when'));
-    expect(rule).toContain("so is an OpenChamber wake notice carrying another session's result (a child's report, a watch batch, an escalated child status report). Your reply to a background turn stays in Activity.");
+    expect(rule).toContain("so is an SALIFOU Code wake notice carrying another session's result (a child's report, a watch batch, an escalated child status report). Your reply to a background turn stays in Activity.");
     expect(rule).toContain('unless you call lead.publish');
   });
 

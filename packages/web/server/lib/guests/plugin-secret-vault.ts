@@ -294,7 +294,7 @@ const createLinuxVault = ({
       const account = accountOf(dataDir, key);
       const result = await runStorageCommand(runCommand, binary, [
         'store',
-        '--label=OpenChamber plugin secret',
+        '--label=SALIFOU Code plugin secret',
         ...attributes(account),
       ], { env, input: value });
       if (result.code !== 0) throw new PluginSecretStorageError(`Could not store protected plugin secret (exit ${result.code ?? 'none'})`);
