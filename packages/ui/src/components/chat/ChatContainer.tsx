@@ -20,6 +20,7 @@ import { isVSCodeRuntime } from '@/lib/desktop';
 import { SEMANTIC_TYPOGRAPHY, VSCODE_TYPOGRAPHY, getChatLineHeightStyle, getScaledTypographyStyle } from '@/lib/typography';
 import { ChatSearchBar } from './search/ChatSearchBar';
 import { WorkStatusPanel } from './work-status/WorkStatusPanel';
+import { GoalTodoCard } from './GoalTodoCard';
 import { TimelineDialog } from './TimelineDialog';
 import { FormDockModeContext, resolveFormDockMode, resolveFormsInChat } from './formsInChat';
 import { ChatColumnProviders } from './column/ChatColumnProviders';
@@ -496,6 +497,8 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
                             />
                         </div>
                     ) : null}
+
+                    <GoalTodoCard key={currentSessionId ?? 'none'} sessionId={currentSessionId ?? null} />
 
                     <FormDockModeContext.Provider value={resolveFormDockMode(formsInChat, showScrollButton)}>
                     <ConversationProvider allowed={!pinned && !messageSelectionActive && !blocked}>
