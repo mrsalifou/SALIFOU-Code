@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canaryBuildConfig } from './canary-build-config.mjs';
@@ -31,18 +32,8 @@ if (process.platform === 'win32' && !env.CSC_LINK && !env.WINDOWS_CSC_LINK) {
 
 if (process.platform === 'linux' && !env.XZ_DEFAULTS) env.XZ_DEFAULTS = '--threads=0';
 
-const bunBinaryCandidates = [
-  process.env.npm_execpath,
-  process.env.BUN_INSTALL ? path.join(process.env.BUN_INSTALL, 'bin', process.platform === 'win32' ? 'bun.exe' : 'bun') : null,
-  process.platform === 'win32' ? 'bun.exe' : 'bun',
-].filter(Boolean);
-
-const bunBinary = bunBinaryCandidates.find((candidate) => {
-  if (path.basename(candidate).toLowerCase().startsWith('bun')) {
-    return candidate === 'bun' || candidate === 'bun.exe' || fs.existsSync(candidate);
-  }
-  return false;
-});
+const nodeRequire = createRequire(import.meta.url);
+const electronBuilderCli = nodeRequire.resolve('electron-builder/cli.js');
 
 if (process.platform === 'linux' && !builderArgs.some((argument) => (
   argument === '--x64' || argument === '--arm64' || argument === '--arch' || argument.startsWith('--arch=')
@@ -50,7 +41,7 @@ if (process.platform === 'linux' && !builderArgs.some((argument) => (
   builderArgs.push(`--${targetArchitecture.electronBuilder}`);
 }
 
-const child = spawn(bunBinary, ['x', 'electron-builder', ...builderArgs], {
+const child = spawn(process.execPath, [electronBuilderCli, ...builderArgs], {
   env,
   stdio: 'inherit',
 });

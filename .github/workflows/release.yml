@@ -78,3 +78,16 @@ jobs:
           name: publish-log
           path: packages/electron/publish-log.txt
           if-no-files-found: warn
+
+      - name: Surface publish diagnostics
+        if: always()
+        shell: pwsh
+        run: |
+          $log = "packages/electron/publish-log.txt"
+          if (-not (Test-Path $log)) { Write-Output "::warning::publish-log.txt not found"; exit 0 }
+          $patterns = "electron-builder  version|Implicit publishing|Explicit publish provider|isPublish:|publishing  |skipped publishing|creating GitHub release|GitHub release not created|Request:|Response:|Bad credentials|Unauthorized|uploading "
+          Get-Content $log | Select-String -Pattern $patterns | Select-Object -First 40 | ForEach-Object {
+            $line = ($_.Line -replace "\s+", " ").Trim()
+            if ($line.Length -gt 400) { $line = $line.Substring(0, 400) }
+            Write-Output "::notice::$line"
+          }
