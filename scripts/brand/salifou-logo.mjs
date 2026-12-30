@@ -2,8 +2,9 @@
 //
 // Sources the owner's mark — scripts/brand/salifou-mark.png, a white zigzag
 // ribbon on a black rounded tile — and rasterizes every Electron, web and
-// mobile icon from it with sharp. Run with `bun run logo:generate` from the
-// repository root; it rewrites the icon files in place. The OpenChamber
+// mobile icon from it with sharp, plus the in-app logo mask the React
+// component draws in the theme colour. Run with `bun run logo:generate` from
+// the repository root; it rewrites the files in place. The OpenChamber
 // generator (generate.mjs) owns the upstream cube drawings and is untouched.
 import sharp from 'sharp';
 import fs from 'node:fs';
@@ -166,6 +167,10 @@ write('packages/mobile/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-51
 // glyph SVGs stay as they are until the mark gets a vector drawing).
 write(`${vscodeAssets}/app-icon.png`, tile512);
 write(`${vscodeAssets}/icon.svg`, tileSvg512);
+
+// In-app logo: the keyed zigzag as a CSS mask (alpha = luminance). The
+// component paints it with the theme colour, so the logo follows every theme.
+write('packages/ui/src/components/ui/salifou-mark-mask.png', await keyed(WHITE, 512));
 
 // Preview sheet for approval
 const preview = path.join(repo, '..', 'salifou-logo-preview.png');

@@ -4,7 +4,6 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { I18nProvider } from '@/lib/i18n';
 import { OpenChamberLogo } from './OpenChamberLogo';
-import { OPEN_CHAMBER_LOGO_ART as ART } from './openChamberLogoArt';
 
 const browser = new Window({ url: 'http://localhost/' });
 Object.assign(globalThis, {
@@ -22,11 +21,15 @@ const render = (element: React.ReactElement) => act(async () => {
 const advance = (ms: number) => act(async () => {
   jest.advanceTimersByTime(ms);
 });
-const tierOpacities = (logo = 0) => {
-  const svg = host.querySelectorAll('svg')[logo];
-  return ART.tiers.map((path) => Number(svg.querySelector(`path[d="${path}"]`)?.getAttribute('fill-opacity')));
-};
-const litPattern = (lit: number) => ART.tiers.map((_, index) => (index === lit ? ART.tierLit[index] : ART.tierRest[index]));
+// happy-dom varies in how it exposes inline styles; read every channel it may
+// have taken so the assertion does not depend on that detail.
+const maskOf = (logo: HTMLElement) => [
+  logo.style.maskImage,
+  logo.style.getPropertyValue('mask-image'),
+  logo.getAttribute('style'),
+].filter(Boolean).join(' ');
+const opacityOf = (logo: HTMLElement) => logo.style.opacity || logo.style.getPropertyValue('opacity');
+const logos = () => [...host.querySelectorAll<HTMLElement>('[role="img"]')];
 
 beforeEach(() => {
   jest.useFakeTimers();
@@ -41,33 +44,34 @@ afterEach(async () => {
   jest.useRealTimers();
 });
 
-test('a still logo shows its tiers at their resting opacity', async () => {
+test('a still logo shows the mark at full opacity and keeps it', async () => {
   await render(<OpenChamberLogo />);
-  expect(tierOpacities()).toEqual([...ART.tierOpacity]);
+  const [logo] = logos();
+  expect(logo.getAttribute('aria-label')).toBeTruthy();
+  expect(maskOf(logo)).toContain('salifou-mark-mask.png');
+  expect(opacityOf(logo)).toBe('1');
 
   await advance(3000);
-  expect(tierOpacities()).toEqual([...ART.tierOpacity]);
+  expect(opacityOf(logo)).toBe('1');
 });
 
-test('a loading logo lights one tier at a time, outer to core, once a second', async () => {
+test('a loading logo pulses once a second through three phases', async () => {
   await render(<OpenChamberLogo isAnimated />);
-  const first = tierOpacities().findIndex((opacity, index) => opacity !== ART.tierRest[index]);
-  expect(tierOpacities()).toEqual(litPattern(first));
-
-  for (let step = 1; step <= ART.tiers.length; step += 1) {
+  const [logo] = logos();
+  const seen = [opacityOf(logo)];
+  for (let step = 0; step < 3; step += 1) {
     await advance(1000);
-    expect(tierOpacities()).toEqual(litPattern((first + step) % ART.tiers.length));
+    seen.push(opacityOf(logo));
   }
+  expect(new Set(seen.slice(0, 3)).size).toBe(3);
+  expect(seen[3]).toBe(seen[0]);
 });
 
-test('two logos on one page keep their own wall gradients', async () => {
+test('two logos on one page each carry the mark mask', async () => {
   await render(<><OpenChamberLogo /><OpenChamberLogo /></>);
-  const gradientIds = [...host.querySelectorAll('linearGradient')].map((gradient) => gradient.getAttribute('id'));
-  expect(new Set(gradientIds).size).toBe(gradientIds.length);
-  for (const svg of host.querySelectorAll('svg')) {
-    for (const path of svg.querySelectorAll('path[fill^="url(#"]')) {
-      const id = path.getAttribute('fill')?.slice(5, -1) ?? '';
-      expect(svg.querySelector(`linearGradient[id="${id}"]`)).not.toBeNull();
-    }
+  const rendered = logos();
+  expect(rendered).toHaveLength(2);
+  for (const logo of rendered) {
+    expect(maskOf(logo)).toContain('salifou-mark-mask.png');
   }
 });

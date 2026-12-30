@@ -1,9 +1,12 @@
-import React, { useId, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { useOptionalThemeSystem } from '@/contexts/useThemeSystem';
 import { useI18n } from '@/lib/i18n';
 import { useWaitingPhase } from '@/hooks/useDurationTicker';
-import { OPEN_CHAMBER_LOGO_ART as ART } from './openChamberLogoArt';
+
+const MARK = new URL('./salifou-mark-mask.png', import.meta.url).href;
+
+const PULSE = [0.55, 0.8, 1];
 
 interface OpenChamberLogoProps {
   className?: string;
@@ -22,10 +25,9 @@ export const OpenChamberLogo: React.FC<OpenChamberLogoProps> = ({
 }) => {
   const { t } = useI18n();
   const themeContext = useOptionalThemeSystem();
-  const gradientId = useId();
   const reducedMotion = useReducedMotion();
   const animated = isAnimated && !reducedMotion;
-  const litTier = useWaitingPhase(animated, ART.tiers.length);
+  const phase = useWaitingPhase(animated, PULSE.length);
 
   const color = useMemo(() => {
     if (variant === 'splash') {
@@ -44,51 +46,23 @@ export const OpenChamberLogo: React.FC<OpenChamberLogoProps> = ({
     return 'white';
   }, [themeContext, variant]);
 
-  const tierOpacity = (index: number) => {
-    if (!animated) return ART.tierOpacity[index];
-    return index === litTier ? ART.tierLit[index] : ART.tierRest[index];
-  };
-
   return (
-    <svg
-      width={width}
-      height={height}
-      viewBox="-50 -50 100 100"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
+    <div
       role="img"
       aria-label={t('openChamberLogo.aria.logo')}
-    >
-      <defs>
-        {ART.walls.map(({ gradient }, index) => (
-          <linearGradient
-            key={index}
-            id={`${gradientId}-wall-${index}`}
-            gradientUnits="userSpaceOnUse"
-            x1={gradient.x1}
-            y1={gradient.y1}
-            x2={gradient.x2}
-            y2={gradient.y2}
-          >
-            {gradient.stops.map(([offset, opacity]) => (
-              <stop key={offset} offset={offset} stopColor={color} stopOpacity={opacity} />
-            ))}
-          </linearGradient>
-        ))}
-      </defs>
-      {ART.walls.map(({ path }, index) => (
-        <path key={index} d={path} fill={`url(#${gradientId}-wall-${index})`} />
-      ))}
-      <path d={ART.roof} fill={color} fillOpacity={ART.roofOpacity} />
-      {ART.tiers.map((path, index) => (
-        <path key={index} d={path} fill={color} fillOpacity={tierOpacity(index)} />
-      ))}
-      <g fill="none" stroke={color} strokeWidth={ART.stroke} strokeLinejoin="round" strokeLinecap="round">
-        {ART.shell.map((path) => (
-          <path key={path} d={path} />
-        ))}
-      </g>
-    </svg>
+      className={className}
+      style={{
+        display: 'inline-block',
+        width,
+        height,
+        backgroundColor: color,
+        opacity: animated ? PULSE[phase] : 1,
+        maskImage: `url("${MARK}")`,
+        WebkitMaskImage: `url("${MARK}")`,
+        maskSize: 'contain',
+        maskRepeat: 'no-repeat',
+        maskPosition: 'center',
+      }}
+    />
   );
 };
