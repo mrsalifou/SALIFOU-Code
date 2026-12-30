@@ -67,7 +67,8 @@
     "publish": {
       "provider": "github",
       "owner": "mrsalifou",
-      "repo": "SALIFOU-Code"
+      "repo": "SALIFOU-Code",
+      "releaseType": "release"
     },
     "asarUnpack": [
       "node_modules/7zip-bin/win/**/*",
