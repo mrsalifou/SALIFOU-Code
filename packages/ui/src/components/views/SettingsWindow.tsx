@@ -65,12 +65,12 @@ export const SettingsWindow: React.FC<SettingsWindowProps> = ({ open, onOpenChan
             initialFocus={focusSettingsSearch}
             className={cn(
               'relative pointer-events-auto outline-none',
-              'w-[90vw] max-w-[1200px] h-[85vh] max-h-[900px]',
-              'oc-window-corners oc-modal-shadow overflow-hidden origin-center',
+              'w-full h-full',
+              'overflow-hidden',
               'bg-background',
               'transition-all duration-150 ease-out',
-              'data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.98]',
-              'data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.98]',
+              'data-[starting-style]:opacity-0',
+              'data-[ending-style]:opacity-0',
               'data-[nested-dialog-open]:brightness-[0.55] dark:data-[nested-dialog-open]:brightness-[0.4]',
             )}
           >
