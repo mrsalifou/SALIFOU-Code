@@ -1,11 +1,11 @@
 ---
 title: Kit de interface
-description: Botóns, campos, despregables, lapelas, listas e outras pezas de @openchamber/sdk/ui que fan que unha extensión se vexa coma o resto de OpenChamber.
+description: Botóns, campos, despregables, lapelas, listas e outras pezas de @openchamber/sdk/ui que fan que unha extensión se vexa coma o resto de SALIFOU Code.
 ---
 
 # Kit de interface
 
-`@openchamber/sdk/ui` é un conxunto de controis xa feitos que usan as cores, as fontes e os espazados da app, para que a túa extensión se vexa coma o resto de OpenChamber sen copiar os seus estilos. Cada control é unha función: dáslle un elemento que é teu e os seus axustes, debúxase alí e devolve `{ update, dispose }`. Ti xuntas os controis nunha pantalla e gardas os datos. O kit nunca chama ao teu provedor nin a OpenChamber; `host.request`, `host.attach` e o resto segues chamándoos ti. Podes escribir o teu propio HTML e CSS para o que lle falte ao kit, pero bota man del primeiro: os seus controis seguen automaticamente o tema, os espazados e os hábitos de teclado do usuario, así que un panel feito con eles parece parte de OpenChamber e non un sitio web metido dentro.
+`@openchamber/sdk/ui` é un conxunto de controis xa feitos que usan as cores, as fontes e os espazados da app, para que a túa extensión se vexa coma o resto de SALIFOU Code sen copiar os seus estilos. Cada control é unha función: dáslle un elemento que é teu e os seus axustes, debúxase alí e devolve `{ update, dispose }`. Ti xuntas os controis nunha pantalla e gardas os datos. O kit nunca chama ao teu provedor nin a SALIFOU Code; `host.request`, `host.attach` e o resto segues chamándoos ti. Podes escribir o teu propio HTML e CSS para o que lle falte ao kit, pero bota man del primeiro: os seus controis seguen automaticamente o tema, os espazados e os hábitos de teclado do usuario, así que un panel feito con eles parece parte de SALIFOU Code e non un sitio web metido dentro.
 
 ## Chama primeiro a `applyHostReady`
 
@@ -29,9 +29,9 @@ Para CSS propio, `applyHostReady` ofrece `--primary-text`, `--success-text`, `--
 
 `onReady` pode executarse moitas veces mentres o panel está aberto, tamén cando cambia o contexto da sesión. Aplica o tema en cada chamada, pero monta os controis e rexistra os listeners unha soa vez. Garda os valores de borrador fóra das funcións de renderizado. Ao cambiar de lapela, oculta os paneis existentes ou restaura os seus valores desde o teu estado en vez de baleiralos.
 
-## Que cambia cando se actualiza OpenChamber
+## Que cambia cando se actualiza SALIFOU Code
 
-As cores, os bordos, os radios das esquinas e os estados de hover, selección e foco dos controis do kit veñen da versión de OpenChamber que executa a túa extensión, así que seguen a app despois dunha actualización sen recompilar. Os tamaños e os espazados son os do momento en que se construíu o teu bundle, para que o deseño non se mova; cambian cando recompilas cun SDK máis novo. OpenChamber engade os seus estilos despois do teu documento, así que para cambiar o estilo dun control do kit usa un selector máis específico ca o do kit, como `#root .oc-sdk-btn`.
+As cores, os bordos, os radios das esquinas e os estados de hover, selección e foco dos controis do kit veñen da versión de SALIFOU Code que executa a túa extensión, así que seguen a app despois dunha actualización sen recompilar. Os tamaños e os espazados son os do momento en que se construíu o teu bundle, para que o deseño non se mova; cambian cando recompilas cun SDK máis novo. SALIFOU Code engade os seus estilos despois do teu documento, así que para cambiar o estilo dun control do kit usa un selector máis específico ca o do kit, como `#root .oc-sdk-btn`.
 
 ## Mantén sincronizados a selección e o estado das entradas
 
@@ -166,7 +166,7 @@ host.onReady((ctx) => {
 
 ## Ligazóns no texto do provedor
 
-A túa páxina execútase nun sandbox e non pode abrir unha lapela nova pola súa conta. Cando uses `mountText`, pasa `onOpenUrl` e entrégalle a ligazón a OpenChamber:
+A túa páxina execútase nun sandbox e non pode abrir unha lapela nova pola súa conta. Cando uses `mountText`, pasa `onOpenUrl` e entrégalle a ligazón a SALIFOU Code:
 
 ```ts
 import { mountText } from "@openchamber/sdk/ui";

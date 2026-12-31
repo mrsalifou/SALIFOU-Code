@@ -1,6 +1,6 @@
 ---
 title: インストール
-description: デスクトップ、Web、VS Code、スマートフォンに OpenChamber をインストールします。
+description: デスクトップ、Web、VS Code、スマートフォンに SALIFOU Code をインストールします。
 ---
 
 # インストール
@@ -18,40 +18,40 @@ description: デスクトップ、Web、VS Code、スマートフォンに OpenC
 
 Debian では `.deb` パッケージを、Fedora では `.rpm` パッケージをインストールしてください。どちらも FUSE なしで動作します。
 
-AppImage で `error loading libfuse.so.2` と表示される場合や FUSE が使えない場合でも、FUSE なしで AppImage を展開できます。ホームディレクトリに `~/Apps/OpenChamber` などの新しいフォルダーを作り、AppImage を入れてください。そのフォルダーで以下のコマンドを実行します。`OpenChamber.AppImage` は実際のファイル名に置き換えてください。
+AppImage で `error loading libfuse.so.2` と表示される場合や FUSE が使えない場合でも、FUSE なしで AppImage を展開できます。ホームディレクトリに `~/Apps/SALIFOU Code` などの新しいフォルダーを作り、AppImage を入れてください。そのフォルダーで以下のコマンドを実行します。`SALIFOU Code.AppImage` は実際のファイル名に置き換えてください。
 
 ```bash
-chmod +x "./OpenChamber.AppImage"
-"./OpenChamber.AppImage" --appimage-extract
+chmod +x "./SALIFOU Code.AppImage"
+"./SALIFOU Code.AppImage" --appimage-extract
 "./squashfs-root/AppRun"
 ```
 
-`squashfs-root` フォルダーは中身ごと残してください。OpenChamber を開くたびに、その中の `AppRun` を実行します。展開はバージョンごとに 1 回だけ必要です。
+`squashfs-root` フォルダーは中身ごと残してください。SALIFOU Code を開くたびに、その中の `AppRun` を実行します。展開はバージョンごとに 1 回だけ必要です。
 
-展開したアプリはメニュー項目を自動で追加しません。追加するには、以下の内容を `openchamber.desktop` として `~/.local/share/applications/` に保存します。`XDG_DATA_HOME` を設定している場合は `$XDG_DATA_HOME/applications/` に保存します。必要ならフォルダーを作成してください。`/home/you/Apps/OpenChamber` は使用するフォルダーの絶対パスに置き換えてください。AppImage ファイルを直接起動するメニュー項目がほかにある場合は、削除してください。
+展開したアプリはメニュー項目を自動で追加しません。追加するには、以下の内容を `openchamber.desktop` として `~/.local/share/applications/` に保存します。`XDG_DATA_HOME` を設定している場合は `$XDG_DATA_HOME/applications/` に保存します。必要ならフォルダーを作成してください。`/home/you/Apps/SALIFOU Code` は使用するフォルダーの絶対パスに置き換えてください。AppImage ファイルを直接起動するメニュー項目がほかにある場合は、削除してください。
 
 ```ini
 [Desktop Entry]
 Type=Application
-Name=OpenChamber
-Exec="/home/you/Apps/OpenChamber/squashfs-root/AppRun"
-Icon=/home/you/Apps/OpenChamber/squashfs-root/usr/share/icons/hicolor/512x512/apps/openchamber.png
+Name=SALIFOU Code
+Exec="/home/you/Apps/SALIFOU Code/squashfs-root/AppRun"
+Icon=/home/you/Apps/SALIFOU Code/squashfs-root/usr/share/icons/hicolor/512x512/apps/openchamber.png
 StartupWMClass=openchamber
 Terminal=false
 ```
 
-展開したフォルダーから起動した場合、アプリ内では更新できません。更新するには、**終了してサーバーを停止** があれば選択してください。なければ通常どおり OpenChamber を終了してください。新しい AppImage を別のフォルダーに展開し、その中の `AppRun` を実行してください。メニュー項目を作った場合は、`Exec` と `Icon` の両方を新しいフォルダーに合わせて変更します。`.deb` または `.rpm` に切り替える場合は、作成したメニュー項目を削除すると、パッケージの項目が表示されます。
+展開したフォルダーから起動した場合、アプリ内では更新できません。更新するには、**終了してサーバーを停止** があれば選択してください。なければ通常どおり SALIFOU Code を終了してください。新しい AppImage を別のフォルダーに展開し、その中の `AppRun` を実行してください。メニュー項目を作った場合は、`Exec` と `Icon` の両方を新しいフォルダーに合わせて変更します。`.deb` または `.rpm` に切り替える場合は、作成したメニュー項目を削除すると、パッケージの項目が表示されます。
 
 macOS では Homebrew、Windows では winget でもインストールできます。
 
 ```bash
 brew install --cask openchamber
-winget install OpenChamber.OpenChamber
+winget install SALIFOU Code.SALIFOU Code
 ```
 
 どちらも Stable リリースから数時間以内に更新されます。インストール後は、ダウンロード版と同じようにアプリが自動で更新されます。
 
-デスクトップアプリには [OpenCode](https://opencode.ai)（OpenChamber の土台になっている AI コーディングエージェント）が同梱されているので、ほかに何もインストールする必要はありません。
+デスクトップアプリには [OpenCode](https://opencode.ai)（SALIFOU Code の土台になっている AI コーディングエージェント）が同梱されているので、ほかに何もインストールする必要はありません。
 
 ### 終了したあと
 
@@ -59,8 +59,8 @@ macOS、Windows、Linux の `.deb` と `.rpm` 版では、サーバーが独立�
 
 - アプリを終了するたびにサーバーも止めたい場合は、**設定 → 一般 → 終了後も動作を続ける** をオフにします。すぐ隣に **サーバーを再起動** があります。
 - 今回だけ止めるには、アプリのメニューかトレイのメニューで **終了してサーバーを停止** を選びます。
-- **ログイン時に OpenChamber を起動** もオンの場合、ログイン時にはウインドウもトレイアイコンもなく、サーバーだけが起動します。macOS ではシステム設定のログイン項目にバックグラウンド項目として表示されます。
-- アクティビティモニタやタスクマネージャーでは **OpenChamber Server** と表示され、**OpenCode** と **OpenChamber Git** も並びます。
+- **ログイン時に SALIFOU Code を起動** もオンの場合、ログイン時にはウインドウもトレイアイコンもなく、サーバーだけが起動します。macOS ではシステム設定のログイン項目にバックグラウンド項目として表示されます。
+- アクティビティモニタやタスクマネージャーでは **SALIFOU Code Server** と表示され、**OpenCode** と **SALIFOU Code Git** も並びます。
 
 `.AppImage` ファイルを直接実行した場合は、アプリを終了するとサーバーも止まります。管理者は全員のバックグラウンドサーバーをオフにできます。[セキュリティ](/ja/security/#デスクトップのサーバーをバックグラウンドで動かさない)を参照してください。
 
@@ -73,11 +73,11 @@ curl -fsSL https://raw.githubusercontent.com/openchamber/openchamber/main/script
 openchamber --ui-password be-creative-here
 ```
 
-CLI が表示した URL（通常は `http://localhost:3000`）を開きます。OpenChamber のセッション一覧が表示されれば準備完了です。すぐ開けるようにするには、ブラウザのアドレスバーにある「インストール」からアプリとして追加します。
+CLI が表示した URL（通常は `http://localhost:3000`）を開きます。SALIFOU Code のセッション一覧が表示されれば準備完了です。すぐ開けるようにするには、ブラウザのアドレスバーにある「インストール」からアプリとして追加します。
 
 ## VS Code
 
-[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=fedaykindev.openchamber) から OpenChamber をインストールします。Cursor、Windsurf、Trae では [Open VSX](https://open-vsx.org/extension/FedaykinDev/openchamber) からインストールします。拡張機能を使うには [OpenCode](https://opencode.ai) のインストールが必要です。インストール後、サイドバーに OpenChamber のビューが開きます。
+[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=fedaykindev.openchamber) から SALIFOU Code をインストールします。Cursor、Windsurf、Trae では [Open VSX](https://open-vsx.org/extension/FedaykinDev/openchamber) からインストールします。拡張機能を使うには [OpenCode](https://opencode.ai) のインストールが必要です。インストール後、サイドバーに SALIFOU Code のビューが開きます。
 
 ## モバイル
 
@@ -101,7 +101,7 @@ docker run -d --name openchamber -p 127.0.0.1:3000:3000 \
 
 ## Nix
 
-NixOS や Nix を入れた Linux では、OpenChamber リポジトリの flake で同じアプリをビルドできます。
+NixOS や Nix を入れた Linux では、SALIFOU Code リポジトリの flake で同じアプリをビルドできます。
 
 ```bash
 nix run github:openchamber/openchamber        # web server on http://localhost:3000

@@ -1,6 +1,6 @@
-# OpenChamber Docs Source
+# SALIFOU Code Docs Source
 
-This package is the source-of-truth for OpenChamber public docs content.
+This package is the source-of-truth for SALIFOU Code public docs content.
 
 ## Layout
 

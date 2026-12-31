@@ -1,6 +1,6 @@
 ---
 title: Esempio
-description: Un'estensione OpenChamber completa di tre file da copiare. Collega un token GitHub, elenca i repository e ne allega uno alla chat.
+description: Un'estensione SALIFOU Code completa di tre file da copiare. Collega un token GitHub, elenca i repository e ne allega uno alla chat.
 ---
 
 # Esempio
@@ -119,6 +119,6 @@ host.onConnection((connection) => {
 });
 ```
 
-Per le installazioni e gli aggiornamenti da URL Git, fai commit del `panel/main.js` compilato insieme all'HTML e al manifest. OpenChamber non installa dipendenze npm né compila TypeScript quando installa un'estensione. Fai commit del lockfile, tieni `node_modules/` in `.gitignore` e includi le dipendenze per il browser nell'IIFE. Per distribuire un aggiornamento, aumenta la versione nel `package.json` dell'estensione, ricompila, fai commit e push. In Impostazioni → Estensioni, scegli Aggiorna. Un URL fissato a un tag Git resta su quel tag.
+Per le installazioni e gli aggiornamenti da URL Git, fai commit del `panel/main.js` compilato insieme all'HTML e al manifest. SALIFOU Code non installa dipendenze npm né compila TypeScript quando installa un'estensione. Fai commit del lockfile, tieni `node_modules/` in `.gitignore` e includi le dipendenze per il browser nell'IIFE. Per distribuire un aggiornamento, aumenta la versione nel `package.json` dell'estensione, ricompila, fai commit e push. In Impostazioni → Estensioni, scegli Aggiorna. Un URL fissato a un tag Git resta su quel tag.
 
 Compilala dalla cartella con `bunx openchamber-guest-bundle panel/main.ts panel/main.js`, poi aggiungi la cartella in Impostazioni → Estensioni. Altri sei esempi (tutti i controlli UI, un elenco di attività con azioni e un comando slash, un servizio locale, un editor di file di configurazione, un pacchetto fatto solo di strumenti, una sezione di Stato del lavoro con un grafo git) sono su [github.com/openchamber/openchamber/tree/main/packages/sdk/examples](https://github.com/openchamber/openchamber/tree/main/packages/sdk/examples).

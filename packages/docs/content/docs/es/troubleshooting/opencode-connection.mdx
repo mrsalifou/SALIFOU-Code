@@ -1,11 +1,11 @@
 ---
 title: Conexión de OpenCode
-description: Soluciona que OpenChamber no se conecte a su servidor de OpenCode.
+description: Soluciona que SALIFOU Code no se conecte a su servidor de OpenCode.
 ---
 
 # Conexión de OpenCode
 
-Si OpenChamber carga pero muestra **OpenCode no responde**, o el inicio se detiene en **Error al iniciar** indicando que OpenCode no está listo, el servidor con el que se comunica no es accesible. Repasa estos pasos.
+Si SALIFOU Code carga pero muestra **OpenCode no responde**, o el inicio se detiene en **Error al iniciar** indicando que OpenCode no está listo, el servidor con el que se comunica no es accesible. Repasa estos pasos.
 
 ## Muestra "OpenCode no responde"
 
@@ -17,11 +17,11 @@ Si OpenChamber carga pero muestra **OpenCode no responde**, o el inicio se detie
 
 ## Te conectas a tu propio servidor
 
-Si configuraste OpenChamber para usar un servidor existente, revisa de nuevo la configuración de [OpenCode Server](/es/opencode-server/):
+Si configuraste SALIFOU Code para usar un servidor existente, revisa de nuevo la configuración de [OpenCode Server](/es/opencode-server/):
 
 - `OPENCODE_HOST` debe incluir el puerto, sin ruta; por ejemplo `http://localhost:4096`
-- define `OPENCODE_SKIP_START=true` para que OpenChamber no inicie también el suyo
-- si la dirección es inválida, OpenChamber la ignora e inicia su propio servidor en su lugar; busca una advertencia `[config]` en los registros
+- define `OPENCODE_SKIP_START=true` para que SALIFOU Code no inicie también el suyo
+- si la dirección es inválida, SALIFOU Code la ignora e inicia su propio servidor en su lugar; busca una advertencia `[config]` en los registros
 
 ## Sigue fallando
 
@@ -31,5 +31,5 @@ Si configuraste OpenChamber para usar un servidor existente, revisa de nuevo la 
 
 ## Relacionado
 
-- [OpenCode Server](/es/opencode-server/) — cómo encuentra y gestiona OpenChamber el servidor
+- [OpenCode Server](/es/opencode-server/) — cómo encuentra y gestiona SALIFOU Code el servidor
 - [Resolución de problemas](/es/troubleshooting/) — otros problemas comunes

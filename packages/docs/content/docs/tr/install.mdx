@@ -1,6 +1,6 @@
 ---
 title: Kurulum
-description: OpenChamber'ı masaüstüne, web'e, VS Code'a ya da telefonunuza kurun.
+description: SALIFOU Code'ı masaüstüne, web'e, VS Code'a ya da telefonunuza kurun.
 ---
 
 # Kurulum
@@ -18,40 +18,40 @@ En son sürümü [indirme sayfasından](https://openchamber.dev/download/) ya da
 
 Debian'da `.deb` paketini, Fedora'da `.rpm` paketini kurun. İki paket de FUSE olmadan çalışır.
 
-AppImage `error loading libfuse.so.2` hatası veriyorsa veya FUSE kullanılamıyorsa AppImage dosyasının içeriğini FUSE olmadan çıkarabilirsiniz. Dosyayı ev dizininizde `~/Apps/OpenChamber` gibi yeni bir klasöre koyun. Aşağıdaki komutları o klasörde çalıştırın ve `OpenChamber.AppImage` yerine dosyanızın adını yazın:
+AppImage `error loading libfuse.so.2` hatası veriyorsa veya FUSE kullanılamıyorsa AppImage dosyasının içeriğini FUSE olmadan çıkarabilirsiniz. Dosyayı ev dizininizde `~/Apps/SALIFOU Code` gibi yeni bir klasöre koyun. Aşağıdaki komutları o klasörde çalıştırın ve `SALIFOU Code.AppImage` yerine dosyanızın adını yazın:
 
 ```bash
-chmod +x "./OpenChamber.AppImage"
-"./OpenChamber.AppImage" --appimage-extract
+chmod +x "./SALIFOU Code.AppImage"
+"./SALIFOU Code.AppImage" --appimage-extract
 "./squashfs-root/AppRun"
 ```
 
-`squashfs-root` klasörünü içindekilerle birlikte saklayın. OpenChamber'ı her açtığınızda bu klasördeki `AppRun` dosyasını çalıştırın. Her sürüm için dosyaları bir kez çıkarmanız yeterlidir.
+`squashfs-root` klasörünü içindekilerle birlikte saklayın. SALIFOU Code'ı her açtığınızda bu klasördeki `AppRun` dosyasını çalıştırın. Her sürüm için dosyaları bir kez çıkarmanız yeterlidir.
 
-Dosyaları çıkarılmış uygulama menüye kendiliğinden eklenmez. Eklemek için aşağıdaki içeriği `~/.local/share/applications/` dizininde `openchamber.desktop` adıyla kaydedin. `XDG_DATA_HOME` değişkenini ayarladıysanız `$XDG_DATA_HOME/applications/` dizinini kullanın. Gerekirse dizini oluşturun. `/home/you/Apps/OpenChamber` yerine klasörünüzün tam yolunu yazın. AppImage dosyasını hâlâ doğrudan çalıştıran başka menü girişleri varsa kaldırın.
+Dosyaları çıkarılmış uygulama menüye kendiliğinden eklenmez. Eklemek için aşağıdaki içeriği `~/.local/share/applications/` dizininde `openchamber.desktop` adıyla kaydedin. `XDG_DATA_HOME` değişkenini ayarladıysanız `$XDG_DATA_HOME/applications/` dizinini kullanın. Gerekirse dizini oluşturun. `/home/you/Apps/SALIFOU Code` yerine klasörünüzün tam yolunu yazın. AppImage dosyasını hâlâ doğrudan çalıştıran başka menü girişleri varsa kaldırın.
 
 ```ini
 [Desktop Entry]
 Type=Application
-Name=OpenChamber
-Exec="/home/you/Apps/OpenChamber/squashfs-root/AppRun"
-Icon=/home/you/Apps/OpenChamber/squashfs-root/usr/share/icons/hicolor/512x512/apps/openchamber.png
+Name=SALIFOU Code
+Exec="/home/you/Apps/SALIFOU Code/squashfs-root/AppRun"
+Icon=/home/you/Apps/SALIFOU Code/squashfs-root/usr/share/icons/hicolor/512x512/apps/openchamber.png
 StartupWMClass=openchamber
 Terminal=false
 ```
 
-Uygulamayı dosyalarını çıkardığınız klasörden çalıştırdığınızda uygulama içi güncellemeler kullanılamaz. Güncellemeden önce **Çık ve sunucuyu durdur** seçeneği varsa onu seçin. Yoksa OpenChamber'dan çıkın. Yeni AppImage dosyasını yeni bir klasöre çıkarın ve oradaki `AppRun` dosyasını çalıştırın. Menü girişi oluşturduysanız `Exec` ve `Icon` yollarını yeni klasöre göre düzenleyin. `.deb` veya `.rpm` paketine geçerseniz oluşturduğunuz menü girişini kaldırın, böylece paketin girişi görünür.
+Uygulamayı dosyalarını çıkardığınız klasörden çalıştırdığınızda uygulama içi güncellemeler kullanılamaz. Güncellemeden önce **Çık ve sunucuyu durdur** seçeneği varsa onu seçin. Yoksa SALIFOU Code'dan çıkın. Yeni AppImage dosyasını yeni bir klasöre çıkarın ve oradaki `AppRun` dosyasını çalıştırın. Menü girişi oluşturduysanız `Exec` ve `Icon` yollarını yeni klasöre göre düzenleyin. `.deb` veya `.rpm` paketine geçerseniz oluşturduğunuz menü girişini kaldırın, böylece paketin girişi görünür.
 
 macOS'ta Homebrew ile, Windows'ta winget ile de kurabilirsiniz:
 
 ```bash
 brew install --cask openchamber
-winget install OpenChamber.OpenChamber
+winget install SALIFOU Code.SALIFOU Code
 ```
 
 İkisi de her Stable sürümü birkaç saat içinde alır. Kurulumdan sonra uygulama, indirilen sürümde olduğu gibi kendini günceller.
 
-Masaüstü uygulaması kendi [OpenCode](https://opencode.ai) kopyasıyla gelir (OpenChamber'ın üzerinde çalıştığı yapay zekâ kodlama agent'ı), bu yüzden başka bir şey kurmanız gerekmez.
+Masaüstü uygulaması kendi [OpenCode](https://opencode.ai) kopyasıyla gelir (SALIFOU Code'ın üzerinde çalıştığı yapay zekâ kodlama agent'ı), bu yüzden başka bir şey kurmanız gerekmez.
 
 ### Çıktığınızda
 
@@ -59,8 +59,8 @@ macOS, Windows ve Linux'un `.deb` ile `.rpm` sürümlerinde sunucu kendi süreci
 
 - Sunucunun uygulamadan her çıkışta durması için **Ayarlar → Genel → Çıktıktan sonra çalışmaya devam et** seçeneğini kapatın. Hemen yanında **Sunucuyu yeniden başlat** var.
 - Yalnızca bu seferlik durdurmak için uygulama menüsünden veya tepsi menüsünden **Çık ve sunucuyu durdur**'u seçin.
-- **Oturum açtığınızda OpenChamber'ı başlat** da açıksa oturum açılırken pencere ve tepsi simgesi olmadan yalnızca sunucu başlar. macOS onu Sistem Ayarları'ndaki giriş öğelerinde arka plan öğesi olarak gösterir.
-- Etkinlik Monitörü'nde veya Görev Yöneticisi'nde **OpenChamber Server** olarak, **OpenCode** ve **OpenChamber Git** ile birlikte görünür.
+- **Oturum açtığınızda SALIFOU Code'ı başlat** da açıksa oturum açılırken pencere ve tepsi simgesi olmadan yalnızca sunucu başlar. macOS onu Sistem Ayarları'ndaki giriş öğelerinde arka plan öğesi olarak gösterir.
+- Etkinlik Monitörü'nde veya Görev Yöneticisi'nde **SALIFOU Code Server** olarak, **OpenCode** ve **SALIFOU Code Git** ile birlikte görünür.
 
 `.AppImage` dosyasını doğrudan çalıştırırsanız uygulamadan çıkınca sunucu durur. Bir yönetici arka plan sunucusunu herkes için kapatabilir, bkz. [Güvenlik](/tr/security/#masaüstü-sunucusunun-arka-planda-çalışmasını-engelleme).
 
@@ -73,11 +73,11 @@ curl -fsSL https://raw.githubusercontent.com/openchamber/openchamber/main/script
 openchamber --ui-password be-creative-here
 ```
 
-CLI'ın yazdırdığı URL'yi açın (genellikle `http://localhost:3000`). OpenChamber oturum listesini görmelisiniz. Elinizin altında olması için tarayıcının adres çubuğundaki "Yükle" seçeneğiyle uygulama olarak ekleyin.
+CLI'ın yazdırdığı URL'yi açın (genellikle `http://localhost:3000`). SALIFOU Code oturum listesini görmelisiniz. Elinizin altında olması için tarayıcının adres çubuğundaki "Yükle" seçeneğiyle uygulama olarak ekleyin.
 
 ## VS Code
 
-OpenChamber'ı [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=fedaykindev.openchamber) üzerinden kurun. Cursor, Windsurf ve Trae onu [Open VSX](https://open-vsx.org/extension/FedaykinDev/openchamber) üzerinden kurar. Eklenti için [OpenCode](https://opencode.ai) kurulu olmalıdır; ardından OpenChamber görünümü kenar çubuğunda açılır.
+SALIFOU Code'ı [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=fedaykindev.openchamber) üzerinden kurun. Cursor, Windsurf ve Trae onu [Open VSX](https://open-vsx.org/extension/FedaykinDev/openchamber) üzerinden kurar. Eklenti için [OpenCode](https://opencode.ai) kurulu olmalıdır; ardından SALIFOU Code görünümü kenar çubuğunda açılır.
 
 ## Mobil
 
@@ -101,7 +101,7 @@ docker run -d --name openchamber -p 127.0.0.1:3000:3000 \
 
 ## Nix
 
-NixOS'ta ya da Nix kurulu herhangi bir Linux'ta OpenChamber deposundaki flake aynı uygulamaları derler:
+NixOS'ta ya da Nix kurulu herhangi bir Linux'ta SALIFOU Code deposundaki flake aynı uygulamaları derler:
 
 ```bash
 nix run github:openchamber/openchamber        # web server on http://localhost:3000

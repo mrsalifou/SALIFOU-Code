@@ -1,36 +1,36 @@
 ---
 title: Variables de entorno
-description: Configura la integración de OpenChamber y OpenCode con variables de entorno.
+description: Configura la integración de SALIFOU Code y OpenCode con variables de entorno.
 ---
 
 # Variables de entorno
 
-OpenChamber lee estas variables al arrancar. Para servicios de inicio, `openchamber startup enable` guarda por defecto una copia del entorno actual, así que vuelve a ejecutarlo después de cambiar variables que quieras usar en el servicio.
+SALIFOU Code lee estas variables al arrancar. Para servicios de inicio, `openchamber startup enable` guarda por defecto una copia del entorno actual, así que vuelve a ejecutarlo después de cambiar variables que quieras usar en el servicio.
 
 ## Variables para OpenCode, Git y la terminal
 
-Para darles a OpenCode, a Git, a la terminal y a las [acciones de proyecto](/es/project-actions/) variables propias, como un token de API o la dirección de una base de datos, añádelas en **Configuración → General → Variables de entorno** en lugar de exportarlas antes de arrancar OpenChamber. Los valores se quedan en la máquina donde se ejecuta OpenChamber, en `environment.json` dentro del directorio de datos, y solo tu usuario puede leerlos. Configuración nunca vuelve a mostrar un valor: puedes sustituirlo o quitarlo, pero no leerlo.
+Para darles a OpenCode, a Git, a la terminal y a las [acciones de proyecto](/es/project-actions/) variables propias, como un token de API o la dirección de una base de datos, añádelas en **Configuración → General → Variables de entorno** en lugar de exportarlas antes de arrancar SALIFOU Code. Los valores se quedan en la máquina donde se ejecuta SALIFOU Code, en `environment.json` dentro del directorio de datos, y solo tu usuario puede leerlos. Configuración nunca vuelve a mostrar un valor: puedes sustituirlo o quitarlo, pero no leerlo.
 
 - OpenCode las recibe al arrancar, así que reinícialo después de un cambio. Configuración ofrece el botón para hacerlo.
 - Las variables que defines con `opencode service set env` también llegan a OpenCode. Las de Configuración tienen prioridad.
 - Git, la terminal y las acciones de proyecto las reciben la próxima vez que se ejecutan.
-- Las variables que OpenChamber define para el propio OpenCode, como su contraseña y su configuración, tienen prioridad sobre las tuyas.
+- Las variables que SALIFOU Code define para el propio OpenCode, como su contraseña y su configuración, tienen prioridad sobre las tuyas.
 
-Debajo, **Secretos guardados** muestra los valores que guardaste desde la tarjeta de secretos de un agente, solo por su nombre, y el **Entorno** de un proyecto tiene su propia lista. Ahí puedes añadir uno, reemplazar su valor o quitarlo. Solo los reciben los comandos que confirmas en la tarjeta de un agente, nunca OpenCode, Git ni el terminal. La configuración guarda un valor solo cuando la ventana llega a OpenChamber por HTTPS, a través del relay o en el ordenador donde se ejecuta. Por HTTP sin cifrar desde otro ordenador, un aviso ocupa el lugar de los campos de valor, y quitar uno sigue funcionando.
+Debajo, **Secretos guardados** muestra los valores que guardaste desde la tarjeta de secretos de un agente, solo por su nombre, y el **Entorno** de un proyecto tiene su propia lista. Ahí puedes añadir uno, reemplazar su valor o quitarlo. Solo los reciben los comandos que confirmas en la tarjeta de un agente, nunca OpenCode, Git ni el terminal. La configuración guarda un valor solo cuando la ventana llega a SALIFOU Code por HTTPS, a través del relay o en el ordenador donde se ejecuta. Por HTTP sin cifrar desde otro ordenador, un aviso ocupa el lugar de los campos de valor, y quitar uno sigue funcionando.
 
 Un proyecto puede añadir sus propias variables, o un comando que las imprima como `direnv export json`, en **Configuración → Proyectos**. Consulta [Proyectos](/es/projects/#entorno-del-proyecto).
 
-Las variables no llegan a un servidor de OpenCode que hayas arrancado tú, y la extensión de VS Code no tiene este ajuste. Todo lo que sigue lo lee el propio OpenChamber al arrancar.
+Las variables no llegan a un servidor de OpenCode que hayas arrancado tú, y la extensión de VS Code no tiene este ajuste. Todo lo que sigue lo lee el propio SALIFOU Code al arrancar.
 
-## Servidor OpenChamber
+## Servidor SALIFOU Code
 
 ### `OPENCHAMBER_HOST`
 
-Dirección donde escucha el servidor web de OpenChamber. Usa `0.0.0.0` para permitir acceso desde otras máquinas.
+Dirección donde escucha el servidor web de SALIFOU Code. Usa `0.0.0.0` para permitir acceso desde otras máquinas.
 
 ### `OPENCHAMBER_LAN_URL`
 
-La dirección con la que otros dispositivos de tu red llegan a OpenChamber, por ejemplo `http://192.168.1.20:3000`. Los enlaces y códigos QR de emparejamiento la ofrecen en lugar de la que OpenChamber detecta por sí mismo. Defínela cuando esa detección falle, por ejemplo en Docker, donde OpenChamber solo ve la dirección interna del contenedor.
+La dirección con la que otros dispositivos de tu red llegan a SALIFOU Code, por ejemplo `http://192.168.1.20:3000`. Los enlaces y códigos QR de emparejamiento la ofrecen en lugar de la que SALIFOU Code detecta por sí mismo. Defínela cuando esa detección falle, por ejemplo en Docker, donde SALIFOU Code solo ve la dirección interna del contenedor.
 
 ### `OPENCHAMBER_UI_PASSWORD`
 
@@ -46,23 +46,23 @@ Cuánto dura un inicio de sesión, en días, en un dispositivo marcado como de c
 
 ### `OPENCHAMBER_API_ONLY`
 
-Inicia OpenChamber en modo headless cuando vale `true` o `1`. Las rutas API siguen disponibles para clientes de escritorio y móviles, pero no se sirve la UI del navegador.
+Inicia SALIFOU Code en modo headless cuando vale `true` o `1`. Las rutas API siguen disponibles para clientes de escritorio y móviles, pero no se sirve la UI del navegador.
 
 ### `OPENCHAMBER_FRAME_ANCESTORS`
 
-Orígenes que pueden mostrar OpenChamber dentro de un frame en su propia página, separados por espacios, por ejemplo `https://dash.example.com`. `*` permite cualquier sitio. Por defecto solo OpenChamber y sus apps de escritorio y móvil pueden incrustarlo, para que ningún otro sitio pueda superponer sus botones.
+Orígenes que pueden mostrar SALIFOU Code dentro de un frame en su propia página, separados por espacios, por ejemplo `https://dash.example.com`. `*` permite cualquier sitio. Por defecto solo SALIFOU Code y sus apps de escritorio y móvil pueden incrustarlo, para que ningún otro sitio pueda superponer sus botones.
 
 ### `OPENCHAMBER_TRUSTED_PROXIES`
 
-Direcciones de proxies inversos que se ejecutan en otra máquina o en otro contenedor, separadas por comas, como `192.168.1.10` o `172.18.0.0/16`. OpenChamber limita los intentos de inicio de sesión fallidos por cliente y solo lee la dirección del cliente de `X-Forwarded-For` cuando la petición llega desde esta máquina o desde una dirección de esta lista. Un proxy que no está en la lista cuenta como un único cliente, así que los intentos fallidos de una persona pueden impedir durante un rato que todos los que están detrás inicien sesión. OpenChamber también toma `X-Forwarded-Proto` y `Forwarded`, que indican si el navegador usó HTTPS, solo de estas direcciones. Detrás de un proxy que no está en la lista, una ventana abierta por HTTPS cuenta como HTTP sin cifrar: la configuración no añade ni reemplaza secretos guardados desde ella, y la tarjeta de secretos de un agente no acepta desde ella un secreto escrito, corra donde corra la sesión.
+Direcciones de proxies inversos que se ejecutan en otra máquina o en otro contenedor, separadas por comas, como `192.168.1.10` o `172.18.0.0/16`. SALIFOU Code limita los intentos de inicio de sesión fallidos por cliente y solo lee la dirección del cliente de `X-Forwarded-For` cuando la petición llega desde esta máquina o desde una dirección de esta lista. Un proxy que no está en la lista cuenta como un único cliente, así que los intentos fallidos de una persona pueden impedir durante un rato que todos los que están detrás inicien sesión. SALIFOU Code también toma `X-Forwarded-Proto` y `Forwarded`, que indican si el navegador usó HTTPS, solo de estas direcciones. Detrás de un proxy que no está en la lista, una ventana abierta por HTTPS cuenta como HTTP sin cifrar: la configuración no añade ni reemplaza secretos guardados desde ella, y la tarjeta de secretos de un agente no acepta desde ella un secreto escrito, corra donde corra la sesión.
 
 ### `OPENCHAMBER_DATA_DIR`
 
-Cambia el directorio de datos de OpenChamber. Por defecto es `~/.config/openchamber`.
+Cambia el directorio de datos de SALIFOU Code. Por defecto es `~/.config/openchamber`.
 
 ### `OPENCHAMBER_CHATS_DIR`
 
-Cambia la ubicación de los directorios de chat gestionados que OpenChamber crea para chats sin proyecto. Por defecto es `~/.config/openchamber/chats`. Indica un directorio que el servidor OpenCode pueda leer cuando OpenChamber y OpenCode se ejecutan con usuarios distintos. Los chats existentes no se mueven.
+Cambia la ubicación de los directorios de chat gestionados que SALIFOU Code crea para chats sin proyecto. Por defecto es `~/.config/openchamber/chats`. Indica un directorio que el servidor OpenCode pueda leer cuando SALIFOU Code y OpenCode se ejecutan con usuarios distintos. Los chats existentes no se mueven.
 
 ### `OPENCHAMBER_COMPRESS_API`
 
@@ -94,15 +94,15 @@ Desactiva el informe de uso anónimo cuando tiene cualquier valor distinto de `0
 
 ### `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY`
 
-Envía a través de un proxy las solicitudes salientes propias de OpenChamber, como los límites de uso y los catálogos de skills. También funcionan los nombres en minúsculas. Los hosts de `NO_PROXY` se conectan directamente, y `localhost`, `127.0.0.1` y `::1` siempre lo hacen, así que las devoluciones de inicio de sesión y el servidor local de OpenCode siguen funcionando.
+Envía a través de un proxy las solicitudes salientes propias de SALIFOU Code, como los límites de uso y los catálogos de skills. También funcionan los nombres en minúsculas. Los hosts de `NO_PROXY` se conectan directamente, y `localhost`, `127.0.0.1` y `::1` siempre lo hacen, así que las devoluciones de inicio de sesión y el servidor local de OpenCode siguen funcionando.
 
-**Ajustes > General > Proxy de salida** se aplica a las consultas de cuota y uso de OpenChamber, los metadatos de models.dev, los catálogos de skills (incluido Git con la identidad del sistema) y las comprobaciones de actualización del servidor. Introduce una URL de proxy HTTP o HTTPS sin credenciales ni ruta. Las solicitudes nuevas la usan de inmediato y fallan si el proxy no responde. Borra el campo y guarda para volver al entorno de inicio. El ajuste está oculto en la aplicación móvil, la interfaz web móvil y VS Code.
+**Ajustes > General > Proxy de salida** se aplica a las consultas de cuota y uso de SALIFOU Code, los metadatos de models.dev, los catálogos de skills (incluido Git con la identidad del sistema) y las comprobaciones de actualización del servidor. Introduce una URL de proxy HTTP o HTTPS sin credenciales ni ruta. Las solicitudes nuevas la usan de inmediato y fallan si el proxy no responde. Borra el campo y guarda para volver al entorno de inicio. El ajuste está oculto en la aplicación móvil, la interfaz web móvil y VS Code.
 
 ## Servidor OpenCode
 
 ### `OPENCODE_HOST`
 
-Conecta OpenChamber a un servidor OpenCode existente. Debe ser un origin `http` o `https` con puerto explícito y sin ruta, query ni hash. `OPENCODE_HOST` tiene prioridad sobre `OPENCODE_PORT`.
+Conecta SALIFOU Code a un servidor OpenCode existente. Debe ser un origin `http` o `https` con puerto explícito y sin ruta, query ni hash. `OPENCODE_HOST` tiene prioridad sobre `OPENCODE_PORT`.
 
 ### `OPENCODE_PORT`
 
@@ -110,11 +110,11 @@ Define el puerto del servidor OpenCode. Con OpenCode gestionado pide ese puerto;
 
 ### `OPENCODE_SKIP_START`
 
-Evita que OpenChamber arranque su propio servidor OpenCode cuando vale `true`.
+Evita que SALIFOU Code arranque su propio servidor OpenCode cuando vale `true`.
 
 ### `OPENCHAMBER_OPENCODE_HOSTNAME`
 
-Hostname para el servidor OpenCode gestionado por OpenChamber. Por defecto es `127.0.0.1`.
+Hostname para el servidor OpenCode gestionado por SALIFOU Code. Por defecto es `127.0.0.1`.
 
 ### `OPENCHAMBER_OPENCODE_HEALTH_TIMEOUT_MS`
 
@@ -122,7 +122,7 @@ Tiempo límite de una comprobación de estado de OpenCode, en milisegundos. El v
 
 ### `OPENCHAMBER_OPENCODE_HEALTH_CONSECUTIVE_FAILURES`
 
-Fallos consecutivos contabilizados antes de que OpenChamber reinicie un proceso de OpenCode administrado que sigue en ejecución. El valor predeterminado es `20`. Las sesiones ocupadas pueden retrasar el reinicio.
+Fallos consecutivos contabilizados antes de que SALIFOU Code reinicie un proceso de OpenCode administrado que sigue en ejecución. El valor predeterminado es `20`. Las sesiones ocupadas pueden retrasar el reinicio.
 
 ### `OPENCHAMBER_OPENCODE_HEALTH_INTERVAL_MS`
 
@@ -130,11 +130,11 @@ Sobrescribe el intervalo de comprobación de estado de OpenCode administrado, en
 
 ### `OPENCHAMBER_OPENCODE_HEALTH_CACHE_MS`
 
-Tiempo en milisegundos durante el que OpenChamber reutiliza el resultado de una comprobación de estado de OpenCode administrado, incluidos los fallos. El valor predeterminado es `750`.
+Tiempo en milisegundos durante el que SALIFOU Code reutiliza el resultado de una comprobación de estado de OpenCode administrado, incluidos los fallos. El valor predeterminado es `750`.
 
 ### `OPENCODE_BINARY`
 
-Ruta al ejecutable `opencode` que debe usar OpenChamber.
+Ruta al ejecutable `opencode` que debe usar SALIFOU Code.
 
 ### `OPENCODE_CONFIG`
 
@@ -156,15 +156,15 @@ Secreto para firmar tokens de autenticación de la UI. En servicios persistentes
 
 ### `OPENCHAMBER_TERMINAL_SHELL`
 
-Ejecutable de shell para las sesiones de terminal en OpenChamber.
+Ejecutable de shell para las sesiones de terminal en SALIFOU Code.
 
 ### `OPENCHAMBER_GIT_BINARY`
 
-Ejecutable de Git usado por las funciones Git de OpenChamber.
+Ejecutable de Git usado por las funciones Git de SALIFOU Code.
 
 ### `GIT_BINARY`
 
-Override alternativo para el ejecutable de Git. Para ajustes específicos de OpenChamber, prefiere `OPENCHAMBER_GIT_BINARY`.
+Override alternativo para el ejecutable de Git. Para ajustes específicos de SALIFOU Code, prefiere `OPENCHAMBER_GIT_BINARY`.
 
 ### `OPENCHAMBER_GIT_READ_CACHE_TTL_MS`
 
@@ -174,7 +174,7 @@ TTL, en milisegundos, para lecturas de archivos con cache respaldadas por Git. U
 
 ### `OPENAI_API_KEY`
 
-API key que usan las funciones de voz de OpenChamber cuando llaman a OpenAI directamente. Nunca se envía a un servidor propio compatible con OpenAI: dale a ese servidor su propia clave en Ajustes.
+API key que usan las funciones de voz de SALIFOU Code cuando llaman a OpenAI directamente. Nunca se envía a un servidor propio compatible con OpenAI: dale a ese servidor su propia clave en Ajustes.
 
 ### `OPENCHAMBER_ALLOW_REMOTE_OPENAI_COMPAT_URLS`
 
@@ -182,17 +182,17 @@ Permite base URLs remotas compatibles con OpenAI para funciones de voz cuando va
 
 ### `NGROK_AUTHTOKEN`
 
-Token de autenticación de ngrok usado por los comandos de túnel de OpenChamber. También puedes configurarlo con `ngrok config add-authtoken <token>`.
+Token de autenticación de ngrok usado por los comandos de túnel de SALIFOU Code. También puedes configurarlo con `ngrok config add-authtoken <token>`.
 
 ## Ayudas de runtime
 
 ### `BUN_BINARY`
 
-Ejecutable de Bun que OpenChamber debe usar al iniciar procesos daemon.
+Ejecutable de Bun que SALIFOU Code debe usar al iniciar procesos daemon.
 
 ### `BUN_INSTALL`
 
-Raíz de instalación de Bun. OpenChamber la usa para encontrar `bin/bun` al iniciar daemons y actualizar.
+Raíz de instalación de Bun. SALIFOU Code la usa para encontrar `bin/bun` al iniciar daemons y actualizar.
 
 ### `VITE_OPENCODE_URL`
 

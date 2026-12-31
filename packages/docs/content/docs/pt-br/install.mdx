@@ -1,6 +1,6 @@
 ---
 title: Instalação
-description: Instale o OpenChamber no desktop, na web, no VS Code ou no celular.
+description: Instale o SALIFOU Code no desktop, na web, no VS Code ou no celular.
 ---
 
 # Instalação
@@ -18,40 +18,40 @@ Baixe a versão mais recente na [página de download](https://openchamber.dev/do
 
 No Debian, instale o pacote `.deb`. No Fedora, instale o pacote `.rpm`. Ambos funcionam sem FUSE.
 
-Se o AppImage exibir `error loading libfuse.so.2` ou se o FUSE não estiver disponível, você pode extrair o AppImage sem FUSE. Coloque o arquivo em uma pasta nova no seu diretório pessoal, como `~/Apps/OpenChamber`. Execute estes comandos nessa pasta e substitua `OpenChamber.AppImage` pelo nome do seu arquivo:
+Se o AppImage exibir `error loading libfuse.so.2` ou se o FUSE não estiver disponível, você pode extrair o AppImage sem FUSE. Coloque o arquivo em uma pasta nova no seu diretório pessoal, como `~/Apps/SALIFOU Code`. Execute estes comandos nessa pasta e substitua `SALIFOU Code.AppImage` pelo nome do seu arquivo:
 
 ```bash
-chmod +x "./OpenChamber.AppImage"
-"./OpenChamber.AppImage" --appimage-extract
+chmod +x "./SALIFOU Code.AppImage"
+"./SALIFOU Code.AppImage" --appimage-extract
 "./squashfs-root/AppRun"
 ```
 
-Mantenha a pasta `squashfs-root` inteira. Execute o `AppRun` dessa pasta sempre que abrir o OpenChamber. Basta extrair uma vez por versão.
+Mantenha a pasta `squashfs-root` inteira. Execute o `AppRun` dessa pasta sempre que abrir o SALIFOU Code. Basta extrair uma vez por versão.
 
-O app extraído não adiciona uma entrada ao menu. Para adicionar uma, salve o seguinte conteúdo como `openchamber.desktop` em `~/.local/share/applications/` (ou em `$XDG_DATA_HOME/applications/` se você tiver configurado essa variável). Crie a pasta se precisar. Substitua `/home/you/Apps/OpenChamber` pelo caminho completo da sua pasta. Remova qualquer outra entrada do menu que ainda abra o arquivo AppImage.
+O app extraído não adiciona uma entrada ao menu. Para adicionar uma, salve o seguinte conteúdo como `openchamber.desktop` em `~/.local/share/applications/` (ou em `$XDG_DATA_HOME/applications/` se você tiver configurado essa variável). Crie a pasta se precisar. Substitua `/home/you/Apps/SALIFOU Code` pelo caminho completo da sua pasta. Remova qualquer outra entrada do menu que ainda abra o arquivo AppImage.
 
 ```ini
 [Desktop Entry]
 Type=Application
-Name=OpenChamber
-Exec="/home/you/Apps/OpenChamber/squashfs-root/AppRun"
-Icon=/home/you/Apps/OpenChamber/squashfs-root/usr/share/icons/hicolor/512x512/apps/openchamber.png
+Name=SALIFOU Code
+Exec="/home/you/Apps/SALIFOU Code/squashfs-root/AppRun"
+Icon=/home/you/Apps/SALIFOU Code/squashfs-root/usr/share/icons/hicolor/512x512/apps/openchamber.png
 StartupWMClass=openchamber
 Terminal=false
 ```
 
-Não é possível atualizar pelo app extraído. Para atualizar, escolha **Sair e parar o servidor** se a opção estiver disponível. Se não estiver, saia do OpenChamber. Extraia o novo AppImage em uma pasta nova e abra o `AppRun` dessa pasta. Se você criou uma entrada no menu, ajuste `Exec` e `Icon` para apontar para a pasta nova. Se você passar a usar `.deb` ou `.rpm`, remova a entrada que criou para que a do pacote apareça.
+Não é possível atualizar pelo app extraído. Para atualizar, escolha **Sair e parar o servidor** se a opção estiver disponível. Se não estiver, saia do SALIFOU Code. Extraia o novo AppImage em uma pasta nova e abra o `AppRun` dessa pasta. Se você criou uma entrada no menu, ajuste `Exec` e `Icon` para apontar para a pasta nova. Se você passar a usar `.deb` ou `.rpm`, remova a entrada que criou para que a do pacote apareça.
 
 No macOS você pode instalar com Homebrew e no Windows com winget:
 
 ```bash
 brew install --cask openchamber
-winget install OpenChamber.OpenChamber
+winget install SALIFOU Code.SALIFOU Code
 ```
 
 Os dois recebem cada versão Stable em poucas horas. Depois de instalado, o app se atualiza sozinho, igual a uma versão baixada.
 
-O app de desktop traz a própria cópia do [OpenCode](https://opencode.ai) (o agente de IA para código em que o OpenChamber roda), então não há mais nada para instalar.
+O app de desktop traz a própria cópia do [OpenCode](https://opencode.ai) (o agente de IA para código em que o SALIFOU Code roda), então não há mais nada para instalar.
 
 ### Ao sair
 
@@ -59,8 +59,8 @@ No macOS, no Windows e nas versões `.deb` e `.rpm` para Linux, o servidor roda 
 
 - Para o servidor parar sempre que você sair do app, desative **Configurações → Geral → Continuar trabalhando ao sair**. Ao lado fica **Reiniciar servidor**.
 - Para pará-lo só desta vez, escolha **Sair e parar o servidor** no menu do app ou no menu da bandeja.
-- Com **Iniciar o OpenChamber ao fazer login** também ativado, só o servidor inicia no login, sem janela nem ícone na bandeja. O macOS o lista como item em segundo plano nos itens de início dos Ajustes do Sistema.
-- No Monitor de Atividade ou no Gerenciador de Tarefas ele aparece como **OpenChamber Server**, ao lado de **OpenCode** e **OpenChamber Git**.
+- Com **Iniciar o SALIFOU Code ao fazer login** também ativado, só o servidor inicia no login, sem janela nem ícone na bandeja. O macOS o lista como item em segundo plano nos itens de início dos Ajustes do Sistema.
+- No Monitor de Atividade ou no Gerenciador de Tarefas ele aparece como **SALIFOU Code Server**, ao lado de **OpenCode** e **SALIFOU Code Git**.
 
 Ao executar o arquivo `.AppImage` diretamente, o servidor para quando você sai do app. Um administrador pode desativar o servidor em segundo plano para todos, veja [Segurança](/pt-br/security/#impedir-que-o-servidor-do-desktop-rode-em-segundo-plano).
 
@@ -73,11 +73,11 @@ curl -fsSL https://raw.githubusercontent.com/openchamber/openchamber/main/script
 openchamber --ui-password be-creative-here
 ```
 
-Abra a URL que a CLI mostra (normalmente `http://localhost:3000`). Você deve ver a lista de sessões do OpenChamber. Para deixá-lo à mão, use a opção "Instalar" na barra de endereço do navegador e adicione-o como app.
+Abra a URL que a CLI mostra (normalmente `http://localhost:3000`). Você deve ver a lista de sessões do SALIFOU Code. Para deixá-lo à mão, use a opção "Instalar" na barra de endereço do navegador e adicione-o como app.
 
 ## VS Code
 
-Instale o OpenChamber pelo [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=fedaykindev.openchamber). Cursor, Windsurf e Trae instalam pelo [Open VSX](https://open-vsx.org/extension/FedaykinDev/openchamber). A extensão precisa do [OpenCode](https://opencode.ai) instalado; depois, a visualização do OpenChamber abre na barra lateral.
+Instale o SALIFOU Code pelo [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=fedaykindev.openchamber). Cursor, Windsurf e Trae instalam pelo [Open VSX](https://open-vsx.org/extension/FedaykinDev/openchamber). A extensão precisa do [OpenCode](https://opencode.ai) instalado; depois, a visualização do SALIFOU Code abre na barra lateral.
 
 ## Celular
 
@@ -101,7 +101,7 @@ Abra `http://localhost:3000`. Os volumes guardam as configurações, as sessões
 
 ## Nix
 
-No NixOS, ou em qualquer Linux com Nix, o flake do repositório do OpenChamber gera os mesmos apps:
+No NixOS, ou em qualquer Linux com Nix, o flake do repositório do SALIFOU Code gera os mesmos apps:
 
 ```bash
 nix run github:openchamber/openchamber        # web server on http://localhost:3000
