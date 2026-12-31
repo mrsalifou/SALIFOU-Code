@@ -1,6 +1,6 @@
 {
   "name": "salifou-code-monorepo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SALIFOU Code monorepo workspace for web, ui, and desktop runtimes",
   "private": true,
   "type": "module",

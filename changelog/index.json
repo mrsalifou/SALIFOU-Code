@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.1.1",
+    "date": "2026-12-31",
+    "title": "Your five languages",
+    "intro": "The interface now speaks exactly the languages this workspace is built for.",
+    "app": {
+      "new": [
+        "**Five-language interface:** English, French, Hausa, Dioula and Mooré — choose yours at first launch or in Settings.",
+        "**Hausa, Dioula and Mooré carry English text for now** — their real translations arrive in a later release."
+      ],
+      "improvements": [
+        "**Detection tightened to the five:** whatever the browser prefers, the app offers only its own languages."
+      ],
+      "fixes": []
+    }
+  },
+  {
     "version": "0.1.0",
     "date": "2026-12-30",
     "title": "The SALIFOU Code debut",
