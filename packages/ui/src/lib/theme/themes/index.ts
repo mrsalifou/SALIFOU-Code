@@ -9,6 +9,7 @@ import openchamberLowContrastLightRaw from './openchamber-low-contrast-light.jso
 import openchamberLowContrastDarkRaw from './openchamber-low-contrast-dark.json';
 import salifouLightRaw from './salifou-light.json';
 import salifouDarkRaw from './salifou-dark.json';
+import salifouSkyGlassRaw from './salifou-sky-glass.json';
 
 const flexokiLightTheme = requireTheme(flexokiLightRaw);
 const flexokiDarkTheme = requireTheme(flexokiDarkRaw);
@@ -18,6 +19,7 @@ const openchamberLowContrastLightTheme = requireTheme(openchamberLowContrastLigh
 const openchamberLowContrastDarkTheme = requireTheme(openchamberLowContrastDarkRaw);
 const salifouLightTheme = requireTheme(salifouLightRaw);
 const salifouDarkTheme = requireTheme(salifouDarkRaw);
+const salifouSkyGlassTheme = requireTheme(salifouSkyGlassRaw);
 
 export const DEFAULT_LIGHT_THEME_ID = 'salifou-light' as const;
 export const DEFAULT_DARK_THEME_ID = 'salifou-dark' as const;
@@ -25,6 +27,7 @@ export const DEFAULT_DARK_THEME_ID = 'salifou-dark' as const;
 export const themes: Theme[] = [
   salifouLightTheme,
   salifouDarkTheme,
+  salifouSkyGlassTheme,
   openchamberLightTheme,
   openchamberDarkTheme,
   openchamberLowContrastLightTheme,

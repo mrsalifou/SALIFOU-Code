@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "id": "salifou-sky-glass",
+    "name": "Sky Glass",
+    "variant": "light",
+    "description": "Luminous sky with liquid glass - bright iOS-style glass on a sunny sky (light variant)",
+    "version": "1.0.0",
+    "author": "HINOVER",
+    "tags": [
+      "light",
+      "brand",
+      "glass",
+      "sky",
+      "blue"
+    ]
+  },
+  "colors": {
+    "primary": {
+      "base": "#0a84ff",
+      "hover": "#0071eb",
+      "active": "#005ec7",
+      "muted": "#0a84ff80"
+    },
+    "surface": {
+      "background": "#e8f3fd",
+      "foreground": "#0b1220",
+      "muted": "#dcedfb",
+      "mutedForeground": "#3d5a7a",
+      "elevated": "#ffffff",
+      "overlay": "#0b122033"
+    },
+    "interactive": {
+      "border": "#9fc3e8bf",
+      "selection": "#0a84ff26",
+      "borderHover": "#7fb0e0",
+      "focusRing": "#0a84ff66",
+      "cursor": "#0b1220",
+      "hover": "#0a84ff0f",
+      "active": "#0a84ff1a"
+    },
+    "status": {
+      "error": "#ff3b30",
+      "warning": "#ff9f0a",
+      "success": "#34c759",
+      "successForeground": "#ffffff",
+      "info": "#0a84ff"
+    },
+    "syntax": {
+      "base": {
+        "background": "#f2f9ff",
+        "comment": "#5b7a99",
+        "keyword": "#7c3aed",
+        "string": "#b45309",
+        "number": "#0e7490",
+        "function": "#0b62d6",
+        "variable": "#c2410c",
+        "type": "#0e7490",
+        "operator": "#be123c"
+      },
+      "tokens": {
+        "stringEscape": "#334155",
+        "variableProperty": "#a16207",
+        "className": "#15803d",
+        "punctuation": "#5b7a99",
+        "url": "#0369a1"
+      },
+      "highlights": {
+        "diffAdded": "#1a7f37",
+        "diffRemoved": "#cf222e",
+        "diffModified": "#0969da",
+        "diffModifiedBackground": "#0969da20"
+      }
+    },
+    "pr": {
+      "blocked": "#0a84ff",
+      "merged": "#7c3aed"
+    },
+    "chat": {
+      "userMessageBackground": "#d9ecfd",
+      "divider": "#b9d7f0",
+      "background": "#e8f3fd"
+    },
+    "markdown": {
+      "link": "#0a56b8",
+      "linkHover": "#084a99",
+      "inlineCode": "#1a7f37",
+      "inlineCodeBackground": "#eef7ff",
+      "blockquote": "#3d5a7a",
+      "blockquoteBorder": "#b7d4ee",
+      "listMarker": "#0a84ff99",
+      "italic": "#0b1220"
+    },
+    "tools": {
+      "border": "#9fc3e873",
+      "icon": "#3d5a7a",
+      "title": "#0b1220",
+      "description": "#3d5a7a",
+      "edit": {
+        "addedBackground": "#34c75925",
+        "removedBackground": "#ff3b3025",
+        "lineNumber": "#3d5a7a"
+      }
+    }
+  },
+  "background": {
+    "gradient": "radial-gradient(60% 45% at 8% 100%, rgba(246,207,174,.75), transparent 70%), radial-gradient(50% 40% at 95% 8%, rgba(255,255,255,.5), transparent 70%), linear-gradient(180deg, #5ea9ef 0%, #8ec6f7 52%, #cfe7fb 100%)"
+  },
+  "config": {
+    "transitions": {
+      "fast": "150ms ease",
+      "normal": "250ms ease",
+      "slow": "350ms ease"
+    }
+  }
+}

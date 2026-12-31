@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import { requireTheme } from './definition';
+import { themes } from './themes';
 import { CSSVariableGenerator } from './cssGenerator';
 import { themeLookCss } from './themeLook';
 import type { ThemeDefinition } from './definition';
@@ -122,5 +123,19 @@ describe('theme look', () => {
     expect(css).toContain(':root [data-theme-part="composer"]:focus-within {\n  box-shadow: 6px 6px 0px 0px #e0123c !important;\n}');
     expect(css).toContain(':root[dir="rtl"] [data-theme-part="session-row"][aria-current="page"] {\n  background-image: linear-gradient(to left, #fcee0a 2px, transparent 2px) !important;\n}');
     expect(css).toContain(':root [data-theme-part="session-row"][data-session-activity="busy"] {\n  background-color: #fcee0a14 !important;\n}');
+  });
+
+  test('paints a background gradient as the bottom backdrop layer and shows the canvas through', () => {
+    const css = look({ background: { gradient: 'linear-gradient(180deg, #5ea9ef, #cfe7fb)' } });
+    expect(css).toContain('--oc-backdrop-gradient: linear-gradient(180deg, #5ea9ef, #cfe7fb);');
+    expect(css).toContain('var(--oc-backdrop-image, none), var(--oc-backdrop-gradient, none);');
+    expect(css).toContain(':root .chat-scroll-fade {\n  display: none !important;\n}');
+    expect(css).toContain('--oc-transcript-fill: transparent;');
+  });
+
+  test('the Sky Glass theme carries the luminous sky backdrop', () => {
+    const sky = themes.find((theme) => theme.metadata.id === 'salifou-sky-glass');
+    expect(sky?.metadata.name).toBe('Sky Glass');
+    expect(sky?.background?.gradient).toContain('linear-gradient(180deg, #5ea9ef');
   });
 });

@@ -84,6 +84,7 @@ const background = z.object({
   image: lenient(z.string().min(1), 'background.image'),
   fit: lenient(z.enum(['cover', 'contain', 'tile']), 'background.fit'),
   position: lenient(z.enum(['center', 'top', 'bottom', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right']), 'background.position'),
+  gradient: lenient(cssValue, 'background.gradient'),
   ...backgroundLayers,
 });
 const variant = (name: string) => lenient(z.object({

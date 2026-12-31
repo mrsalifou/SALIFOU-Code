@@ -167,6 +167,7 @@ export interface ThemeBackground {
   dim?: number;
   dimColor?: string;
   pattern?: ThemePattern;
+  gradient?: string;
 }
 
 export interface ThemeRowLook {

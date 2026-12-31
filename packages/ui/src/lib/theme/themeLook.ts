@@ -28,11 +28,12 @@ function patternLayers(pattern: NonNullable<ThemeBackground['pattern']>): string
 }
 
 const TINT = 'color-mix(in srgb, var(--oc-backdrop-dim-color, var(--surface-background)) var(--oc-backdrop-dim, 0%), transparent)';
-const BACKDROP = `var(--oc-backdrop-pattern, none), linear-gradient(${TINT}, ${TINT}), var(--oc-backdrop-image, none)`;
+const BACKDROP = `var(--oc-backdrop-pattern, none), linear-gradient(${TINT}, ${TINT}), var(--oc-backdrop-image, none), var(--oc-backdrop-gradient, none)`;
 
 function backgroundVariables(background: Partial<ThemeBackground>): string[] {
   const variables: string[] = [];
   if (background.pattern) variables.push(`--oc-backdrop-pattern: ${patternLayers(background.pattern).join(', ')};`);
+  if (background.gradient) variables.push(`--oc-backdrop-gradient: ${background.gradient};`);
   if (background.dim !== undefined) variables.push(`--oc-backdrop-dim: ${Math.round(background.dim * 100)}%;`);
   if (background.dimColor) variables.push(`--oc-backdrop-dim-color: ${background.dimColor};`);
   if (background.image) {
@@ -43,7 +44,7 @@ function backgroundVariables(background: Partial<ThemeBackground>): string[] {
   return variables;
 }
 
-const paintsBackdrop = (background: Partial<ThemeBackground> | undefined) => Boolean(background && (background.image || background.pattern || background.dim));
+const paintsBackdrop = (background: Partial<ThemeBackground> | undefined) => Boolean(background && (background.image || background.pattern || background.dim || background.gradient));
 
 function partRules(parts: ThemeParts): Rule[] {
   const rules: Rule[] = [];
