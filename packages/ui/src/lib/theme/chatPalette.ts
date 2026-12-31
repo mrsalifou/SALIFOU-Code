@@ -49,7 +49,7 @@ export function chatPalette(theme: Theme, active: ActiveThemeStates, inPanel: bo
     const panel = latest(({ parts }) => parts?.contextPanel?.background);
     if (panel) canvas = paint(null, panel);
   } else {
-    if (theme.background?.image) canvas = null;
+    if (theme.background?.image || theme.background?.gradient) canvas = null;
     const dim = Math.round((latest(({ background }) => background?.dim) ?? 0) * 100) / 100;
     canvas = paint(canvas, latest(({ background }) => background?.dimColor) ?? surface, dim);
     if (latest(({ background }) => background?.pattern)) canvas = null;

@@ -356,3 +356,14 @@ describe('built-in text contrast', () => {
     expect(failures).toEqual([]);
   });
 });
+
+describe('SALIFOU theme registry', () => {
+  test('Sky Glass carries the luminous sky backdrop and the white glass rim', () => {
+    const sky = themes.find((theme) => theme.metadata.id === 'salifou-sky-glass');
+    expect(sky?.metadata.name).toBe('Sky Glass');
+    expect(sky?.background?.gradient).toContain('linear-gradient(180deg, #5ea9ef');
+    expect(sky?.background?.gradient).toContain('#cfe7fb');
+    expect(sky?.background?.gradient).toContain('rgba(246,207,174');
+    expect(sky?.colors.surface.edge).toBe('#ffffff8c');
+  });
+});

@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { Window } from 'happy-dom';
 import { requireTheme } from './definition';
-import { themes } from './themes';
 import { CSSVariableGenerator } from './cssGenerator';
 import { themeLookCss } from './themeLook';
 import type { ThemeDefinition } from './definition';
@@ -133,9 +132,4 @@ describe('theme look', () => {
     expect(css).toContain('--oc-transcript-fill: transparent;');
   });
 
-  test('the Sky Glass theme carries the luminous sky backdrop', () => {
-    const sky = themes.find((theme) => theme.metadata.id === 'salifou-sky-glass');
-    expect(sky?.metadata.name).toBe('Sky Glass');
-    expect(sky?.background?.gradient).toContain('linear-gradient(180deg, #5ea9ef');
-  });
 });

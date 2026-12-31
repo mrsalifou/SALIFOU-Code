@@ -27,7 +27,8 @@
       "muted": "#dcedfb",
       "mutedForeground": "#3d5a7a",
       "elevated": "#ffffff",
-      "overlay": "#0b122033"
+      "overlay": "#0b122033",
+      "edge": "#ffffff8c"
     },
     "interactive": {
       "border": "#9fc3e8bf",

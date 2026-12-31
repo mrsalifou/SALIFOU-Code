@@ -14,7 +14,10 @@ describe('chatPalette', () => {
   test('every built-in theme keeps status tones readable on its chat', () => {
     for (const theme of themes) {
       const palette = chatPalette(theme, {}, false);
-      if (!palette) throw new Error(`No chat color for ${theme.metadata.id}`);
+      if (!palette) {
+        expect(theme.background?.image || theme.background?.pattern || theme.background?.gradient).toBeTruthy();
+        continue;
+      }
       for (const tone of Object.values(palette.status)) {
         expect(contrastRatio(readableOnChat(palette, tone) ?? '', palette.canvas)).toBeGreaterThanOrEqual(4.5);
       }
@@ -32,10 +35,11 @@ describe('chatPalette', () => {
     const image = { image: 'forest.jpg' };
     const clear = { colors: { ...dark.colors, surface: { ...dark.colors.surface, background: '#00000080' } } };
     const pattern = { pattern: { kind: 'grid' as const, color: '#ffffff' } };
-    for (const look of [{ background: image }, { background: pattern }, clear, { parts: { chat: { background: 'oklch(1 0 0)' } } }]) {
+    const gradient = { gradient: 'linear-gradient(180deg, #5ea9ef, #cfe7fb)' };
+    for (const look of [{ background: image }, { background: pattern }, { background: gradient }, clear, { parts: { chat: { background: 'oklch(1 0 0)' } } }]) {
       expect(canvas(look)).toBeNull();
     }
-    for (const look of [{ background: image }, { background: pattern }, clear]) {
+    for (const look of [{ background: image }, { background: pattern }, { background: gradient }, clear]) {
       expect(canvas({ ...look, parts: { chat: { background: '#ffffff80' } } })).toBeNull();
       expect(canvas({ ...look, parts: { chat: { background: '#ffffff' } } })).toBe('#ffffff');
     }

@@ -66,6 +66,7 @@ Every field in the example except `background` is required. OpenChamber derives 
 
 - `image`: a PNG, JPEG or WebP file of at most 16 MB in the themes folder next to the theme file (a file name only, no folders). Ask the user for the picture; do not download one.
 - `fit`: `cover` (default), `contain` or `tile`. `position`: `center` (default), `top`, `bottom`, `left`, `right`, `top-left`, `top-right`, `bottom-left`, `bottom-right`.
+- `gradient`: a CSS gradient (e.g. `linear-gradient(180deg, #5ea9ef, #cfe7fb)`) drawn as the backdrop's bottom layer, under `dim` and `pattern` — the Sky Glass theme's sky. No picture file needed; like `image` and `pattern` it lets the canvas show through. It may not load anything (`url()`, `image-set()`, `@import` are refused).
 - `dim`: 0 to 1, how strongly `dimColor` (default `surface.background`) covers the picture. Over a photo, 0.6 to 0.85 keeps text readable.
 - `pattern`: `{ "kind": "grid" | "dots", "color": "...", "size": 32 }`, size 8 to 128 pixels, drawn over the picture. Keep its color faint, a few percent alpha.
 
