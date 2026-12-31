@@ -202,8 +202,8 @@ test('imported borders retain per-surface contrast limits with a small definitio
     const ink = kind === 'dark' ? '#ffffff' : '#000000';
     const reference = getDefaultTheme(kind === 'dark').colors;
     // Import budgets retain the approved baseline when the built-in theme is retuned.
-    const referenceBorder = kind === 'dark' ? '#242323' : '#e5e1de';
-    const referenceToolBorder = kind === 'dark' ? '#302e2b99' : '#d8d5d099';
+    const referenceBorder = kind === 'dark' ? '#232c38bf' : '#e8e8e8bf';
+    const referenceToolBorder = kind === 'dark' ? '#232c3873' : '#e8e8e873';
     const { colors } = buildVSCodeThemeFromPalette({ kind, colors: {
       'editor.background': kind === 'dark' ? '#171d22' : '#f9f5ee',
       'widget.border': ink, 'toolbar.hoverOutline': ink,
