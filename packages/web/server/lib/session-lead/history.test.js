@@ -645,13 +645,13 @@ describe('lead history', () => {
   });
 
   it('names the requested language in both Overview summary instructions', async () => {
-    const generate = vi.fn(async () => ({ text: '正在等待构建。' }));
+    const generate = vi.fn(async () => ({ text: 'En attente de la compilation.' }));
     const overview = createLeadOverview({ journal, ...sources, generate });
     overview.recordReport(owner, 'locale-report', message);
-    await overview.refreshOverview(owner, '/repo', undefined, 'zh-CN');
+    await overview.refreshOverview(owner, '/repo', undefined, 'fr');
     const { system } = generate.mock.calls[0][0];
-    expect(system).toContain('plain sentences in Simplified Chinese,');
-    expect(system).toContain('Translate this consequence into Simplified Chinese:');
+    expect(system).toContain('plain sentences in French,');
+    expect(system).toContain('Translate this consequence into French:');
     expect(system).not.toContain("the user's language");
   });
 
@@ -663,21 +663,21 @@ describe('lead history', () => {
     directions.save(owner, undefined, [{ id: 'chat', title: 'Chat', line: 'Working' }], 1);
     const first = await overview.refreshOverview(owner, '/repo', undefined, 'en');
     expect(first.summaryOutdated).toBe(false);
-    expect(overview.overview(owner, undefined, undefined, 'zh-CN')).toMatchObject({
+    expect(overview.overview(owner, undefined, undefined, 'fr')).toMatchObject({
       summaryOutdated: true, refresh: { needed: true },
     });
     at += 900_000;
-    const second = await overview.refreshOverview(owner, '/repo', undefined, 'zh-CN');
+    const second = await overview.refreshOverview(owner, '/repo', undefined, 'fr');
     expect(second.summaryOutdated).toBe(false);
     expect(second.refresh.needed).toBe(false);
-    expect(generate.mock.calls[1][0].system).toContain('Simplified Chinese');
+    expect(generate.mock.calls[1][0].system).toContain('French');
   });
 
   it('shares one generation between overlapping refreshes in different languages', async () => {
     let at = HOUR;
     const pending = Promise.withResolvers();
     const generate = vi.fn().mockResolvedValueOnce({ text: 'Waiting for a build' })
-      .mockReturnValueOnce(pending.promise).mockResolvedValue({ text: '构建已完成' });
+      .mockReturnValueOnce(pending.promise).mockResolvedValue({ text: 'Construction terminée' });
     const directions = createDirections({ journal });
     const overview = createLeadOverview({ journal, ...sources, readDirections: directions.read, generate, now: () => at });
     const refresh = (language) => overview.refreshOverview(owner, '/repo', undefined, language);
@@ -685,41 +685,41 @@ describe('lead history', () => {
     await refresh('en');
     directions.save(owner, undefined, [{ id: 'chat', line: 'Build is ready' }], 2);
     at += 900_000;
-    const clients = Promise.all([refresh('en'), refresh('zh-CN')]);
-    expect(overview.overview(owner, undefined, undefined, 'zh-CN')).toMatchObject({
+    const clients = Promise.all([refresh('en'), refresh('fr')]);
+    expect(overview.overview(owner, undefined, undefined, 'fr')).toMatchObject({
       summary: 'Waiting for a build', summaryOutdated: true, refresh: { running: true },
     });
     pending.resolve({ text: 'Build is ready' });
-    const [english, chinese] = await clients;
+    const [english, french] = await clients;
     expect(english).toMatchObject({ summary: 'Build is ready', summaryOutdated: false, refresh: { needed: false } });
     const retained = { summary: 'Build is ready', summaryAt: at, summaryOutdated: true,
       refresh: { needed: true, nextAllowedAt: at + 900_000 } };
-    expect(chinese).toMatchObject(retained);
+    expect(french).toMatchObject(retained);
     at += 899_999;
-    expect(await refresh('zh-CN')).toMatchObject(retained);
+    expect(await refresh('fr')).toMatchObject(retained);
     expect(generate).toHaveBeenCalledTimes(2);
     at++;
-    expect(await refresh('zh-CN')).toMatchObject({ summary: '构建已完成', summaryOutdated: false });
+    expect(await refresh('fr')).toMatchObject({ summary: 'Construction terminée', summaryOutdated: false });
     expect(generate).toHaveBeenCalledTimes(3);
   });
 
   it('uses the persisted settings locale when an older client omits it', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(HOUR);
-    const generateOverview = vi.fn(async () => ({ text: '正在等待构建。' }));
+    const generateOverview = vi.fn(async () => ({ text: 'En attente de la compilation.' }));
     const server = createSessionLeadServer({
       dataDir, createError, listPools: () => [], readWatch: () => [], isQuiet: () => false,
       entries: () => [{ id: owner, leadDirectory: dataDir }], complete: () => true,
       indexed: (id) => id === owner ? { id, leadDirectory: dataDir } : null,
       resolveSessionDirectory: async () => dataDir,
       readSessionMetadata: async () => ({ openchamber: { lead: { at: 1 } } }),
-      readOverviewLocale: async () => 'zh-CN', generateOverview,
+      readOverviewLocale: async () => 'fr', generateOverview,
     });
     try {
       server.recordReport(owner, 'locale-report', message);
       const result = await server.actions.execute('lead.refreshOverview', { sessionId: owner }, null);
-      expect(result.summary).toBe('正在等待构建。');
-      expect(generateOverview.mock.calls[0][0].system).toContain('Simplified Chinese');
+      expect(result.summary).toBe('En attente de la compilation.');
+      expect(generateOverview.mock.calls[0][0].system).toContain('French');
     } finally {
       server.stop();
     }
@@ -733,7 +733,7 @@ describe('lead history', () => {
     const settingsFilePath = path.join(settingsRoot, 'settings.json');
     await writeFile(settingsFilePath, '{}');
     await writeFile(path.join(settingsRoot, 'preferences.json'), JSON.stringify({
-      version: 1, fields: { locale: { value: 'zh-CN', updatedAt: 42 } },
+      version: 1, fields: { locale: { value: 'fr', updatedAt: 42 } },
     }));
     const settingsRuntime = createSettingsRuntime({
       fsPromises, path, crypto,
@@ -751,7 +751,7 @@ describe('lead history', () => {
       syncManagedRemoteTunnelConfigWithPresets: async () => {},
       upsertManagedRemoteTunnelToken: async () => {},
     });
-    const generateOverview = vi.fn(async () => ({ text: '正在等待构建。' }));
+    const generateOverview = vi.fn(async () => ({ text: 'En attente de la compilation.' }));
     const server = createSessionLeadServer({
       dataDir, createError, listPools: () => [], readWatch: () => [], isQuiet: () => false,
       entries: () => [{ id: owner, leadDirectory: dataDir }], complete: () => true,
@@ -764,7 +764,7 @@ describe('lead history', () => {
     try {
       server.recordReport(owner, 'locale-report', message);
       await server.actions.execute('lead.refreshOverview', { sessionId: owner }, null);
-      expect(generateOverview.mock.calls[0][0].system).toContain('Simplified Chinese');
+      expect(generateOverview.mock.calls[0][0].system).toContain('French');
     } finally {
       server.stop();
     }

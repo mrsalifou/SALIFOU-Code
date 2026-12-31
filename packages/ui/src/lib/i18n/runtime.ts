@@ -1,8 +1,10 @@
-export type Locale = 'en' | 'de' | 'fr' | 'nl' | 'zh-CN' | 'zh-TW' | 'uk' | 'es' | 'pt-BR' | 'ko' | 'pl' | 'ja' | 'tr' | 'ar' | 'he' | 'it' | 'gl';
+export type Locale = 'en' | 'de' | 'fr' | 'nl' | 'zh-CN' | 'zh-TW' | 'uk' | 'es' | 'pt-BR' | 'ko' | 'pl' | 'ja' | 'tr' | 'ar' | 'he' | 'it' | 'gl' | 'ha' | 'diu' | 'mos';
 
-export const LOCALES = ['en', 'de', 'fr', 'nl', 'zh-CN', 'zh-TW', 'uk', 'es', 'pt-BR', 'ko', 'pl', 'ja', 'tr', 'ar', 'he', 'it', 'gl'] as const satisfies readonly Locale[];
+export const LOCALES = ['en', 'fr', 'ha', 'diu', 'mos'] as const satisfies readonly Locale[];
 
-export const DEFAULT_LOCALE: Locale = 'en';
+export type OfferedLocale = (typeof LOCALES)[number];
+
+export const DEFAULT_LOCALE: OfferedLocale = 'en';
 
 export type LayoutDirection = 'ltr' | 'rtl';
 
@@ -21,7 +23,7 @@ export function isRightToLeft(element: Element): boolean {
   return element.closest('[dir="rtl"], [dir="ltr"]')?.getAttribute('dir') === 'rtl';
 }
 
-export const LOCALE_LABEL_KEYS: Record<Locale, 'common.language.english' | 'common.language.french' | 'common.language.dutch' | 'common.language.simplifiedChinese' | 'common.language.traditionalChinese' | 'common.language.ukrainian' | 'common.language.spanish' | 'common.language.brazilianPortuguese' | 'common.language.korean' | 'common.language.polish' | 'common.language.german' | 'common.language.japanese' | 'common.language.turkish' | 'common.language.arabic' | 'common.language.hebrew' | 'common.language.italian' | 'common.language.galician'> = {
+export const LOCALE_LABEL_KEYS: Record<Locale, 'common.language.english' | 'common.language.french' | 'common.language.dutch' | 'common.language.simplifiedChinese' | 'common.language.traditionalChinese' | 'common.language.ukrainian' | 'common.language.spanish' | 'common.language.brazilianPortuguese' | 'common.language.korean' | 'common.language.polish' | 'common.language.german' | 'common.language.japanese' | 'common.language.turkish' | 'common.language.arabic' | 'common.language.hebrew' | 'common.language.italian' | 'common.language.galician' | 'common.language.hausa' | 'common.language.dioula' | 'common.language.morre'> = {
   en: 'common.language.english',
   fr: 'common.language.french',
   nl: 'common.language.dutch',
@@ -39,6 +41,9 @@ export const LOCALE_LABEL_KEYS: Record<Locale, 'common.language.english' | 'comm
   he: 'common.language.hebrew',
   it: 'common.language.italian',
   gl: 'common.language.galician',
+  ha: 'common.language.hausa',
+  diu: 'common.language.dioula',
+  mos: 'common.language.morre',
 };
 
 export const LOCALE_STORAGE_KEY = 'openchamber.i18n.v1';
@@ -67,6 +72,15 @@ function supportedLocale(value: string | undefined | null): Locale | undefined {
   }
   if (normalized === 'fr' || normalized.startsWith('fr-')) {
     return 'fr';
+  }
+  if (normalized === 'ha' || normalized.startsWith('ha-')) {
+    return 'ha';
+  }
+  if (normalized === 'diu' || normalized === 'dyu' || normalized.startsWith('diu-') || normalized.startsWith('dyu-')) {
+    return 'diu';
+  }
+  if (normalized === 'mos' || normalized.startsWith('mos-')) {
+    return 'mos';
   }
   if (normalized === 'nl' || normalized.startsWith('nl-')) {
     return 'nl';
@@ -110,8 +124,12 @@ function supportedLocale(value: string | undefined | null): Locale | undefined {
   return undefined;
 }
 
-export function normalizeLocale(value: string | undefined | null): Locale {
-  return supportedLocale(value) ?? DEFAULT_LOCALE;
+function offeredLocale(locale: Locale | undefined): OfferedLocale | undefined {
+  return locale !== undefined ? LOCALES.find((offered) => offered === locale) : undefined;
+}
+
+export function normalizeLocale(value: string | undefined | null): OfferedLocale {
+  return offeredLocale(supportedLocale(value)) ?? DEFAULT_LOCALE;
 }
 
 export function readStoredLocale(): Locale | undefined {
@@ -125,7 +143,7 @@ export function readStoredLocale(): Locale | undefined {
       return undefined;
     }
     const parsed = JSON.parse(raw) as StoredLocale;
-    return typeof parsed.locale === 'string' ? normalizeLocale(parsed.locale) : undefined;
+    return typeof parsed.locale === 'string' ? offeredLocale(supportedLocale(parsed.locale)) : undefined;
   } catch {
     return undefined;
   }
@@ -161,7 +179,7 @@ export function detectInitialLocale(): Locale {
   }
 
   for (const language of globalThis.window?.navigator.languages ?? []) {
-    const locale = supportedLocale(language);
+    const locale = offeredLocale(supportedLocale(language));
     if (locale) return locale;
   }
 

@@ -10,7 +10,8 @@ describe('the strings a shared page carries', () => {
 
   test('include the form controls the chat adds to a page', async () => {
     const messages = new Map(await collectShareDocumentMessages());
-    expect(messages.get('uk')?.['chat.uiBlock.send']).toBe('Надіслати');
+    expect(messages.get('fr')?.['chat.uiBlock.send']).toBe('Envoyer');
     expect(messages.get('en')?.['chat.uiBlock.note.add']).toBe('Add a note');
+    expect(messages.get('ha')?.['chat.uiBlock.send']).toBe(messages.get('en')?.['chat.uiBlock.send']);
   });
 });

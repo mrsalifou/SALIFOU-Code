@@ -4,22 +4,10 @@ export const DEFAULT_LANGUAGE = 'en';
 
 const LANGUAGE_NAMES = {
   en: 'English',
-  de: 'German',
   fr: 'French',
-  nl: 'Dutch',
-  'zh-CN': 'Simplified Chinese',
-  'zh-TW': 'Traditional Chinese',
-  uk: 'Ukrainian',
-  es: 'Spanish',
-  'pt-BR': 'Brazilian Portuguese',
-  ko: 'Korean',
-  pl: 'Polish',
-  ja: 'Japanese',
-  tr: 'Turkish',
-  ar: 'Arabic',
-  he: 'Hebrew',
-  it: 'Italian',
-  gl: 'Galician',
+  ha: 'Hausa',
+  diu: 'Dioula',
+  mos: 'Mooré',
 };
 
 const isLanguageTag = (value: unknown): value is string => typeof value === 'string';

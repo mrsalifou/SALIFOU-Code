@@ -153,16 +153,16 @@ describe('i18n store', () => {
   describe('while the startup dictionary is pending', () => {
     test('applies a loadable profile locale and ignores the late startup result', async () => {
       const startup = deferred<I18nDictionary>();
-      setI18nDictionaryImporterForTests((locale) => (locale === 'ar' ? startup.promise : Promise.resolve(dictionaryFor(locale))));
+      setI18nDictionaryImporterForTests((locale) => (locale === 'ha' ? startup.promise : Promise.resolve(dictionaryFor(locale))));
 
-      await withBrowserLanguage('ar', async (storage) => {
+      await withBrowserLanguage('ha', async (storage) => {
         useI18nStore.getState().restoreLocale();
-        expect(useI18nStore.getState().loadingLocale).toBe('ar');
+        expect(useI18nStore.getState().loadingLocale).toBe('ha');
 
         expect(await useI18nStore.getState().applyProfileLocale('fr')).toBe(true);
         expect(useI18nStore.getState().locale).toBe('fr');
 
-        startup.resolve(dictionaryFor('ar'));
+        startup.resolve(dictionaryFor('ha'));
         await settle();
 
         expect(useI18nStore.getState().locale).toBe('fr');
@@ -175,25 +175,25 @@ describe('i18n store', () => {
     test('keeps the startup locale available when the profile locale fails to load', async () => {
       const startup = deferred<I18nDictionary>();
       setI18nDictionaryImporterForTests((locale) => (
-        locale === 'ar' ? startup.promise : Promise.reject(new Error(`no ${locale} chunk`))
+        locale === 'ha' ? startup.promise : Promise.reject(new Error(`no ${locale} chunk`))
       ));
       const originalError = console.error;
       console.error = () => {};
 
       try {
-        await withBrowserLanguage('ar', async (storage) => {
+        await withBrowserLanguage('ha', async (storage) => {
           useI18nStore.getState().restoreLocale();
 
           expect(await useI18nStore.getState().applyProfileLocale('fr')).toBe(false);
           expect(useI18nStore.getState().locale).toBe('en');
 
-          startup.resolve(dictionaryFor('ar'));
+          startup.resolve(dictionaryFor('ha'));
           await settle();
 
-          expect(useI18nStore.getState().locale).toBe('ar');
-          expect(useI18nStore.getState().dictionary['common.language.french']).toBe('French in ar');
+          expect(useI18nStore.getState().locale).toBe('ha');
+          expect(useI18nStore.getState().dictionary['common.language.french']).toBe('French in ha');
           expect(useI18nStore.getState().loadingLocale).toBeNull();
-          expect(JSON.parse(storage.get(LOCALE_STORAGE_KEY) ?? '{}')).toEqual({ locale: 'ar' });
+          expect(JSON.parse(storage.get(LOCALE_STORAGE_KEY) ?? '{}')).toEqual({ locale: 'ha' });
         });
       } finally {
         console.error = originalError;

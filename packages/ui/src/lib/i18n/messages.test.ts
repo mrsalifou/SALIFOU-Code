@@ -18,6 +18,9 @@ import { dict as arDict } from './messages/ar';
 import { dict as heDict } from './messages/he';
 import { dict as itDict } from './messages/it';
 import { dict as glDict } from './messages/gl';
+import { dict as haDict } from './messages/ha';
+import { dict as diuDict } from './messages/diu';
+import { dict as mosDict } from './messages/mos';
 
 const localeDictionaries = {
   en: enDict,
@@ -192,7 +195,16 @@ describe('i18n dictionaries', () => {
       expect(dictionary['common.language.hebrew']).toBeTruthy();
       expect(dictionary['common.language.italian']).toBeTruthy();
       expect(dictionary['common.language.galician']).toBeTruthy();
+      expect(dictionary['common.language.hausa']).toBeTruthy();
+      expect(dictionary['common.language.dioula']).toBeTruthy();
+      expect(dictionary['common.language.morre']).toBeTruthy();
     }
+  });
+
+  test('the offered Hausa, Dioula and Mooré dictionaries are English placeholders', () => {
+    expect(haDict).toBe(enDict);
+    expect(diuDict).toBe(enDict);
+    expect(mosDict).toBe(enDict);
   });
 
   // The work panel wraps the cost split only at this separator; without it the line cannot break.

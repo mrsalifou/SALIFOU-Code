@@ -148,6 +148,9 @@ const BOOTSTRAP_MESSAGES: Record<Locale, BootstrapMessages> = {
   he: HE_MESSAGES,
   it: IT_MESSAGES,
   gl: GL_MESSAGES,
+  ha: EN_MESSAGES,
+  diu: EN_MESSAGES,
+  mos: EN_MESSAGES,
 };
 
 export const readStoredLocaleForBootstrap = (): Locale => readStoredLocale() ?? DEFAULT_LOCALE;

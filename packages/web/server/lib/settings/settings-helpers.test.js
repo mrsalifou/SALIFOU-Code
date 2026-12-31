@@ -1162,7 +1162,7 @@ describe('settings registry gate', () => {
     nodeIcon: 'laptop',
     autoIncludesLocal: false,
     nodeProjectsRoot: '~/projects',
-    themeId: 'openchamber-dark', locale: 'zh-CN', useSystemTheme: true, themeVariant: 'dark', lightThemeId: 'openchamber-light', darkThemeId: 'openchamber-dark',
+    themeId: 'openchamber-dark', locale: 'fr', useSystemTheme: true, themeVariant: 'dark', lightThemeId: 'openchamber-light', darkThemeId: 'openchamber-dark',
     lastDirectory: '/home/testuser/project', homeDirectory: '/home/testuser', opencodeBinary: '/usr/local/bin/opencode', useGlobalOpenCodeService: true,
     outboundProxyUrl: 'http://proxy.example:3128',
     projects: [{ id: 'p', path: '/home/testuser/project' }], activeProjectId: 'p',

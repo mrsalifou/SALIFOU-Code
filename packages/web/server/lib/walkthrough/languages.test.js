@@ -43,7 +43,7 @@ describe('supported languages', () => {
 
   it('names every supported language in English, for the prompt', () => {
     for (const [tag, name] of Object.entries(__testing.LANGUAGE_NAMES)) {
-      expect(name, tag).toMatch(/^[A-Z][A-Za-z ]+$/);
+      expect(name, tag).toMatch(/^[A-Z][\p{L} ]+$/u);
     }
   });
 });

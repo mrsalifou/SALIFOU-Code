@@ -64,15 +64,16 @@ const keyFor = (language) => buildCacheKey({
 
 describe('normalizeLanguage', () => {
   it('accepts the tags the interface uses', () => {
-    expect(normalizeLanguage('uk')).toBe('uk');
-    expect(normalizeLanguage('zh-TW')).toBe('zh-TW');
-    expect(normalizeLanguage('pt-BR')).toBe('pt-BR');
+    expect(normalizeLanguage('ha')).toBe('ha');
+    expect(normalizeLanguage('diu')).toBe('diu');
+    expect(normalizeLanguage('mos')).toBe('mos');
+    expect(normalizeLanguage('fr')).toBe('fr');
   });
 
   it('tolerates case and separator drift from a platform locale', () => {
-    expect(normalizeLanguage('uk-UA')).toBe('uk');
-    expect(normalizeLanguage('pt_br')).toBe('pt-BR');
-    expect(normalizeLanguage('ja-JP')).toBe('ja');
+    expect(normalizeLanguage('ha-NG')).toBe('ha');
+    expect(normalizeLanguage('diu_CI')).toBe('diu');
+    expect(normalizeLanguage('FR-fr')).toBe('fr');
   });
 
   // A language preference is about prose. Refusing to write a walkthrough over
@@ -85,7 +86,7 @@ describe('normalizeLanguage', () => {
   });
 
   it('names languages in English, matching the language of the prompt', () => {
-    expect(languageName('uk')).toBe('Ukrainian');
+    expect(languageName('ha')).toBe('Hausa');
     expect(languageName('nope')).toBe('English');
   });
 });
@@ -97,15 +98,15 @@ describe('prompt language instruction', () => {
   });
 
   it('asks for prose in the chosen language', () => {
-    const { system } = buildPrompt({ ...PROMPT_INPUT, language: 'uk' });
-    expect(system).toMatch(/Write all prose in Ukrainian/);
+    const { system } = buildPrompt({ ...PROMPT_INPUT, language: 'fr' });
+    expect(system).toMatch(/Write all prose in French/);
   });
 
   // Aliases are keys the server resolves back to hunk ids and icon/importance
   // are validated against fixed English values, so a translated one is dropped
   // by the normalizer — silently losing an anchor or a style.
   it('holds back the parts that are not prose', () => {
-    const { system } = buildPrompt({ ...PROMPT_INPUT, language: 'ja' });
+    const { system } = buildPrompt({ ...PROMPT_INPUT, language: 'fr' });
     expect(system).toMatch(/Keep these in English exactly as given/);
     expect(system).toMatch(/hunk aliases/);
     expect(system).toMatch(/"importance"/);
@@ -120,7 +121,7 @@ describe('cache key', () => {
   // Without the language in the key, asking for a translation is answered with
   // the untranslated entry that was already there.
   it('separates walkthroughs written in different languages', () => {
-    expect(keyFor('uk')).not.toBe(keyFor('en'));
+    expect(keyFor('fr')).not.toBe(keyFor('en'));
   });
 
 });
@@ -146,14 +147,14 @@ describe('generating in a language', () => {
   });
 
   it('sends the instruction and records the language with the result', async () => {
-    const result = await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'uk' });
+    const result = await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'fr' });
 
-    expect(generateSmallModelText.mock.calls[0][0].system).toMatch(/Write all prose in Ukrainian/);
-    expect(result.language).toBe('uk');
+    expect(generateSmallModelText.mock.calls[0][0].system).toMatch(/Write all prose in French/);
+    expect(result.language).toBe('fr');
   });
 
   it('does not serve one language from the other language cache entry', async () => {
-    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'uk' });
+    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'fr' });
     generateSmallModelText.mockClear();
 
     const english = await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'en' });
@@ -166,14 +167,14 @@ describe('generating in a language', () => {
   // Switching away and back must not cost a second generation: the earlier
   // walkthrough is still addressed by its own key.
   it('returns the earlier language from cache when it is asked for again', async () => {
-    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'uk' });
+    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'fr' });
     await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'en' });
     generateSmallModelText.mockClear();
 
-    const back = await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'uk' });
+    const back = await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'fr' });
 
     expect(back.fromCache).toBe(true);
-    expect(back.language).toBe('uk');
+    expect(back.language).toBe('fr');
     expect(generateSmallModelText).not.toHaveBeenCalled();
   });
 
@@ -182,25 +183,25 @@ describe('generating in a language', () => {
   // left the panel showing English while the picker said Ukrainian — with the
   // Ukrainian walkthrough sitting unused in the cache.
   it('reads back the walkthrough written in the language being asked for', async () => {
-    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'uk' });
+    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'fr' });
     await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'en' });
     generateSmallModelText.mockClear();
 
-    const ukrainian = await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'uk' });
+    const french = await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'fr' });
 
-    expect(ukrainian.language).toBe('uk');
-    expect(ukrainian.walkthrough).toBeTruthy();
+    expect(french.language).toBe('fr');
+    expect(french.walkthrough).toBeTruthy();
     expect(generateSmallModelText).not.toHaveBeenCalled();
   });
 
   it('switches back and forth without generating anything', async () => {
-    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'uk' });
-    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'ja' });
+    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'fr' });
+    await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'ha' });
     generateSmallModelText.mockClear();
 
-    expect((await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'uk' })).language).toBe('uk');
-    expect((await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'ja' })).language).toBe('ja');
-    expect((await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'uk' })).language).toBe('uk');
+    expect((await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'fr' })).language).toBe('fr');
+    expect((await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'ha' })).language).toBe('ha');
+    expect((await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'fr' })).language).toBe('fr');
     expect(generateSmallModelText).not.toHaveBeenCalled();
   });
 
@@ -209,10 +210,10 @@ describe('generating in a language', () => {
   it('falls back to the last walkthrough when none exists in that language', async () => {
     await generateWalkthrough({ directory: '/repo', source: SOURCE, language: 'en' });
 
-    const korean = await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'ko' });
+    const dioula = await getWalkthrough({ directory: '/repo', source: SOURCE, language: 'diu' });
 
-    expect(korean.walkthrough).toBeTruthy();
-    expect(korean.language).toBe('en');
+    expect(dioula.walkthrough).toBeTruthy();
+    expect(dioula.language).toBe('en');
   });
 
   it('treats an unknown language as English rather than failing the request', async () => {

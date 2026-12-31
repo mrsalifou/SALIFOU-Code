@@ -24,7 +24,7 @@ import { copy as gl } from './copy/gl';
 import { draftMomentAt, draftTitleLine, gitCleanLine, netDeletionLine, NET_DELETION_THRESHOLD, pushLine, thinkingLine, THINKING_LINE_ODDS } from './lines';
 
 const COPIES = {
-  en, de, fr, nl, 'zh-CN': zhCN, 'zh-TW': zhTW, uk, es, 'pt-BR': ptBR, ko, pl, ja, tr, ar, he, it, gl,
+  en, fr, ha: en, diu: en, mos: en, de, nl, 'zh-CN': zhCN, 'zh-TW': zhTW, uk, es, 'pt-BR': ptBR, ko, pl, ja, tr, ar, he, it, gl,
 } satisfies Record<Locale, EasterEggCopy>;
 
 // Local time, the way the app reads the clock. 2026-10-30 is a Friday.
@@ -153,7 +153,7 @@ describe('lines', () => {
 
 describe('every locale', () => {
   test('has its own copy', () => {
-    expect(Object.keys(COPIES).sort()).toEqual([...LOCALES].sort());
+    expect(LOCALES.every((locale) => locale in COPIES)).toBe(true);
   });
 
   for (const [locale, copy] of Object.entries(COPIES)) {

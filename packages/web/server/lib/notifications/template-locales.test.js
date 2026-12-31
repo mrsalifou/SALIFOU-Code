@@ -31,27 +31,17 @@ describe('notification template locales', () => {
   });
 
   it('matches a language tag the way a runtime reports it', () => {
-    expect(normalizeNotificationLocale('zh-CN')).toBe('zh-CN');
-    expect(normalizeNotificationLocale('zh-cn')).toBe('zh-CN');
-    expect(normalizeNotificationLocale('zh_TW')).toBe('zh-TW');
-    expect(normalizeNotificationLocale('pt-BR')).toBe('pt-BR');
-    expect(normalizeNotificationLocale('pt_br')).toBe('pt-BR');
     expect(normalizeNotificationLocale('fr-CA')).toBe('fr');
-    expect(normalizeNotificationLocale('de-DE')).toBe('de');
-    expect(normalizeNotificationLocale('ko-KR')).toBe('ko');
+    expect(normalizeNotificationLocale('FR_fr')).toBe('fr');
+    expect(normalizeNotificationLocale('ha-NG')).toBe('ha');
+    expect(normalizeNotificationLocale('diu')).toBe('diu');
+    expect(normalizeNotificationLocale('mos')).toBe('mos');
+    expect(normalizeNotificationLocale('en-GB')).toBe('en');
   });
 
   it('covers every interface language', async () => {
     const { LOCALES } = await import('../../../../ui/src/lib/i18n/runtime.ts');
     expect([...locales].sort()).toEqual([...LOCALES].sort());
-  });
-
-  it('sends Galician defaults for both Galician tags', () => {
-    expect(normalizeNotificationLocale('gl')).toBe('gl');
-    expect(normalizeNotificationLocale('gl-ES')).toBe('gl');
-    expect(defaultNotificationTemplates('gl-ES').completion)
-      .toEqual({ title: '{agent_name} está preparado', message: '{model_name} completou a tarefa' });
-    expect(notificationTexts('gl-ES')).toBe(NOTIFICATION_TEXT_BY_LOCALE.gl);
   });
 
   it('falls back to English for a tag it does not know', () => {
@@ -62,11 +52,11 @@ describe('notification template locales', () => {
   });
 
   it('builds the four templates from the language of the caller', () => {
-    const zh = defaultNotificationTemplates('zh-CN');
-    expect(zh.completion).toEqual({ title: '{agent_name} 已完成', message: '{model_name} 已完成任务' });
-    expect(zh.subtask).toEqual(zh.completion);
-    expect(zh.error).toEqual({ title: '工具错误', message: '{last_message}' });
-    expect(zh.question).toEqual({ title: '需要输入', message: '{last_message}' });
+    const fr = defaultNotificationTemplates('fr');
+    expect(fr.completion).toEqual({ title: '{agent_name} est prêt', message: '{model_name} a terminé la tâche' });
+    expect(fr.subtask).toEqual(fr.completion);
+    expect(fr.error).toEqual({ title: "Erreur d'outil", message: '{last_message}' });
+    expect(fr.question).toEqual({ title: 'Entrée nécessaire', message: '{last_message}' });
   });
 
   it('takes the default for an empty field and keeps the one the user wrote', () => {
@@ -83,7 +73,8 @@ describe('notification template locales', () => {
 describe('notification defaults match the settings page', () => {
   // Compare the dictionaries the settings page uses with the server defaults.
   const readUiDefaults = async (locale) => {
-    const { settingsDict } = await import(`../../../../ui/src/lib/i18n/messages/${locale}.settings.ts`);
+    const settingsLocale = locale === 'ha' || locale === 'diu' || locale === 'mos' ? 'en' : locale;
+    const { settingsDict } = await import(`../../../../ui/src/lib/i18n/messages/${settingsLocale}.settings.ts`);
     const value = (key) => settingsDict[`settings.notifications.page.template.defaults.${key}`];
     return {
       completion: { title: value('completion.title'), message: value('completion.message') },

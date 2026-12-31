@@ -19,6 +19,9 @@ const INTL_LOCALE_BY_LOCALE: Record<Locale, string> = {
   he: 'he-IL',
   it: 'it-IT',
   gl: 'gl-ES',
+  ha: 'ha',
+  diu: 'diu',
+  mos: 'mos',
 };
 
 export const getIntlLocale = (locale: Locale): string => INTL_LOCALE_BY_LOCALE[locale] ?? 'en-US';

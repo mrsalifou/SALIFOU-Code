@@ -2,7 +2,7 @@ import { createRoot } from 'react-dom/client';
 
 import appCss from '@/index.css?inline';
 import controlCss from '@/components/ui/control-states.css?inline';
-import { normalizeLocale, type Locale } from '@/lib/i18n/runtime';
+import { normalizeLocale, type OfferedLocale } from '@/lib/i18n/runtime';
 import type { JsonValue } from '@/lib/opencode/model';
 import { CSSVariableGenerator } from '@/lib/theme/cssGenerator';
 import { createShareSubmitter, viewerMessageSchema } from './protocol';
@@ -26,7 +26,7 @@ const applyScheme = () => {
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
 };
 
-const readerLocale = (): Locale => normalizeLocale(navigator.languages?.[0] ?? navigator.language);
+const readerLocale = (): OfferedLocale => normalizeLocale(navigator.languages?.[0] ?? navigator.language);
 
 function mount() {
   const root = document.getElementById(SHARE_PAGE_ROOT_ID);
@@ -36,8 +36,8 @@ function mount() {
   applyScheme();
   darkScheme.addEventListener('change', applyScheme);
 
-  let localeListener: ((locale: Locale) => void) | null = null;
-  let viewerLocale: Locale | null = null;
+  let localeListener: ((locale: OfferedLocale) => void) | null = null;
+  let viewerLocale: OfferedLocale | null = null;
   let answerListener: ((answer: JsonValue) => void) | null = null;
   let sentAnswer: JsonValue | null = null;
   const submit = createShareSubmitter({
@@ -57,7 +57,7 @@ function mount() {
       localeListener?.(viewerLocale);
     },
   });
-  const subscribeLocale = (listener: (locale: Locale) => void) => {
+  const subscribeLocale = (listener: (locale: OfferedLocale) => void) => {
     localeListener = listener;
     if (viewerLocale) listener(viewerLocale);
   };

@@ -7,7 +7,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeSystemContext, type ThemeContextValue } from '@/contexts/theme-system-context';
 import { formatTemplate } from '@/lib/i18n/format';
 import { I18nContext, type I18nContextValue } from '@/lib/i18n/react-context';
-import { getLocaleDirection, LOCALE_LABEL_KEYS, LOCALES, type Locale } from '@/lib/i18n/runtime';
+import { getLocaleDirection, LOCALE_LABEL_KEYS, LOCALES, type Locale, type OfferedLocale } from '@/lib/i18n/runtime';
 import { DEFAULT_DARK_THEME_ID, DEFAULT_LIGHT_THEME_ID } from '@/lib/theme/themes';
 import type { JsonValue } from '@/lib/opencode/model';
 import type { Theme } from '@/types/theme';
@@ -35,8 +35,8 @@ function useSchemeTheme(): Theme {
 
 export function SharePage({ page, initialLocale, subscribeLocale, subscribeAnswer, submit }: {
   page: SharePageData;
-  initialLocale: Locale;
-  subscribeLocale: (listener: (locale: Locale) => void) => void;
+  initialLocale: OfferedLocale;
+  subscribeLocale: (listener: (locale: OfferedLocale) => void) => void;
   subscribeAnswer: (listener: (answer: JsonValue) => void) => void;
   submit: (data: JsonValue, summary: string) => Promise<void>;
 }) {

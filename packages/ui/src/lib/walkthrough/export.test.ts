@@ -65,7 +65,7 @@ const result = (overrides: Partial<WalkthroughResult> = {}): WalkthroughResult =
     hunk('pkg', 'package.json', '-{"a":1}\n+{"a":2}'),
   ],
   hunkCount: 3,
-  language: 'ar',
+  language: 'fr',
   ...overrides,
 });
 
@@ -129,7 +129,7 @@ describe('walkthroughExportFile', () => {
     const file = walkthroughExportFile(result(), 'html', t);
     expect(file?.name.endsWith('.html')).toBe(true);
     const html = await file!.text();
-    expect(html.startsWith('<!doctype html><html lang="ar" dir="rtl">')).toBe(true);
+    expect(html.startsWith('<!doctype html><html lang="fr" dir="ltr">')).toBe(true);
     expect(html).toContain('content="default-src \'none\'; style-src \'unsafe-inline\'"');
     expect(/<(script|img|link|iframe|b)\b/i.test(html)).toBe(false);
     expect(/<[^>]*\b(src|href|on\w+)=/i.test(html)).toBe(false);
