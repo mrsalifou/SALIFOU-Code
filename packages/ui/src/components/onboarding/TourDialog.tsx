@@ -34,8 +34,8 @@ function LanguagePicker({ onLocale }: { onLocale: typeof saveAppearanceLocale })
       </SelectTrigger>
       <SelectContent>
         {locales.map((item) => {
-          const name = new Intl.DisplayNames([item], { type: 'language' }).of(item);
-          return <SelectItem key={item} value={item}><bdi lang={item}>{name ?? label(item)}</bdi></SelectItem>;
+          const endonym = new Intl.DisplayNames([item], { type: 'language' }).of(item);
+          return <SelectItem key={item} value={item}><bdi lang={item}>{endonym === item ? label(item) : endonym}</bdi></SelectItem>;
         })}
       </SelectContent>
     </Select>
