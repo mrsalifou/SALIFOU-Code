@@ -4,7 +4,7 @@ export const menuDictionary = {
     'dock.untitledSession': 'Sessione senza titolo',
     'app.name': 'SALIFOU Code',
     'splash.connectingTo': 'Connessione a {host}…',
-    'about': 'Informazioni su OpenChamber',
+    'about': 'Informazioni su SALIFOU Code',
     'checkForUpdates': 'Verifica aggiornamenti',
     'settings': 'Impostazioni',
     'reloadWebview': 'Ricarica webview',

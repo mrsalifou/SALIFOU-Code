@@ -56,7 +56,7 @@ function renderLinearOAuthCallbackPage({ title, message, desktopReturn }: Callba
     trustedCss: `  a.return { display: inline-block; margin-top: 1.5rem; padding: 0.5rem 1.25rem; border-radius: 0.5rem;
              border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); color: inherit; text-decoration: none; }
 `,
-    trustedHtml: desktopReturn ? `<a class="return" href="salifou-code://focus/linear-auth">Return to OpenChamber</a>
+    trustedHtml: desktopReturn ? `<a class="return" href="salifou-code://focus/linear-auth">Return to SALIFOU Code</a>
 <script>window.location.href = 'salifou-code://focus/linear-auth';</script>
 ` : '',
   });

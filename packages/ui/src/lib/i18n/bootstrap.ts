@@ -10,119 +10,119 @@ type BootstrapMessages = {
 const EN_MESSAGES: BootstrapMessages = {
   connectionError: 'Connection error',
   disconnected: 'Disconnected',
-  startupLoadFailed: "OpenChamber didn't load",
+  startupLoadFailed: "SALIFOU Code didn't load",
   reload: "Reload",
 };
 
 const FR_MESSAGES: BootstrapMessages = {
   connectionError: 'Erreur de connexion',
   disconnected: 'Déconnecté',
-  startupLoadFailed: "OpenChamber ne s'est pas chargé",
+  startupLoadFailed: "SALIFOU Code ne s'est pas chargé",
   reload: "Recharger",
 };
 
 const NL_MESSAGES: BootstrapMessages = {
   connectionError: 'Verbindingsfout',
   disconnected: 'Verbinding verbroken',
-  startupLoadFailed: "OpenChamber is niet geladen",
+  startupLoadFailed: "SALIFOU Code is niet geladen",
   reload: "Herladen",
 };
 
 const ZH_CN_MESSAGES: BootstrapMessages = {
   connectionError: '连接错误',
   disconnected: '已断开连接',
-  startupLoadFailed: "OpenChamber 未能加载",
+  startupLoadFailed: "SALIFOU Code 未能加载",
   reload: "重新加载",
 };
 
 const ZH_TW_MESSAGES: BootstrapMessages = {
   connectionError: '連線錯誤',
   disconnected: '已中斷連線',
-  startupLoadFailed: "OpenChamber 未能載入",
+  startupLoadFailed: "SALIFOU Code 未能載入",
   reload: "重新載入",
 };
 
 const UK_MESSAGES: BootstrapMessages = {
   connectionError: 'Помилка підключення',
   disconnected: 'Відключено',
-  startupLoadFailed: "OpenChamber не завантажився",
+  startupLoadFailed: "SALIFOU Code не завантажився",
   reload: "Перезавантажити",
 };
 
 const ES_MESSAGES: BootstrapMessages = {
   connectionError: 'Error de conexión',
   disconnected: 'Desconectado',
-  startupLoadFailed: "OpenChamber no se cargó",
+  startupLoadFailed: "SALIFOU Code no se cargó",
   reload: "Recargar",
 };
 
 const PT_BR_MESSAGES: BootstrapMessages = {
   connectionError: 'Erro de conexão',
   disconnected: 'Desconectado',
-  startupLoadFailed: "O OpenChamber não carregou",
+  startupLoadFailed: "O SALIFOU Code não carregou",
   reload: "Recarregar",
 };
 
 const KO_MESSAGES: BootstrapMessages = {
   connectionError: '연결 오류',
   disconnected: '연결 끊김',
-  startupLoadFailed: "OpenChamber를 불러오지 못했습니다",
+  startupLoadFailed: "SALIFOU Code를 불러오지 못했습니다",
   reload: "새로고침",
 };
 
 const PL_MESSAGES: BootstrapMessages = {
   connectionError: 'Błąd połączenia',
   disconnected: 'Rozłączono',
-  startupLoadFailed: "OpenChamber się nie wczytał",
+  startupLoadFailed: "SALIFOU Code się nie wczytał",
   reload: "Odśwież",
 };
 
 const JA_MESSAGES: BootstrapMessages = {
   connectionError: '接続エラー',
   disconnected: '切断されました',
-  startupLoadFailed: "OpenChamber を読み込めませんでした",
+  startupLoadFailed: "SALIFOU Code を読み込めませんでした",
   reload: "再読み込み",
 };
 
 const DE_MESSAGES: BootstrapMessages = {
   connectionError: 'Verbindungsfehler',
   disconnected: 'Verbindung getrennt',
-  startupLoadFailed: "OpenChamber wurde nicht geladen",
+  startupLoadFailed: "SALIFOU Code wurde nicht geladen",
   reload: "Neu laden",
 };
 
 const TR_MESSAGES: BootstrapMessages = {
   connectionError: 'Bağlantı hatası',
   disconnected: 'Bağlantı kesildi',
-  startupLoadFailed: "OpenChamber yüklenemedi",
+  startupLoadFailed: "SALIFOU Code yüklenemedi",
   reload: "Yeniden yükle",
 };
 
 const AR_MESSAGES: BootstrapMessages = {
   connectionError: 'خطأ في الاتصال',
   disconnected: 'انقطع الاتصال',
-  startupLoadFailed: "تعذّر تحميل OpenChamber",
+  startupLoadFailed: "تعذّر تحميل SALIFOU Code",
   reload: "إعادة التحميل",
 };
 
 const HE_MESSAGES: BootstrapMessages = {
   connectionError: 'שגיאת חיבור',
   disconnected: 'החיבור נותק',
-  startupLoadFailed: "OpenChamber לא נטען",
+  startupLoadFailed: "SALIFOU Code לא נטען",
   reload: "טען מחדש",
 };
 
 const IT_MESSAGES: BootstrapMessages = {
   connectionError: 'Errore di connessione',
   disconnected: 'Disconnesso',
-  startupLoadFailed: "Impossibile caricare OpenChamber",
+  startupLoadFailed: "Impossibile caricare SALIFOU Code",
   reload: "Ricarica",
 };
 
 const GL_MESSAGES: BootstrapMessages = {
   connectionError: 'Erro de conexión',
   disconnected: 'Desconectado',
-  startupLoadFailed: 'OpenChamber non se cargou',
+  startupLoadFailed: 'SALIFOU Code non se cargou',
   reload: 'Recargar',
 };
 
