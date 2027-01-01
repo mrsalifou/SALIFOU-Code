@@ -41,6 +41,7 @@ import { ConversationProvider } from '@/components/dictation/ConversationProvide
 import { useColumnHistory } from './column/useColumnHistory';
 import { useLeadView, useSeekLeadConversation } from '@/hooks/useLeadView';
 import { requestMessageFocus } from '@/lib/router/messageFocus';
+import { getSessionGoal } from '@/lib/sessionGoalMetadata';
 import { LivePartsVisible } from '@/sync/session-message-hooks';
 import { MobileWorkspaceContext } from '@/lib/mobileWorkspaceTabs';
 import { useColumnMessages } from './column/useColumnMessages';
@@ -64,6 +65,8 @@ type ChatContainerProps = {
 };
 
 const selectSessionLastIdleAt = (session: Session | undefined): number | null => session?.time.idle ?? null;
+
+const selectSessionGoalObjective = (session: Session | undefined): string | null => getSessionGoal(session ?? null)?.objective ?? null;
 
 const documentVisible = () => !document.hidden;
 const subscribeVisibility = (notify: () => void) => {
@@ -153,6 +156,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
         sync,
     });
     const lastIdleAt = useSessionSelector(currentSessionId, effectiveSessionDirectory, selectSessionLastIdleAt);
+    const sessionGoalObjective = useSessionSelector(currentSessionId, effectiveSessionDirectory, selectSessionGoalObjective);
     const { spaceArchive, promptReadOnly, messageSelectionActive } = useColumnPromptReadOnly({
         currentSessionId,
         effectiveSessionDirectory,
@@ -498,7 +502,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
                         </div>
                     ) : null}
 
-                    <GoalTodoCard key={currentSessionId ?? 'none'} sessionId={currentSessionId ?? null} />
+                    <GoalTodoCard key={currentSessionId ?? 'none'} sessionId={currentSessionId ?? null} directory={effectiveSessionDirectory ?? null} goalObjective={sessionGoalObjective} />
 
                     <FormDockModeContext.Provider value={resolveFormDockMode(formsInChat, showScrollButton)}>
                     <ConversationProvider allowed={!pinned && !messageSelectionActive && !blocked}>

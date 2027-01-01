@@ -4,6 +4,7 @@ import { Icon } from '@/components/icon/Icon';
 import { useI18n } from '@/lib/i18n';
 import { useSessionTodos, type SessionTodo } from '@/stores/useSessionTodosStore';
 import { cn } from '@/lib/utils';
+import { useLoadSessionTodos } from './work-status/useLoadSessionTodos';
 import { TODO_STATUS_ICON } from './todoStatus';
 
 const STATUS_RANK = {
@@ -15,12 +16,15 @@ const STATUS_RANK = {
 
 type Props = {
     sessionId: string | null;
+    directory: string | null;
+    goalObjective: string | null;
 };
 
-export const GoalTodoCard: React.FC<Props> = ({ sessionId }) => {
+export const GoalTodoCard: React.FC<Props> = ({ sessionId, directory, goalObjective }) => {
     const { t } = useI18n();
     const todos = useSessionTodos(sessionId);
     const [minimized, setMinimized] = React.useState(false);
+    useLoadSessionTodos(sessionId, directory, true);
 
     const visibleTodos = React.useMemo(
         () => todos
@@ -35,6 +39,7 @@ export const GoalTodoCard: React.FC<Props> = ({ sessionId }) => {
     const doneCount = visibleTodos.filter((todo) => todo.status === 'completed').length;
     const allDone = doneCount === visibleTodos.length;
     const summary = `${doneCount}/${visibleTodos.length}`;
+    const objective = goalObjective?.trim() ? goalObjective.trim() : null;
     const glassClass = 'rounded-[var(--oc-radius-panel)] border border-edge-muted bg-[color-mix(in_srgb,var(--oc-glass-surface)_85%,transparent)] shadow-[var(--oc-elevation-floating)] backdrop-blur-[var(--oc-glass-blur)]';
 
     if (minimized) {
@@ -60,8 +65,16 @@ export const GoalTodoCard: React.FC<Props> = ({ sessionId }) => {
                 aria-label={t('chat.goalTodo.aria')}
                 className={cn('pointer-events-auto w-[min(320px,calc(100vw-2rem))] overflow-hidden', glassClass)}
             >
-                <header className="flex items-center gap-1.5 px-3 pb-1.5 pt-2.5">
-                    <span className="min-w-0 flex-1 truncate text-[0.8125rem] font-bold">{t('chat.goalTodo.title')}</span>
+                <header className="flex items-start gap-1.5 px-3 pb-1.5 pt-2.5">
+                    <span
+                        dir="auto"
+                        className={cn(
+                            'min-w-0 flex-1 py-0.5 text-[0.8125rem] font-bold leading-snug',
+                            objective ? 'line-clamp-2' : 'truncate',
+                        )}
+                    >
+                        {objective ?? t('chat.goalTodo.title')}
+                    </span>
                     <span
                         className={cn(
                             'shrink-0 rounded-full px-2 py-0.5 text-[0.66rem] font-bold',
