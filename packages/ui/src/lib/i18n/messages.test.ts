@@ -202,15 +202,17 @@ describe('i18n dictionaries', () => {
     }
   });
 
-  test('the offered Hausa and Dioula dictionaries are English placeholders', () => {
+  test('the offered Hausa dictionary is an English placeholder', () => {
     expect(haDict).toBe(enDict);
-    expect(diuDict).toBe(enDict);
   });
 
-  test('Mooré carries the owner-approved tour and stays English elsewhere', () => {
+  test('Mooré and Dioula carry the owner-approved tour and stay English elsewhere', () => {
     expect(mosDict['tour.welcome']).toBe(tourI18n.mos['tour.welcome']);
+    expect(diuDict['tour.welcome']).toBe(tourI18n.diu['tour.welcome']);
     expect(mosDict['chat.goalTodo.title']).toBe(enDict['chat.goalTodo.title']);
+    expect(diuDict['chat.goalTodo.title']).toBe(enDict['chat.goalTodo.title']);
     expect(Object.keys(mosDict).sort()).toEqual(Object.keys(enDict).sort());
+    expect(Object.keys(diuDict).sort()).toEqual(Object.keys(enDict).sort());
   });
 
   // The work panel wraps the cost split only at this separator; without it the line cannot break.
