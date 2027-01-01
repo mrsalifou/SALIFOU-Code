@@ -21,6 +21,7 @@ import { dict as glDict } from './messages/gl';
 import { dict as haDict } from './messages/ha';
 import { dict as diuDict } from './messages/diu';
 import { dict as mosDict } from './messages/mos';
+import { tourI18n } from './messages/tour.i18n';
 
 const localeDictionaries = {
   en: enDict,
@@ -201,10 +202,15 @@ describe('i18n dictionaries', () => {
     }
   });
 
-  test('the offered Hausa, Dioula and Mooré dictionaries are English placeholders', () => {
+  test('the offered Hausa and Dioula dictionaries are English placeholders', () => {
     expect(haDict).toBe(enDict);
     expect(diuDict).toBe(enDict);
-    expect(mosDict).toBe(enDict);
+  });
+
+  test('Mooré carries the owner-approved tour and stays English elsewhere', () => {
+    expect(mosDict['tour.welcome']).toBe(tourI18n.mos['tour.welcome']);
+    expect(mosDict['chat.goalTodo.title']).toBe(enDict['chat.goalTodo.title']);
+    expect(Object.keys(mosDict).sort()).toEqual(Object.keys(enDict).sort());
   });
 
   // The work panel wraps the cost split only at this separator; without it the line cannot break.
