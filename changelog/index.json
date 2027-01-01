@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.1.2",
+    "date": "2027-01-01",
+    "title": "Sky Glass and a fully rebranded app",
+    "intro": "The glass you picked, now switchable in Settings — and the last OpenChamber strings are gone.",
+    "app": {
+      "new": [
+        "**Sky Glass theme:** Settings → Appearance → Browse themes — the luminous sky and liquid glass from your reference, one step away."
+      ],
+      "improvements": [
+        "**Full branding:** the Linear sign-in page, app menus, startup messages, Android, iOS and VS Code surfaces now say SALIFOU Code everywhere.",
+        "**Language picker fixed:** Dioula and Mooré are named correctly in the first-launch tour (they showed as raw codes before)."
+      ],
+      "fixes": []
+    }
+  },
+  {
     "version": "0.1.1",
     "date": "2026-12-31",
     "title": "Your five languages",
