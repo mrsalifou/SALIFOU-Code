@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.1.3",
+    "date": "2027-01-01",
+    "title": "The goal and to-do card, fixed",
+    "intro": "The floating task card now follows every step on its own — no side panel needed.",
+    "app": {
+      "new": [],
+      "improvements": [],
+      "fixes": [
+        "**Goal and to-do card works everywhere:** it no longer depends on the Work status panel, so the live step checklist shows and updates even with the panel closed, disabled or too narrow — and an armed goal's objective now appears as the card title."
+      ]
+    }
+  },
+  {
     "version": "0.1.2",
     "date": "2027-01-01",
     "title": "Sky Glass and a fully rebranded app",
