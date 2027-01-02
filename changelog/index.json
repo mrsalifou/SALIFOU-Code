@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.1.4",
+    "date": "2027-01-02",
+    "title": "The tour speaks your language",
+    "intro": "Mooré, Dioula and Hausa now welcome you in the first-launch tour.",
+    "app": {
+      "new": [
+        "**Three Sahel languages in the walkthrough:** pick Mooré, Dioula or Hausa at first launch and the tour explains the tool in your language — wording approved line by line."
+      ],
+      "improvements": [],
+      "fixes": []
+    }
+  },
+  {
     "version": "0.1.3",
     "date": "2027-01-01",
     "title": "The goal and to-do card, fixed",
